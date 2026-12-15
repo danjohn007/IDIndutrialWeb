@@ -7,6 +7,7 @@ $whatsapp = idindustrial_datos()['whatsapp'];
 $contactEmail = idindustrial_datos()['correo'];
 $currentSection = 'inicio';
 require_once __DIR__ . '/crm/lib/database.php';
+require_once __DIR__ . '/includes/cotizacion.php';
 if (crm_uses_legacy_php_url('index.php')) {
   header('Location: ' . crm_public_url('', $_GET), true, 301);
   exit;
@@ -60,7 +61,7 @@ function idindustrial_mobile_image($image)
   return is_file(__DIR__ . '/' . $candidate) ? $candidate : $image;
 }
 
-function idindustrial_quote_request_rows(array $data): string
+function idindustrial_quote_request_fields(array $data): array
 {
   $desiredDate = trim((string) ($data['desired_execution_date'] ?? ''));
   if ($desiredDate !== '') {
@@ -80,27 +81,18 @@ function idindustrial_quote_request_rows(array $data): string
     'Adjuntos' => implode("\n", $attachmentNames),
     'Mensaje' => trim((string) ($data['message'] ?? '')),
   ];
-  $rows = '';
-  foreach ($fields as $label => $value) {
-    $value = $value !== '' ? $value : 'Sin información';
-    $rows .= '<tr><td style="padding:0 0 10px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;border:1px solid #e8dfcf;border-radius:10px;background:#fffdf8;border-collapse:separate;"><tr><td style="padding:13px 15px 4px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#876500;line-height:1.3;">' . crm_email_h($label) . '</td></tr><tr><td style="padding:0 15px 14px;font-size:16px;line-height:1.55;color:#161a20;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;">' . crm_email_h($value) . '</td></tr></table></td></tr>';
-  }
-  return $rows;
+  return $fields;
 }
+
+// Las plantillas viven en includes/cotizacion.php, que también usa Contacto.
 function idindustrial_quote_request_admin_email_html(array $data, string $crmUrl): string
 {
-  $safeCrmUrl = crm_email_h($crmUrl);
-  $safeService = crm_email_h(trim((string) ($data['service'] ?? '')) ?: 'Solicitud web');
-  $safeName = crm_email_h(trim((string) ($data['name'] ?? '')) ?: 'Prospecto web');
-  $rows = idindustrial_quote_request_rows($data);
-  return '<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Nueva solicitud de cotizacion</title><style>@media only screen and (max-width:520px){.email-shell{padding:12px 8px!important}.email-card{border-radius:0!important}.email-pad{padding:22px 18px!important}.email-title{font-size:24px!important}.email-button{display:block!important;width:100%!important;box-sizing:border-box!important}.email-link{font-size:12px!important}}</style></head><body style="margin:0;padding:0;background:#f4f1eb;font-family:Arial,Helvetica,sans-serif;color:#11151c;-webkit-text-size-adjust:100%;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="email-shell" style="background:#f4f1eb;margin:0;padding:24px 12px;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="email-card" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #ded6c8;border-radius:14px;overflow:hidden;border-collapse:separate;"><tr><td style="background:#101312;padding:24px 26px;"><div style="font-size:12px;letter-spacing:4px;font-weight:800;color:#f3c433;text-transform:uppercase;line-height:1.4;">ID Industrial</div><div style="margin-top:8px;font-size:22px;line-height:1.2;font-weight:800;color:#ffffff;">Nueva solicitud web</div></td></tr><tr><td class="email-pad" style="padding:28px 26px;"><div style="display:inline-block;margin:0 0 14px;padding:6px 10px;border-radius:999px;background:#fff3bf;color:#876500;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;">Oportunidad registrada</div><h1 class="email-title" style="margin:0 0 10px;font-size:28px;line-height:1.15;color:#11151c;">' . $safeService . '</h1><p style="margin:0 0 6px;font-size:16px;line-height:1.55;color:#303842;"><strong>' . $safeName . '</strong> envio una solicitud desde la pagina web.</p><p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#586170;">Revisa los datos y continua el seguimiento desde el CRM.</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;margin:0 0 20px;">' . $rows . '</table><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" bgcolor="#d6a91f" style="border-radius:10px;"><a class="email-button" href="' . $safeCrmUrl . '" style="display:block;padding:15px 20px;font-size:16px;font-weight:800;color:#11151c;text-decoration:none;line-height:1.2;">Abrir oportunidad en CRM</a></td></tr></table><p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#6b7280;">Enlace directo: <a class="email-link" href="' . $safeCrmUrl . '" style="color:#876500;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">' . $safeCrmUrl . '</a></p></td></tr><tr><td style="padding:18px 26px;background:#f7f4ee;border-top:1px solid #e5dccb;"><p style="margin:0;font-size:12px;line-height:1.6;color:#69727f;">ID Industrial - Solicitudes web</p></td></tr></table></td></tr></table></body></html>';
+  return idindustrial_cotizacion_correo_admin_html(idindustrial_quote_request_fields($data), trim((string) ($data['service'] ?? '')), trim((string) ($data['name'] ?? '')), $crmUrl);
 }
 
 function idindustrial_quote_request_client_email_html(array $data): string
 {
-  $safeName = crm_email_h(trim((string) ($data['name'] ?? '')) ?: 'cliente');
-  $rows = idindustrial_quote_request_rows($data);
-  return '<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Solicitud recibida</title><style>@media only screen and (max-width:520px){.email-shell{padding:12px 8px!important}.email-card{border-radius:0!important}.email-pad{padding:22px 18px!important}.email-title{font-size:24px!important}.email-step{display:block!important;width:100%!important;box-sizing:border-box!important;margin-bottom:8px!important}}</style></head><body style="margin:0;padding:0;background:#f4f1eb;font-family:Arial,Helvetica,sans-serif;color:#11151c;-webkit-text-size-adjust:100%;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="email-shell" style="background:#f4f1eb;margin:0;padding:24px 12px;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="email-card" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #ded6c8;border-radius:14px;overflow:hidden;border-collapse:separate;"><tr><td style="background:#101312;padding:24px 26px;"><div style="font-size:12px;letter-spacing:4px;font-weight:800;color:#f3c433;text-transform:uppercase;line-height:1.4;">ID Industrial</div><div style="margin-top:8px;font-size:22px;line-height:1.2;font-weight:800;color:#ffffff;">Solicitud recibida</div></td></tr><tr><td class="email-pad" style="padding:28px 26px;"><div style="display:inline-block;margin:0 0 14px;padding:6px 10px;border-radius:999px;background:#e9f7f0;color:#176044;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;">Confirmacion</div><h1 class="email-title" style="margin:0 0 10px;font-size:28px;line-height:1.15;color:#11151c;">Gracias, ' . $safeName . '</h1><p style="margin:0 0 20px;font-size:15px;line-height:1.65;color:#586170;">Recibimos tu solicitud de cotizacion. Nuestro equipo revisara la informacion y te contactara para confirmar alcance, tiempos y siguientes pasos.</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;margin:0 0 18px;">' . $rows . '</table><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 18px;"><tr><td class="email-step" width="33.33%" style="padding:10px;border:1px solid #e8dfcf;background:#fffdf8;font-size:13px;line-height:1.45;color:#303842;"><strong style="display:block;color:#876500;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px;">1. Revision</strong>Validamos los detalles enviados.</td><td class="email-step" width="33.33%" style="padding:10px;border:1px solid #e8dfcf;background:#fffdf8;font-size:13px;line-height:1.45;color:#303842;"><strong style="display:block;color:#876500;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px;">2. Contacto</strong>Confirmamos alcance y prioridad.</td><td class="email-step" width="33.33%" style="padding:10px;border:1px solid #e8dfcf;background:#fffdf8;font-size:13px;line-height:1.45;color:#303842;"><strong style="display:block;color:#876500;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px;">3. Propuesta</strong>Preparamos la ruta tecnica.</td></tr></table><p style="margin:0;font-size:13px;line-height:1.6;color:#6b7280;">Si necesitas agregar informacion, responde este correo o contactanos por WhatsApp.</p></td></tr><tr><td style="padding:18px 26px;background:#f7f4ee;border-top:1px solid #e5dccb;"><p style="margin:0;font-size:12px;line-height:1.6;color:#69727f;">ID Industrial - Ingenieria industrial en Queretaro y Bajio</p></td></tr></table></td></tr></table></body></html>';
+  return idindustrial_cotizacion_correo_cliente_html(idindustrial_quote_request_fields($data), trim((string) ($data['name'] ?? '')));
 }
 
 $homeCarouselItems = [

@@ -40,7 +40,8 @@ $externo = static function (string $url, string $texto): string {
   return '<a href="' . htmlspecialchars($url) . '" target="_blank" rel="noopener">' . htmlspecialchars($texto) . '</a>';
 };
 
-$enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'incendios');
+// «Mitigación de incendios» en el formulario de Contacto; «Detección de incendios» es Alarmas.
+$enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'mitigacion');
 // Botón para las llamadas principales; enlace de texto para las que son una frase.
 $cta = static function (string $texto, ?string $enlace = null) use ($enlaceCotizar): void {
   echo '<p class="servicio-cta"><a class="button button--primary" href="' . htmlspecialchars($enlace ?? $enlaceCotizar) . '">' . htmlspecialchars($texto) . '</a></p>';
@@ -430,7 +431,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La aplicación está orientada a responsables de Seguridad e Higiene, EHS, brigadas de emergencia, brigadas de evacuación y personal de mantenimiento que necesita dar seguimiento a los eventos relacionados con los sistemas contra incendios.</p>
         <p>La organización de registros y actividades puede apoyar la preparación documental para procesos de revisión y gestión ante Protección Civil.</p>
         <p>Bitácora ID no sustituye dictámenes, inspecciones, pruebas, certificaciones ni decisiones de la autoridad competente. Tampoco garantiza por sí sola la obtención de un Vo.Bo.</p>
-        <?php $ctaEnlace('Solicita una demostración de Bitácora ID', idindustrial_enlace_cotizar($basePath, 'iot')); ?>
+        <?php $ctaEnlace('Solicita una demostración de Bitácora ID', idindustrial_enlace_cotizar($basePath, 'bitacora')); ?>
         <?php idindustrial_banner([
           'pagina' => 'bitacora',
           'imagen' => 'assets/img/bitacora-id-app-mantenimiento-industrial.webp',

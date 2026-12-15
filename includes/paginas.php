@@ -18,7 +18,7 @@ function idindustrial_paginas(): array
     'cableado' => ['nombre' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
     'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
     'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/', 'mientras' => '#bitacora-id'],
-    'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/', 'mientras' => '#cotizacion'],
+    'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/'],
     // Sin menú: se llega por banners y por el pie. No tiene 'mientras': sus banners no salen
     // hasta que la página exista.
     'data-center' => ['nombre' => 'Design & Build Data Centers', 'ruta' => 'design-build-data-center-queretaro/'],
@@ -36,11 +36,11 @@ function idindustrial_ruta(string $clave): ?string
   return $pagina['mientras'] ?? null;
 }
 
-// Enlace del botón «Cotizar» con el servicio ya elegido. El formulario vive hoy en Inicio (se abre
-// solo con ?servicio=); cuando exista /contacto/, irá ahí. $servicio es una clave de
-// $serviceParamMap en index.php (cctv, accesos, cableado, incendios…).
+// Enlace del botón «Cotizar» con el servicio ya elegido: el formulario de /contacto/ y, si esa
+// página no existe, el de Inicio (se abre solo con ?servicio=). $servicio es una clave de
+// idindustrial_cotizacion_servicios() en includes/cotizacion.php (cctv, accesos, cableado…).
 function idindustrial_enlace_cotizar(string $base, string $servicio): string
 {
   $destino = is_file(dirname(__DIR__) . '/contacto/index.php') ? 'contacto/' : '';
-  return $base . $destino . '?servicio=' . rawurlencode($servicio);
+  return $base . $destino . '?servicio=' . rawurlencode($servicio) . ($destino !== '' ? '#solicitud' : '');
 }

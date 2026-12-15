@@ -33,9 +33,8 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 
 ## Preguntas abiertas
 
-- **Formulario.** El formulario de hoy (en Inicio) no tiene la opción «Centro de Datos» que trae
-  el PDF: mientras, los botones de esta página lo abren con «Otro». Se agrega cuando se haga
-  Contacto, que lleva los campos del PDF.
+- ~~**Formulario.**~~ Resuelto: el formulario de Contacto ya tiene «Centro de Datos» y los botones
+  de esta página lo abren con esa opción.
 - **Imágenes.** El PDF da los textos de 3 slides («Ingeniería y cuadrillas para integración
   tecnológica», «Seguridad electrónica y conectividad», «De la ingeniería a la instalación») y una
   tabla de 12 imágenes con nombre y alt, pero no las imágenes. La página va sin portada hasta que

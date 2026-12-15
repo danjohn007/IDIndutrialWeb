@@ -147,6 +147,16 @@ cada página.
   queda para Contacto; aquí, un enlace. Los botones abren el formulario con «Otro» hasta que
   Contacto traiga la opción «Centro de Datos». Pieza nueva: H4 (preguntas dentro de un H3 y
   grupos de checklist en tarjetas `.servicio-tipos`).
+- **Contacto, hecha el 15-dic-2026.** `contacto/`; el menú ya lleva ahí. Cambios al texto:
+  `docs/web-nueva/correcciones/contacto.md`. Adelanta el paso 4: el formulario tiene los campos del
+  PDF, lo procesa `includes/cotizacion.php` (manda al CRM como el de Inicio) y avisa
+  `generate_lead` al `dataLayer`. Las plantillas de correo de Inicio se movieron ahí sin cambios
+  (salida idéntica, comprobado). Los botones «Cotizar» de todas las páginas llevan a
+  `/contacto/?servicio=…#solicitud`; las claves están en `idindustrial_cotizacion_servicios()`.
+  Data Center ya abre con «Centro de Datos». `includes/datos.php` gana `mapa`. Al rehacer Inicio,
+  su modal y su manejo del POST pueden irse: sus botones llevarían aquí. Ojo al probar en local: el
+  envío se guarda en `crm/data/idindustrial_crm.sqlite` (ignorada por git); los correos no salen
+  porque el SMTP está apagado.
 
 ### Paso 4. Formulario y analítica
 

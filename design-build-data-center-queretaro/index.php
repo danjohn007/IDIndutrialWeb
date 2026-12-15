@@ -25,9 +25,7 @@ $migas = [
   ['nombre' => 'Design & Build Data Centers'],
 ];
 
-// El formulario de hoy no tiene opción «Centro de Datos» (el del PDF sí): va con «Otro» hasta que
-// exista /contacto/.
-$enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'otro');
+$enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'data-center');
 $enlaceContacto = $basePath . idindustrial_ruta('contacto');
 $cta = static function (string $texto, ?string $enlace = null) use ($enlaceCotizar): void {
   echo '<p class="servicio-cta"><a class="button button--primary" href="' . htmlspecialchars($enlace ?? $enlaceCotizar) . '">' . htmlspecialchars($texto) . '</a></p>';

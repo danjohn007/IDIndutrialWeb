@@ -29,6 +29,8 @@ function idindustrial_datos(): array
       'cp' => '76140',
       'pais' => 'MX',
     ],
+    // Del PDF de Contacto: la ficha de Google Maps de ID Industrial.
+    'mapa' => 'https://maps.app.goo.gl/s4SEcwtkFEAnRWCU6',
 
     // Del PDF de Contacto.
     'horario' => [
