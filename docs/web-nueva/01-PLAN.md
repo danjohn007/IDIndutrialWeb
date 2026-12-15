@@ -1,0 +1,107 @@
+# Plan de la web nueva: cómo se trabaja y en qué orden
+
+Definido el 14-dic-2026. Qué piden, decisiones y dudas: [00-QUE-PIDEN.md](00-QUE-PIDEN.md). Este
+archivo es para retomar el trabajo en una sesión nueva sin volver a investigar.
+
+## 1. Reglas
+
+- **Rama `web-nueva`**, creada desde `feature/integracion-iot` (la publicada, commit `5301022`).
+  No tiene rama remota: al subirla, `git push -u origin web-nueva`. **Nunca** se hace push a
+  `feature/integracion-iot` ni a `main` sin que Luis lo pida.
+- **No se tocan** `crm/`, `IoT/`, `paquetes_cpanel/` ni las reglas de `crm/` e `IoT/` del
+  `.htaccess`. El sitio nuevo cambia solo las páginas públicas, `includes/`, `assets/`,
+  `sitemap.xml`, `robots.txt` y la parte pública del `.htaccess`.
+- `docs/` no se publica: lo bloquea `docs/.htaccess`.
+- Los textos son los de los PDF, **sin reescribirlos**. Solo se aplican las correcciones de
+  Requisitos, y cada una se marca para que el cliente la apruebe.
+- Un H1 por página; H2 y H3 por jerarquía, no por tamaño.
+- Todas las URL terminan en `/`.
+- El JSON-LD va en el HTML que imprime PHP, nunca inyectado con JavaScript.
+- Español de México.
+- Probar en local con `php -S 127.0.0.1:8297 router.php` desde la raíz. El 8099 del README es de ID
+  Gym, y Windows reserva del 8086 al 8185.
+
+## 2. Orden de trabajo
+
+Cada paso cabe en una sesión y termina con un commit en `web-nueva`.
+
+### Paso 1. Base compartida (sin cambiar todavía el contenido de las páginas)
+
+1. **`includes/datos.php`, nuevo.** Teléfonos 442 598 6318 y 442 219 8567, WhatsApp `524425986318`,
+   dirección Av. Paseo de la Constitución 100, int. 3, Villas del Parque, 76140 Santiago de
+   Querétaro, Qro., horario, redes y correo. El correo queda pendiente de la duda 1 de §8.2: mientras,
+   el que ya usa cada página. Las páginas y `footer.php` leen de aquí.
+2. **`includes/head.php`.**
+   - Quitar el `LocalBusiness` fijo.
+   - Imprimir `$jsonLd`, un arreglo PHP que define cada página, con `json_encode`.
+   - `Organization` y `WebSite` solo los arma Inicio (ejemplo en 00-QUE-PIDEN §4.2).
+   - Quitar `meta keywords`: Google la ignora.
+   - Dejar listo el lugar del GTM, apagado hasta tener el `GTM-XXXX`.
+3. **`includes/navbar.php`.** El menú de 00-QUE-PIDEN §3.1, con Reloj checador como submenú de Control
+   de accesos y el botón «Acceso clientes» a `crm/portal` sin cambios.
+4. **`includes/banner.php` y `includes/migas.php`, nuevos.**
+   - Banner de enlace interno: imagen, texto y enlace descriptivo (§3.4).
+   - Migas visibles, más su `BreadcrumbList` en `$jsonLd`.
+5. **Revisar** que Inicio y las 5 páginas actuales sigan abriendo igual en local y que `/crm/portal`
+   no cambie.
+
+### Paso 2. Página modelo: CCTV
+
+- Carpeta `instalacion-camaras-seguridad-queretaro/index.php`, con el texto del PDF de CCTV y sus
+  correcciones (00-QUE-PIDEN §3.2).
+- Lleva sus imágenes renombradas (§5), su JSON-LD (`WebPage`, `Service` y `BreadcrumbList`) y sus
+  banners.
+- La vieja `instalacion-camaras-seguridad-industrial-queretaro/` se borra y su 301 va en el
+  `.htaccess`.
+- Se revisa con el Rich Results Test (pegando el HTML) y con PageSpeed en local.
+- **Esta página es el molde de las demás.** Antes de seguir, Luis la revisa.
+
+### Paso 3. Resto de páginas
+
+En este orden: Control de accesos → Reloj checador (ID human) → Alarmas → Sistemas contraincendios
+→ Cableado (misma URL de hoy) → Quiénes somos/DRO → Data Center → Contacto → Bitácora ID → Inicio
+(con la sección de clientes que ya existe) → 404. Las 301 de §3.5 se agregan conforme se reemplaza
+cada página.
+
+### Paso 4. Formulario y analítica
+
+- El formulario de cotización sigue mandando al CRM (`crm_public_url('', [], 'cotizacion')`), con
+  los campos del PDF de Contacto.
+- Al confirmar el envío se dispara `generate_lead` en el `dataLayer`.
+- GTM se prende cuando el cliente dé las cuentas.
+
+### Paso 5. Cierre
+
+- `sitemap.xml` con todas las URL nuevas.
+- `robots.txt`, conservando `Disallow: /crm/`.
+- Revisión de 00-QUE-PIDEN §6: encabezados, enlaces rotos, `alt`, celular y accesibilidad.
+- Paquete para cPanel, como los de `paquetes_cpanel/`.
+- Sitio de prueba con `noindex`.
+
+## 3. Lo que no depende del cliente y lo que sí
+
+**Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.
+
+**Espera al cliente** (00-QUE-PIDEN §0.2):
+
+| Falta | Mientras tanto |
+|---|---|
+| Correo | Se usa el de hoy |
+| Texto de Bitácora ID | Se arma con la sección del inicio actual |
+| Aire acondicionado | La página se queda como está |
+| Respaldo de afirmaciones | Se publican suavizadas |
+| Imágenes faltantes | Se usan las que hay o ninguna |
+| Accesos de hosting, DNS y Google | — |
+
+## 4. Archivos que se van a tocar
+
+| Archivo o carpeta | Cambio |
+|---|---|
+| `includes/head.php`, `navbar.php`, `footer.php` | Paso 1 |
+| `includes/datos.php`, `banner.php`, `migas.php` | Nuevos |
+| `index.php` | Inicio nuevo |
+| Una carpeta por página (00-QUE-PIDEN §3.1) | Nuevas o reemplazadas |
+| `assets/img/` | Imágenes renombradas (§5) |
+| `assets/css/styles.css` y su `.min` | Estilos de banner, migas y página de servicio |
+| `.htaccess` (solo la parte pública) | Las 301 |
+| `sitemap.xml` y `robots.txt` | Paso 5 |
