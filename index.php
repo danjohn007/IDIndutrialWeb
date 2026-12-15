@@ -1,31 +1,44 @@
 <?php
-$siteUrl = 'https://idindustrial.com.mx/';
-$publicOrigin = 'https://idindustrial.com.mx';
+// Inicio (01-PLAN, paso 3). Texto: «página de inicio ID industrial Nov 26.docx», sin reescribirlo;
+// sus H1 y H2 no vienen en el Word y van los de 00-QUE-PIDEN §3.2. De la página de inicio de hoy solo
+// se conserva la sección de clientes (las 13 tarjetas publicadas, con zona y ubicación). Cada cambio
+// al texto lleva un comentario CORRECCIÓN y está en docs/web-nueva/correcciones/inicio.md.
+// El formulario ya no vive aquí: los botones llevan a /contacto/ (includes/cotizacion.php).
+// Organization y WebSite van solo en esta página; las demás los citan por @id (00-QUE-PIDEN §4.1).
+$basePath = '';
 $assetUrlBase = 'https://idindustrial.com.mx/';
+$canonicalUrl = 'https://idindustrial.com.mx/';
+
 require_once __DIR__ . '/includes/datos.php';
-$whatsapp = idindustrial_datos()['whatsapp'];
-$contactEmail = idindustrial_datos()['correo'];
-$currentSection = 'inicio';
+require_once __DIR__ . '/includes/paginas.php';
+require_once __DIR__ . '/includes/banner.php';
+require_once __DIR__ . '/includes/indice.php';
 require_once __DIR__ . '/crm/lib/database.php';
-require_once __DIR__ . '/includes/cotizacion.php';
+
 if (crm_uses_legacy_php_url('index.php')) {
   header('Location: ' . crm_public_url('', $_GET), true, 301);
   exit;
 }
 
-$title = 'Infraestructura industrial en Querétaro | ID Industrial';
-$description = 'Ingeniería industrial en Querétaro para cableado estructurado, fibra óptica, CCTV, control de accesos, detección de incendios y sistemas HVAC.';
-$keywords = 'ID Industrial, infraestructura industrial Querétaro, cableado estructurado Querétaro, CCTV industrial, control de accesos Querétaro, HVAC industrial';
-$requestPath = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
-$canonicalUrl = rtrim($publicOrigin, '/') . ($requestPath === '/' ? '/' : $requestPath);
-// Organization y WebSite van solo aquí; las demás páginas los citan por @id (00-QUE-PIDEN §4.1).
+// Los enlaces de hoy a «/?servicio=…#cotizacion» (la página de HVAC, marcadores, correos viejos)
+// abrían aquí el formulario: ahora van al de Contacto con el mismo servicio.
+if (isset($_GET['servicio']) && is_string($_GET['servicio'])) {
+  header('Location: ' . idindustrial_enlace_cotizar('/', $_GET['servicio']), true, 302);
+  exit;
+}
+
+// CORRECCIÓN: el Word no trae title ni description; van los de 00-QUE-PIDEN §3.2 (la description,
+// nueva, para aprobar).
+$title = 'ID Industrial | Infraestructura industrial en Querétaro';
+$description = 'Ingeniería e instalación de infraestructura industrial en Querétaro: CCTV, cableado y fibra óptica, data centers, incendios, control de accesos y DRO.';
+
 $jsonLd = [
   idindustrial_jsonld_organizacion(),
   idindustrial_jsonld_sitio(),
   [
     '@type' => 'WebPage',
-    '@id' => $siteUrl . '#webpage',
-    'url' => $siteUrl,
+    '@id' => $canonicalUrl . '#webpage',
+    'url' => $canonicalUrl,
     'name' => $title,
     'description' => $description,
     'inLanguage' => 'es-MX',
@@ -33,853 +46,251 @@ $jsonLd = [
     'about' => ['@id' => idindustrial_id_org()],
   ],
 ];
-try {
-  $crmPdoForQuoteEmail = crm_db();
-  $quoteRequestAdminEmail = crm_quote_request_admin_email($crmPdoForQuoteEmail, $contactEmail);
-  $quoteRequestSecondaryEmail = crm_quote_request_secondary_email($crmPdoForQuoteEmail);
-} catch (Throwable $error) {
-  $crmConfig = crm_config();
-  $quoteRequestAdminEmail = trim((string) ($crmConfig['quote_request_admin_email'] ?? $contactEmail));
-  $quoteRequestSecondaryEmail = trim((string) ($crmConfig['quote_request_secondary_email'] ?? ''));
-  if (!filter_var($quoteRequestAdminEmail, FILTER_VALIDATE_EMAIL)) {
-    $quoteRequestAdminEmail = $contactEmail;
-  }
-  if (!filter_var($quoteRequestSecondaryEmail, FILTER_VALIDATE_EMAIL)) {
-    $quoteRequestSecondaryEmail = '';
-  }
-}
-$publicClients = [];
-try {
-  $publicClients = crm_public_clients();
-} catch (Throwable $error) {
-  error_log('Public clients unavailable: ' . $error->getMessage());
-}
 
-function idindustrial_mobile_image($image)
-{
-  $candidate = str_replace('assets/img/optimized/', 'assets/img/optimized/mobile/', $image);
-  return is_file(__DIR__ . '/' . $candidate) ? $candidate : $image;
-}
-
-function idindustrial_quote_request_fields(array $data): array
-{
-  $desiredDate = trim((string) ($data['desired_execution_date'] ?? ''));
-  if ($desiredDate !== '') {
-    $dateObject = DateTimeImmutable::createFromFormat('!Y-m-d', $desiredDate);
-    $desiredDate = $dateObject ? $dateObject->format('d/m/Y') : $desiredDate;
-  }
-  $attachmentNames = array_values(array_filter(array_map('strval', (array) ($data['attachment_names'] ?? []))));
-  $fields = [
-    'Nombre' => trim((string) ($data['name'] ?? '')),
-    'Empresa' => trim((string) ($data['company'] ?? '')),
-    'Correo' => trim((string) ($data['email'] ?? '')),
-    'Teléfono WhatsApp' => trim((string) ($data['phone'] ?? '')),
-    'Tipo de solicitud' => trim((string) ($data['request_type'] ?? '')),
-    'Servicio de interés' => trim((string) ($data['service'] ?? '')),
-    'Locación del proyecto' => trim((string) ($data['city'] ?? '')),
-    'Fecha deseada de ejecución' => $desiredDate,
-    'Adjuntos' => implode("\n", $attachmentNames),
-    'Mensaje' => trim((string) ($data['message'] ?? '')),
-  ];
-  return $fields;
-}
-
-// Las plantillas viven en includes/cotizacion.php, que también usa Contacto.
-function idindustrial_quote_request_admin_email_html(array $data, string $crmUrl): string
-{
-  return idindustrial_cotizacion_correo_admin_html(idindustrial_quote_request_fields($data), trim((string) ($data['service'] ?? '')), trim((string) ($data['name'] ?? '')), $crmUrl);
-}
-
-function idindustrial_quote_request_client_email_html(array $data): string
-{
-  return idindustrial_cotizacion_correo_cliente_html(idindustrial_quote_request_fields($data), trim((string) ($data['name'] ?? '')));
-}
-
-$homeCarouselItems = [
-  [
-    'image' => 'assets/img/optimized/home-hero-cableado.jpg',
-    'alt' => '',
-    'width' => 1920,
-    'height' => 500,
-    'label' => 'Cableado estructurado',
-  ],
-  [
-    'image' => 'assets/img/optimized/home-hero-cctv.jpg',
-    'alt' => '',
-    'width' => 1920,
-    'height' => 500,
-    'label' => 'CCTV industrial',
-  ],
-  [
-    'image' => 'assets/img/optimized/home-hero-control-acceso.jpg',
-    'alt' => '',
-    'width' => 1920,
-    'height' => 500,
-    'label' => 'Control de accesos',
-  ],
-  [
-    'image' => 'assets/img/optimized/home-hero-servidores.jpg',
-    'alt' => '',
-    'width' => 1920,
-    'height' => 500,
-    'label' => 'Servidores y sites',
-  ],
-  [
-    'image' => 'assets/img/optimized/home-hero-logicas.jpg',
-    'alt' => '',
-    'width' => 1920,
-    'height' => 500,
-    'label' => 'Lógicas industriales',
-  ],
+// Inicio no tiene imágenes propias (00-QUE-PIDEN §5, «pedir a Rodrigo»). Mientras, la portada usa
+// un slide de cada página de servicio, con su mismo alt.
+$slides = [
+  ['imagen' => 'assets/img/instalacion-cctv-industrial-queretaro.webp', 'alt' => 'Ingeniería e instalación de CCTV industrial: cámara domo con IA vigilando una zona industrial de noche'],
+  ['imagen' => 'assets/img/control-acceso-naves-industriales.webp', 'alt' => 'Técnicos instalan CCTV y control de accesos para personal en una nave industrial'],
+  ['imagen' => 'assets/img/alarma-contra-incendios-queretaro.webp', 'alt' => 'Tecnología de última generación: estación manual de alarma contra incendios'],
+  ['imagen' => 'assets/img/sistema-contra-incendios-nave-industrial-queretaro.webp', 'alt' => 'Ingeniería e instalación de sistemas contra incendios: ingeniero revisa tuberías y válvulas en una nave industrial'],
 ];
 
-$heroDesktopImage = $homeCarouselItems[0]['image'];
-$heroMobileImage = $homeCarouselItems[0]['image'];
-
-$serviceOverview = [
-  [
-    'id' => 'deteccion-incendios',
-    'title' => 'Detección de incendios',
-    'copy' => 'Paneles, sensores, rociadores y mitigación especializada para áreas críticas.',
-    'application' => 'Aplicación: producción, almacenes, cuartos técnicos y corporativos.',
-    'href' => 'sistemas-contra-incendios-queretaro/',
-    'image' => 'assets/img/optimized/service-card-deteccion-incendios.jpg',
-    'alt' => 'Panel de detección de incendios industrial',
-    'width' => 1254,
-    'height' => 1254,
-    'badge' => 'Seguridad',
-    'linkText' => 'Ver detección y mitigación de incendios',
-  ],
-  [
-    'id' => 'sistemas-hvac',
-    'title' => 'Sistemas HVAC',
-    'copy' => 'Climatización, ventilación, chillers y soporte técnico para continuidad operativa.',
-    'application' => 'Aplicación: oficinas, cuartos técnicos y procesos de precisión.',
-    'href' => 'instalacion-aire-acondicionado-industrial-queretaro/',
-    'image' => 'assets/img/optimized/service-card-hvac-industrial.jpg',
-    'alt' => 'Sistemas HVAC industriales',
-    'width' => 1280,
-    'height' => 960,
-    'badge' => 'Climatización',
-    'linkText' => 'Consultar sistemas HVAC industriales',
-  ],
-  [
-    'id' => 'cctv-industrial',
-    'title' => 'CCTV industrial',
-    'copy' => 'Videovigilancia, grabación, monitoreo e integración con red y accesos.',
-    'application' => 'Aplicación: perímetros, casetas, producción y edificios corporativos.',
-    'href' => 'instalacion-camaras-seguridad-queretaro/',
-    'image' => 'assets/img/optimized/service-card-cctv-industrial.jpg',
-    'alt' => 'Sistema de CCTV industrial en Querétaro',
-    'width' => 1254,
-    'height' => 1254,
-    'badge' => 'Videovigilancia',
-    'linkText' => 'Ver más',
-  ],
-  [
-    'id' => 'cableado-estructurado',
-    'title' => 'Cableado estructurado',
-    'copy' => 'Redes de voz y datos, racks, canalización, fibra óptica y pruebas para operación estable.',
-    'application' => 'Aplicación: plantas, oficinas, sites y naves industriales.',
-    'href' => 'industriales/cableado-estructurado-queretaro/',
-    'image' => 'assets/img/optimized/service-card-cableado-estructurado.jpg',
-    'alt' => 'Cableado estructurado industrial en Querétaro',
-    'width' => 1280,
-    'height' => 960,
-    'badge' => 'Infraestructura',
-    'linkText' => 'Conocer soluciones de cableado estructurado',
-  ],
-  [
-    'id' => 'fibra-optica',
-    'title' => 'Fibra óptica',
-    'copy' => 'Backbone, fusiones, enlaces y certificación para redes de alto desempeño.',
-    'application' => 'Aplicación: campus industriales, naves y edificios conectados.',
-    'href' => '#contacto',
-    'image' => 'assets/img/optimized/service-card-fibra-optica.jpg',
-    'alt' => 'Instalación de fibra óptica en Querétaro',
-    'width' => 1254,
-    'height' => 1254,
-    'badge' => 'Conectividad',
-    'linkText' => 'Explorar soluciones de fibra óptica',
-  ],
-  [
-    'id' => 'control-accesos',
-    'title' => 'Control de Accesos',
-    'copy' => 'Biométricos, tarjetas, plumas, perfiles de acceso, registros e integración con CCTV.',
-    'application' => 'Aplicación: personal, proveedores, visitantes y áreas restringidas.',
-    'href' => 'control-de-acceso-empresarial-queretaro/',
-    'image' => 'assets/img/optimized/service-card-control-accesos.jpg',
-    'alt' => 'Control de accesos biométrico industrial',
-    'width' => 1254,
-    'height' => 1254,
-    'badge' => 'Trazabilidad',
-    'linkText' => 'Conocer control de acceso para empresas',
-  ],
-  [
-    'id' => 'smart-factories-iot',
-    'title' => 'Smart Factories / IoT',
-    'copy' => 'Sensores, monitoreo remoto, tableros e integración de datos para conectar procesos y equipos industriales.',
-    'application' => 'Aplicación: producción, mantenimiento, energía, alertas y trazabilidad operativa.',
-    'href' => '#cotizacion',
-    'image' => 'assets/img/optimized/home-hero-logicas.jpg',
-    'alt' => 'Monitoreo para Smart Factories e IoT industrial',
-    'width' => 1920,
-    'height' => 500,
-    'badge' => 'Industria 4.0',
-    'linkText' => 'Cotizar Smart Factories e IoT',
-  ],
+// La sección de clientes de la página publicada hoy, tal cual (nombre, zona y ubicación en Maps).
+$clientes = [
+  ['Hansol', 'Parque Industrial Tres Naciones, SLP', 'https://maps.app.goo.gl/z8u1Am16wviwESuw8'],
+  ['Woshing', 'Parque Industrial Tres Naciones, SLP', 'https://maps.app.goo.gl/aMsQYeMznmX9ZvsP8'],
+  ['WIESAUPLAST', 'Parque Industrial Opción, San José Iturbide, Guanajuato', 'https://maps.app.goo.gl/piqTEt9fy9D7WjLN7'],
+  ['AB Mexco', 'Parque Industrial Opción, San José Iturbide, Guanajuato', 'https://maps.app.goo.gl/bMpp6aH8AcwspDfv5'],
+  ['AIQ', 'Aeropuerto Internacional de Querétaro · Colón', 'https://maps.app.goo.gl/pPnYYDDm6gqnrjMA8'],
+  ['Deadong HEMEX', 'Dulces Nombres, Nuevo León', 'https://maps.app.goo.gl/sDkaM9Tk9ydbGNmh7'],
+  ['DR-ENC', 'Parque Industrial Querétaro', 'https://maps.app.goo.gl/BAnQaZJTM63zoJ5y7'],
+  ['Global Daechang', 'Zona de Industria Minera, Querétaro', 'https://maps.app.goo.gl/APWDCiB3qZSKs1PT7'],
+  ['Harman', 'Parque Industrial Querétaro', 'https://maps.app.goo.gl/m3UrkbX935Sc3kP57'],
+  ['Michelin', 'Fraccionamiento Industrial Benito Juárez', 'https://maps.app.goo.gl/kKzt7MPScshoLMEYA'],
+  ['Pollux', 'VYNMSA Querétaro Industrial Park', 'https://maps.app.goo.gl/ZdvFDgQafnvC8RRQ9'],
+  ['PSSL Seguridad', 'León, Guanajuato', 'https://maps.app.goo.gl/XW825M5Gb36x2Fy19'],
+  ['Samsung EA', 'Parque Industrial Querétaro', 'https://maps.app.goo.gl/CWBbtHUuzG3d1qwC6'],
 ];
 
-$trustItems = [
-  'Levantamiento técnico en sitio para definir rutas, puntos críticos y condiciones reales de operación.',
-  'Soluciones adaptadas a la infraestructura existente y al crecimiento previsto de cada planta o edificio.',
-  'Instalación, pruebas y puesta en marcha con entregables técnicos para mantenimiento posterior.',
-  'Integración entre redes, CCTV, accesos, HVAC y sistemas de seguridad cuando el proyecto lo requiere.',
-  'Mantenimiento preventivo y correctivo para conservar disponibilidad y trazabilidad.',
-  'Documentación clara para operación, soporte y futuras ampliaciones.',
-];
+$enlaceContacto = $basePath . idindustrial_ruta('contacto') . '#solicitud';
+$bannerSizes = '(max-width: 1100px) calc(100vw - 40px), 760px';
 
-$processSteps = [
-  ['title' => 'Levantamiento y diagnóstico técnico', 'copy' => 'Visitamos sitio, revisamos infraestructura existente, riesgos operativos, rutas y puntos críticos.'],
-  ['title' => 'Ingeniería y propuesta de solución', 'copy' => 'Definimos alcance, materiales, arquitectura, prioridades y criterios técnicos para instalación.'],
-  ['title' => 'Suministro e instalación', 'copy' => 'Ejecutamos canalización, montaje, cableado, configuración e integración con orden de obra.'],
-  ['title' => 'Pruebas y puesta en operación', 'copy' => 'Validamos funcionamiento, cobertura, conectividad, alarmas, registros y continuidad del sistema.'],
-  ['title' => 'Documentación, capacitación y soporte', 'copy' => 'Entregamos memoria técnica, recomendaciones de operación y ruta de mantenimiento.'],
-];
-
-$bitacoraItems = [
-  ['title' => 'Solicitudes y reportes', 'copy' => 'Tus equipos pueden levantar reportes técnicos con contexto, ubicación y prioridad desde el portal.'],
-  ['title' => 'Seguimiento visible', 'copy' => 'Cada solicitud conserva estatus, respuesta del equipo, fecha objetivo y responsable de atención.'],
-  ['title' => 'Historial del proyecto', 'copy' => 'La bitácora concentra evidencias, cotizaciones, mantenimiento y acuerdos posteriores a la entrega.'],
-];
-
-$bitacoraStatuses = [
-  ['label' => 'Recibida', 'meta' => 'Solicitud registrada'],
-  ['label' => 'En revisión', 'meta' => 'Alcance y prioridad'],
-  ['label' => 'Programada', 'meta' => 'Atención coordinada'],
-  ['label' => 'Resuelta', 'meta' => 'Cierre documentado'],
-];
-$recommendations = [
-  [
-    'tag' => 'Red industrial',
-    'title' => 'Qué revisar antes de intervenir una red industrial',
-    'copy' => 'Ubicación de racks, rutas disponibles, energía, etiquetado, densidad de nodos y ventanas de trabajo.',
-  ],
-  [
-    'tag' => 'HVAC',
-    'title' => 'Señales de alerta en un sistema HVAC',
-    'copy' => 'Variaciones térmicas, ruido, humedad, consumo inusual o paros intermitentes suelen anticipar fallas.',
-  ],
-  [
-    'tag' => 'Seguridad',
-    'title' => 'Ventajas de integrar accesos, CCTV y bitácoras',
-    'copy' => 'Cada evento queda asociado a persona, hora, zona y evidencia visual para auditoría y operación diaria.',
-  ],
-];
-
-$serviceOptions = [
-  'Cableado estructurado',
-  'Detección de incendios',
-  'Sistemas HVAC',
-  'CCTV industrial',
-  'Fibra óptica',
-  'Control de Accesos',
-  'Soporte técnico / Bitácora ID',
-  'Smart Factories / IoT',
-  'Otro',
-];
-
-$serviceParamMap = [
-  'cableado' => 'Cableado estructurado',
-  'incendios' => 'Detección de incendios',
-  'hvac' => 'Sistemas HVAC',
-  'cctv' => 'CCTV industrial',
-  'fibra' => 'Fibra óptica',
-  'accesos' => 'Control de Accesos',
-  'iot' => 'Smart Factories / IoT',
-  'otro' => 'Otro',
-];
-
-$formStatus = null;
-$formErrors = [];
-$quoteTimezone = new DateTimeZone('America/Mexico_City');
-$quoteMinDate = new DateTimeImmutable('today', $quoteTimezone);
-$quoteMaxDate = $quoteMinDate->modify('+6 months');
-$requestTypeOptions = ['Nuevo Sistema', 'Reparación', 'Mantenimiento'];
-$formData = [
-  'name' => '',
-  'company' => '',
-  'email' => '',
-  'phone' => '',
-  'request_type' => '',
-  'service' => $serviceParamMap[$_GET['servicio'] ?? ''] ?? '',
-  'city' => '',
-  'desired_execution_date' => '',
-  'attachment_names' => [],
-  'message' => '',
-];
-
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-  $formData['name'] = trim((string) ($_POST['name'] ?? ''));
-  $formData['company'] = trim((string) ($_POST['company'] ?? ''));
-  $formData['email'] = trim((string) ($_POST['email'] ?? ''));
-  $formData['phone'] = preg_replace('/\D+/', '', (string) ($_POST['phone'] ?? '')) ?? '';
-  $formData['request_type'] = trim((string) ($_POST['request_type'] ?? ''));
-  $formData['service'] = trim((string) ($_POST['service'] ?? ''));
-  $formData['city'] = trim((string) ($_POST['city'] ?? ''));
-  $formData['desired_execution_date'] = trim((string) ($_POST['desired_execution_date'] ?? ''));
-  $formData['message'] = trim((string) ($_POST['message'] ?? ''));
-  $honeypot = trim((string) ($_POST['company_site'] ?? ''));
-  $preparedAttachments = [];
-
-  if ($honeypot !== '') {
-    $formStatus = ['type' => 'ok', 'text' => 'Gracias. Recibimos tu solicitud.'];
-  } else {
-    if ($formData['name'] === '' || mb_strlen($formData['name']) > 160) {
-      $formErrors['name'] = 'Ingresa tu nombre.';
-    }
-    if ($formData['company'] === '' || mb_strlen($formData['company']) > 190) {
-      $formErrors['company'] = 'Ingresa el nombre de tu empresa.';
-    }
-    if (!filter_var($formData['email'], FILTER_VALIDATE_EMAIL)) {
-      $formErrors['email'] = 'Ingresa un correo válido.';
-    }
-    if (strlen($formData['phone']) !== 10) {
-      $formErrors['phone'] = 'Ingresa un teléfono WhatsApp de 10 dígitos.';
-    }
-    if (!in_array($formData['request_type'], $requestTypeOptions, true)) {
-      $formErrors['request_type'] = 'Selecciona el tipo de solicitud.';
-    }
-    if (!in_array($formData['service'], $serviceOptions, true)) {
-      $formErrors['service'] = 'Selecciona el servicio de interés.';
-    }
-    if ($formData['city'] === '' || mb_strlen($formData['city']) > 160) {
-      $formErrors['city'] = 'Indica la ciudad donde se realizará el proyecto.';
-    }
-
-    $desiredDate = DateTimeImmutable::createFromFormat('!Y-m-d', $formData['desired_execution_date'], $quoteTimezone);
-    $dateIsExact = $desiredDate && $desiredDate->format('Y-m-d') === $formData['desired_execution_date'];
-    if (!$dateIsExact || $desiredDate < $quoteMinDate || $desiredDate > $quoteMaxDate) {
-      $formErrors['desired_execution_date'] = 'Elige una fecha entre hoy y los próximos 6 meses.';
-    }
-    if ($formData['message'] === '' || mb_strlen($formData['message']) > 4000) {
-      $formErrors['message'] = 'Describe brevemente los requerimientos del proyecto.';
-    }
-
-    try {
-      $preparedAttachments = crm_prepare_opportunity_attachments($_FILES['project_files'] ?? null);
-      $formData['attachment_names'] = array_column($preparedAttachments, 'original_name');
-    } catch (RuntimeException $error) {
-      $formErrors['project_files'] = $error->getMessage();
-    }
-
-    if ($formErrors) {
-      $formStatus = ['type' => 'error', 'text' => 'Revisa los campos marcados para enviar tu solicitud.'];
-    } else {
-      $leadData = [
-        'company_name' => $formData['company'],
-        'contact_name' => $formData['name'],
-        'contact_email' => $formData['email'],
-        'contact_phone' => $formData['phone'],
-        'request_type' => $formData['request_type'],
-        'service' => $formData['service'],
-        'project_location' => $formData['city'],
-        'desired_execution_date' => $formData['desired_execution_date'],
-        'notes' => $formData['message'],
-      ];
-      $opportunityId = crm_capture_public_lead($leadData, $preparedAttachments);
-      if ($opportunityId) {
-        $notificationService = $formData['service'];
-        $adminOpportunityUrl = crm_app_url('oportunidades/' . $opportunityId);
-        try {
-          crm_create_notification(crm_db(), [
-            'recipient_type' => 'admin',
-            'opportunity_id' => $opportunityId,
-            'event_type' => 'web_lead_received',
-            'title' => 'Nueva solicitud de cotización',
-            'message' => $formData['company'] . ' solicitó ' . $notificationService . ' (' . $formData['request_type'] . ').',
-            'target_url' => crm_admin_url('opportunity', $opportunityId),
-          ]);
-        } catch (Throwable $error) {
-          error_log('CRM web lead notification failed: ' . $error->getMessage());
-        }
-        try {
-          $queuedPushNotifications = crm_enqueue_quote_push_notifications(
-            crm_db(),
-            $opportunityId,
-            $formData['company'],
-            $notificationService,
-            $adminOpportunityUrl
-          );
-          if ($queuedPushNotifications > 0) {
-            $pushResult = crm_dispatch_quote_push_notifications(crm_db(), $opportunityId);
-            if (
-              !($pushResult['ok'] ?? false)
-              || (int) ($pushResult['enviadas'] ?? 0) < $queuedPushNotifications
-            ) {
-              error_log(
-                'CRM quote push immediate dispatch incomplete: '
-                . json_encode($pushResult, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-              );
-            }
-          }
-        } catch (Throwable $error) {
-          error_log('CRM quote push immediate dispatch failed: ' . $error->getMessage());
-        }
-      }
-
-      $adminOpportunityUrl = $opportunityId ? crm_app_url('oportunidades/' . $opportunityId) : crm_app_url('oportunidades');
-      $subject = 'Nueva solicitud de cotización web - ' . $formData['service'];
-      $body = "Nueva solicitud de cotización web\n\nNombre: {$formData['name']}\nEmpresa: {$formData['company']}\nCorreo: {$formData['email']}\nTeléfono WhatsApp: {$formData['phone']}\nTipo: {$formData['request_type']}\nServicio: {$formData['service']}\nLocación: {$formData['city']}\nFecha deseada: {$formData['desired_execution_date']}\nAdjuntos: " . implode(', ', $formData['attachment_names']) . "\n\nMensaje:\n{$formData['message']}\n\nAbrir en CRM: {$adminOpportunityUrl}";
-      $emailSent = crm_send_email($quoteRequestAdminEmail, $subject, $body, idindustrial_quote_request_admin_email_html($formData, $adminOpportunityUrl), [
-        'cc' => $quoteRequestSecondaryEmail !== '' ? [$quoteRequestSecondaryEmail] : [],
-        'reply_to' => $formData['email'],
-      ]);
-      $clientBody = "Hola {$formData['name']},\n\nRecibimos la solicitud de {$formData['request_type']} para {$formData['company']}.\nServicio: {$formData['service']}\nLocación: {$formData['city']}\nFecha deseada: {$formData['desired_execution_date']}\nTeléfono WhatsApp: {$formData['phone']}\n\nNuestro equipo te contactará para confirmar alcance, tiempos y siguientes pasos.\n\nID Industrial";
-      $clientEmailSent = crm_send_email($formData['email'], 'Recibimos tu solicitud - ID Industrial', $clientBody, idindustrial_quote_request_client_email_html($formData));
-      if (!$clientEmailSent) {
-        error_log('CRM web lead client copy failed for opportunity ' . (int) $opportunityId);
-      }
-
-      if ($opportunityId) {
-        $formStatus = ['type' => 'ok', 'text' => 'Listo. Registramos tu solicitud y los archivos del proyecto. Te contactaremos para preparar la cotización.'];
-        $formData = array_fill_keys(array_keys($formData), '');
-        $formData['attachment_names'] = [];
-      } else {
-        $formStatus = ['type' => 'error', 'text' => 'No fue posible guardar la solicitud y sus archivos. Intenta nuevamente o escríbenos por WhatsApp.'];
-      }
-    }
-  }
-}
 include __DIR__ . '/includes/head.php';
 include __DIR__ . '/includes/navbar.php';
 ?>
 
-<main id="inicio">
-  <section class="hero section-dark" aria-labelledby="hero-title">
-    <div class="hero-carousel" data-carousel aria-label="Especialidades ID Industrial">
-      <div class="hero-carousel__viewport">
-        <?php foreach ($homeCarouselItems as $index => $item): ?>
-          <?php
-            $slideImage = htmlspecialchars($item['image']);
-            $slideMobileImage = htmlspecialchars(idindustrial_mobile_image($item['image']));
-            $slideBackground = htmlspecialchars($assetUrlBase . $item['image']);
-            $slideMobileBackground = htmlspecialchars($assetUrlBase . idindustrial_mobile_image($item['image']));
-          ?>
-          <figure class="hero-carousel__slide <?php echo $index === 0 ? 'is-active' : ''; ?>" <?php echo $index === 0 ? 'style="--slide-image: url(\'' . $slideBackground . '\'); --slide-image-mobile: url(\'' . $slideMobileBackground . '\');"' : ''; ?> data-bg="<?php echo $slideBackground; ?>" data-bg-mobile="<?php echo $slideMobileBackground; ?>" aria-hidden="<?php echo $index === 0 ? 'false' : 'true'; ?>" data-carousel-slide>
-            <?php if ($index === 0): ?>
-              <picture>
-                <source media="(max-width: 640px)" srcset="<?php echo $slideMobileImage; ?>">
-                <img src="<?php echo $slideImage; ?>" srcset="<?php echo $slideMobileImage; ?> 960w, <?php echo $slideImage; ?> 1920w" sizes="100vw" fetchpriority="high" alt="<?php echo htmlspecialchars($item['alt']); ?>" width="<?php echo (int) $item['width']; ?>" height="<?php echo (int) $item['height']; ?>" decoding="async">
-              </picture>
-            <?php else: ?>
-              <img data-src="<?php echo $slideImage; ?>" data-srcset="<?php echo $slideMobileImage; ?> 960w, <?php echo $slideImage; ?> 1920w" sizes="100vw" loading="lazy" alt="<?php echo htmlspecialchars($item['alt']); ?>" width="<?php echo (int) $item['width']; ?>" height="<?php echo (int) $item['height']; ?>" decoding="async">
-            <?php endif; ?>
-            <figcaption><?php echo htmlspecialchars($item['label']); ?></figcaption>
-          </figure>
-        <?php endforeach; ?>
-      </div>
-      <button class="hero-carousel__arrow hero-carousel__arrow--prev" type="button" aria-label="Imagen anterior" data-carousel-prev>
-        <span aria-hidden="true"></span>
-      </button>
-      <button class="hero-carousel__arrow hero-carousel__arrow--next" type="button" aria-label="Imagen siguiente" data-carousel-next>
-        <span aria-hidden="true"></span>
-      </button>
-      <div class="hero-carousel__dots" aria-label="Seleccionar imagen">
-        <?php foreach ($homeCarouselItems as $index => $item): ?>
-          <button class="hero-carousel__dot <?php echo $index === 0 ? 'is-active' : ''; ?>" type="button" aria-label="Ver <?php echo htmlspecialchars($item['label']); ?>" aria-current="<?php echo $index === 0 ? 'true' : 'false'; ?>" data-carousel-dot="<?php echo (int) $index; ?>"></button>
-        <?php endforeach; ?>
-      </div>
-    </div>
-    <div class="hero__overlay" aria-hidden="true"></div>
-    <div class="container hero__grid">
-      <div class="hero__copy reveal">
-        <p class="eyebrow">ID Industrial · Querétaro y Bajío</p>
-        <h1 id="hero-title"><span>Infraestructura e ingeniería</span><span>industrial en Querétaro</span></h1>
-        <p class="hero__lead">Diseñamos e implementamos soluciones de cableado estructurado, fibra óptica, CCTV, control de accesos, detección de incendios y sistemas HVAC para plantas, naves industriales y edificios corporativos.</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="#cotizacion" data-quote-open aria-controls="cotizacion">Solicitar evaluación técnica</a>
-          <a class="button button--ghost" href="#servicios">Conocer servicios</a>
-        </div>
-      </div>
-      <div class="hero__panel reveal reveal--delay">
-        <span class="status-dot"></span>
-        <p>Soluciones llave en mano</p>
-        <strong>Diagnóstico, ingeniería, instalación, documentación y soporte técnico.</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="metrics section-light" aria-label="Indicadores de confianza de ID Industrial">
-    <div class="container metrics__grid">
-      <div class="metric reveal">
-        <span data-count="20" data-suffix="+">20+</span>
-        <p>Años de experiencia técnica</p>
-      </div>
-      <div class="metric reveal">
-        <span data-count="6">6</span>
-        <p>Especialidades industriales</p>
-      </div>
-      <div class="metric reveal">
-        <span>QRO</span>
-        <p>Cobertura en Querétaro y el Bajío</p>
-      </div>
-      <div class="metric reveal">
-        <span>MPC</span>
-        <p>Soporte preventivo y correctivo</p>
-      </div>
-    </div>
-  </section>
-
-  <?php if ($publicClients): ?>
-    <section class="clients-strip section-light" aria-labelledby="clients-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Clientes y referencias</p>
-          <h2 id="clients-title">Empresas que confían en nuestras soluciones técnicas industriales</h2>
-        </div>
-        <div class="clients-strip__grid">
-          <?php foreach ($publicClients as $client): ?>
-            <span class="reveal"><?php echo htmlspecialchars($client['name']); ?></span>
-          <?php endforeach; ?>
-        </div>
-      </div>
-    </section>
-  <?php endif; ?>
-
-  <section id="servicios" class="services-overview section-dark section-pad">
+<main id="inicio" class="servicio">
+  <section class="portada" aria-label="Imágenes de proyectos de ID Industrial">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Servicios principales</p>
-        <h2>Soluciones para infraestructura, seguridad y continuidad operativa.</h2>
-        <p>Un solo equipo técnico para coordinar sistemas que normalmente se instalan por separado.</p>
-      </div>
-
-      <div class="services-overview__grid">
-        <?php foreach ($serviceOverview as $item): ?>
-          <?php $serviceImageVersion = @filemtime(__DIR__ . '/' . $item['image']) ?: 1; ?>
-          <article id="<?php echo htmlspecialchars($item['id']); ?>" class="service-card service-card--wide reveal">
-            <img src="<?php echo htmlspecialchars($item['image']); ?>?v=<?php echo $serviceImageVersion; ?>" srcset="<?php echo htmlspecialchars(idindustrial_mobile_image($item['image'])); ?>?v=<?php echo $serviceImageVersion; ?> 640w, <?php echo htmlspecialchars($item['image']); ?>?v=<?php echo $serviceImageVersion; ?> <?php echo (int) $item['width']; ?>w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 1120px) 33vw, 390px" alt="<?php echo htmlspecialchars($item['alt']); ?>" width="<?php echo (int) $item['width']; ?>" height="<?php echo (int) $item['height']; ?>" loading="lazy" decoding="async">
-            <em><?php echo htmlspecialchars($item['badge']); ?></em>
-            <span><?php echo htmlspecialchars($item['title']); ?></span>
-            <p><?php echo htmlspecialchars($item['copy']); ?></p>
-            <small><?php echo htmlspecialchars($item['application']); ?></small>
-            <a class="service-card__more" href="#cotizacion" aria-label="Cotizar <?php echo htmlspecialchars($item['title']); ?>" data-quote-open data-quote-service="<?php echo htmlspecialchars($item['title']); ?>" aria-controls="cotizacion">Cotizar este servicio</a>
-          </article>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <section id="quienes-somos" class="about section-dark section-pad">
-    <div class="container split">
-      <div class="split__content reveal">
-        <p class="eyebrow">Por qué elegir ID Industrial</p>
-        <h2>Coordinamos infraestructura, seguridad y operación con criterio técnico.</h2>
-        <p>Trabajamos para entornos donde una falla puede afectar producción, seguridad o continuidad. Nuestro enfoque combina levantamiento en sitio, instalación profesional, pruebas y documentación clara.</p>
-        <div class="check-grid">
-          <?php foreach ($trustItems as $item): ?>
-            <span><?php echo htmlspecialchars($item); ?></span>
+      <div class="portada__carrusel" data-carousel tabindex="0" aria-roledescription="carrusel" aria-label="Imágenes de proyectos de ID Industrial; usa las flechas del teclado para cambiar">
+        <div class="portada__visor">
+          <?php foreach ($slides as $i => $slide): ?>
+            <?php
+              $info = pathinfo($slide['imagen']);
+              $srcset = [];
+              foreach ([640, 1024, 1440] as $ancho) {
+                $srcset[] = $basePath . $info['dirname'] . '/' . $info['filename'] . '-' . $ancho . '.webp ' . $ancho . 'w';
+              }
+              $srcset[] = $basePath . $slide['imagen'] . ' 1920w';
+              $sizes = '(max-width: 1280px) calc(100vw - 40px), 1240px';
+            ?>
+            <figure class="portada__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-carousel-slide aria-roledescription="imagen" aria-label="<?php echo ($i + 1) . ' de ' . count($slides); ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
+              <?php if ($i === 0): ?>
+                <img src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" fetchpriority="high" decoding="async">
+              <?php else: ?>
+                <img data-src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" data-srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" decoding="async">
+              <?php endif; ?>
+            </figure>
           <?php endforeach; ?>
         </div>
-      </div>
-      <figure class="image-lockup reveal reveal--delay">
-        <img src="assets/img/optimized/home-industrial.jpg" alt="Equipo técnico trabajando en infraestructura industrial" width="1920" height="800" loading="lazy" decoding="async">
-        <figcaption>Instalaciones preparadas para operar, mantenerse y crecer con orden técnico.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="process section-light section-pad" aria-labelledby="process-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Nuestro proceso de trabajo</p>
-        <h2 id="process-title">De la visita técnica a la puesta en operación.</h2>
-      </div>
-      <div class="process__grid process__grid--five">
-        <?php foreach ($processSteps as $index => $step): ?>
-          <article class="process-step reveal">
-            <span><?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?></span>
-            <h3><?php echo htmlspecialchars($step['title']); ?></h3>
-            <p><?php echo htmlspecialchars($step['copy']); ?></p>
-          </article>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <section id="bitacora-id" class="bitacora-id section-dark section-pad" aria-labelledby="bitacora-title">
-    <div class="container bitacora-id__grid">
-      <div class="bitacora-id__content reveal">
-        <p class="eyebrow">Soporte posterior a entrega</p>
-        <h2 id="bitacora-title">Cada proyecto puede continuar con soporte técnico mediante Bitácora ID.</h2>
-        <p>Al cierre o entrega de un proyecto, podemos habilitar un acceso de soporte para que tu equipo reporte necesidades técnicas, consulte avances y conserve el historial operativo en un solo lugar.</p>
-        <div class="bitacora-id__items">
-          <?php foreach ($bitacoraItems as $item): ?>
-            <article class="bitacora-id__item">
-              <span aria-hidden="true"></span>
-              <div>
-                <h3><?php echo htmlspecialchars($item['title']); ?></h3>
-                <p><?php echo htmlspecialchars($item['copy']); ?></p>
-              </div>
-            </article>
+        <div class="portada__controles">
+          <button class="portada__flecha" type="button" data-carousel-prev aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>
+          <?php foreach ($slides as $i => $slide): ?>
+            <button class="portada__punto<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-dot="<?php echo $i; ?>" aria-label="Ver imagen <?php echo $i + 1; ?>" aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>"></button>
           <?php endforeach; ?>
+          <button class="portada__flecha" type="button" data-carousel-next aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>
         </div>
-        <div class="bitacora-id__actions">
-          <a class="button button--primary" href="#cotizacion" data-quote-open data-quote-service="Soporte técnico / Bitácora ID" aria-controls="cotizacion">Solicitar acceso al soporte</a>
-          <a class="button button--portal" href="<?php echo htmlspecialchars(crm_portal_url()); ?>">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a7 7 0 0 1 14 0v3"/><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 15v2"/></svg>
-            Ya soy cliente
-          </a>
-        </div>
-        <p class="bitacora-id__access-help">Si ya recibiste tus credenciales, entra para consultar proyectos, mantenimientos, solicitudes y cotizaciones.</p>
-      </div>
-      <aside class="bitacora-id__panel reveal reveal--delay" aria-label="Flujo de seguimiento en Bitácora ID">
-        <div class="bitacora-id__panel-head">
-          <span>Bitácora ID</span>
-          <strong>Seguimiento técnico</strong>
-        </div>
-        <div class="bitacora-id__status-list">
-          <?php foreach ($bitacoraStatuses as $index => $status): ?>
-            <div class="bitacora-id__status <?php echo $index === 3 ? 'is-complete' : ''; ?>">
-              <span><?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?></span>
-              <div>
-                <strong><?php echo htmlspecialchars($status['label']); ?></strong>
-                <small><?php echo htmlspecialchars($status['meta']); ?></small>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-        <div class="bitacora-id__note">
-          <span>Portal de cliente</span>
-          <p>Reportes, evidencias, cotizaciones y mantenimientos posteriores quedan documentados para consulta.</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-  <section class="lamp-section" aria-labelledby="lamp-title">
-    <div class="lamp-scene reveal">
-      <div class="lamp-beam lamp-beam--left" aria-hidden="true"></div>
-      <div class="lamp-beam lamp-beam--right" aria-hidden="true"></div>
-      <div class="lamp-haze lamp-haze--wide" aria-hidden="true"></div>
-      <div class="lamp-haze lamp-haze--soft" aria-hidden="true"></div>
-      <div class="lamp-core" aria-hidden="true"></div>
-      <div class="lamp-line" aria-hidden="true"></div>
-      <div class="lamp-mask" aria-hidden="true"></div>
-      <div class="lamp-content">
-        <p class="eyebrow">Capacidad destacada</p>
-        <h2 id="lamp-title">Sistemas industriales que trabajan como una sola operación.</h2>
-        <p>Redes, fibra, HVAC, detección, CCTV y accesos con una arquitectura pensada para continuidad, trazabilidad y crecimiento.</p>
-        <a class="button button--primary" href="#cotizacion" data-quote-open aria-controls="cotizacion">Evaluar proyecto</a>
       </div>
     </div>
   </section>
 
-  <section class="integration section-light section-pad" aria-labelledby="coverage-title">
-    <div class="container integration__grid">
-      <div class="section-head reveal">
-        <p class="eyebrow">Cobertura</p>
-        <h2 id="coverage-title">Atención técnica para Querétaro y polos industriales del Bajío.</h2>
-        <p>Atendemos proyectos en zonas industriales, corporativos y edificios técnicos donde se requiere coordinación entre infraestructura, seguridad y mantenimiento.</p>
-        <ul class="coverage-list">
-          <li>Querétaro y Corregidora</li>
-          <li>El Marqués, Colón y parques industriales cercanos</li>
-          <li>Apaseo el Grande, Celaya y corredores del Bajío</li>
+  <section class="servicio-intro">
+    <div class="container servicio-intro__contenido">
+      <?php /* CORRECCIÓN: el Word no trae H1; va el de 00-QUE-PIDEN §3.2. */ ?>
+      <h1>Ingeniería e instalación de infraestructura industrial en Querétaro</h1>
+      <div class="servicio-intro__acciones">
+        <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceContacto); ?>">Solicitar visita técnica</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero información sobre un proyecto'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+<?php ob_start(); ?>
+      <section aria-labelledby="cctv-cableado">
+        <h2 id="cctv-cableado">CCTV, cableado estructurado y fibra óptica para empresas</h2>
+        <?php /* CORRECCIÓN: «En ID industrial además» → «En ID Industrial, además»; «CCTV’s», «IDF’s» → sin apóstrofo; «wiFi» → «WiFi»; «y» antes del último elemento; «garantizarás una infalible comunicación» → «tendrás una comunicación confiable» (Requisitos, punto 7); sin los dos puntos de «app móvil: Bitácora ID». */ ?>
+        <p>En ID Industrial, además de instalarte CCTV en naves industriales, hospitales, edificios y oficinas corporativas, centros y plazas comerciales, hoteles, escuelas y universidades, también instalamos cableado estructurado, fibra óptica, IDF, servidores, repetidores, nodos de red y antenas WiFi de punto a punto, con lo que tendrás una comunicación confiable y con nuestra app móvil Bitácora ID puedes recibir reportes de mantenimiento correctivo o preventivo tanto de tu red como de tus dispositivos.</p>
+        <?php idindustrial_banner([
+          'pagina' => 'cctv',
+          'imagen' => 'assets/img/sistema-cctv-naves-industriales-queretaro.webp',
+          'ancho' => 1920,
+          'alto' => 500,
+          'alt' => 'Instalamos CCTV en naves industriales: cámara de seguridad en el interior de una nave',
+          'titulo' => 'CCTV industrial',
+          'enlace' => 'Conoce nuestros sistemas CCTV para naves industriales',
+          'sizes' => $bannerSizes,
+        ], $basePath); ?>
+        <?php idindustrial_banner([
+          'pagina' => 'cableado',
+          'titulo' => 'Cableado estructurado',
+          'texto' => 'Voz y datos, fibra óptica, racks, sites y servidores.',
+          'enlace' => 'Conoce nuestro servicio de cableado estructurado',
+        ], $basePath); ?>
+      </section>
+
+      <section aria-labelledby="data-centers">
+        <h2 id="data-centers">Data centers, sites y climatización</h2>
+        <?php /* CORRECCIÓN: decía «Data Centers, Sites, Sistemas de refrigeración…, HVAC…», con mayúsculas de más y sin «y» antes del último elemento. */ ?>
+        <p>Diseñamos, instalamos y ponemos en marcha data centers, sites, sistemas de refrigeración en procesos productivos y HVAC en oficinas de naves industriales.</p>
+        <?php idindustrial_banner([
+          'pagina' => 'data-center',
+          'imagen' => 'assets/img/sistema-mitigacion-incendios-gases-subestacion-electrica.webp',
+          'ancho' => 1920,
+          'alto' => 500,
+          'alt' => 'Mitigación de incendios por gases para data centers y subestaciones eléctricas: transformadores de una subestación',
+          'titulo' => 'Design & Build de data centers en Querétaro',
+          'enlace' => 'Conoce cómo diseñamos y construimos sites y centros de datos',
+          'sizes' => $bannerSizes,
+        ], $basePath); ?>
+      </section>
+
+      <section aria-labelledby="incendios">
+        <h2 id="incendios">Detección y mitigación de incendios con tecnología 4.0</h2>
+        <?php /* CORRECCIÓN (Requisitos, punto 7): se quita «¡Sin una mayor inversión!», promesa sin respaldo. */ ?>
+        <p>Te instalamos sistemas de detección y mitigación de incendios con tecnología de plantas con manufactura 4.0.</p>
+        <?php /* CORRECCIÓN: «iOS &amp; Android» → «iOS y Android»; faltaba el punto final. */ ?>
+        <p>Lo anterior gracias a nuestra exclusiva Bitácora ID, una app para iOS y Android que envía alertas en tiempo real de zonas, sensores a las brigadas de seguridad e higiene, de emergencia interna, de respuesta de emergencias y brigadas de evaluación.</p>
+        <?php /* CORRECCIÓN: coma tras «Asimismo» y «y» antes del último elemento. */ ?>
+        <p>Asimismo, nuestra tecnología de detección de incendios 4.0 monitorea el funcionamiento de cada uno de los elementos del sistema de alarma contraincendios, gracias al principio de IIoT (<span lang="en">Industrial Internet of Things</span>), además de llevar un registro detallado de los servicios de mantenimiento preventivo y correctivo de los sensores, dispositivos, módulos, estaciones manuales, estrobos, bombas, actuadores y válvulas.</p>
+        <?php /* CORRECCIÓN: «ISO 45000» → «ISO 45001» (la norma de seguridad y salud en el trabajo; para confirmar con el cliente); «NOM 002 STPS 2010, NOM 001-STPS 2008, OSHA» → formato de norma y «y»; «conócelos aquí» enlaza a la sección de clientes. */ ?>
+        <p>Brindando visibilidad y trazabilidad del óptimo estado de la infraestructura encargada de prevenir o mitigar incendios, connatos de incendio o sospechas de un posible siniestro, con lo cual facilitamos los procedimientos de obtener o renovar el VoBo de protección civil en tu Estado, la aprobación de normas ISO 45001, NOM-002-STPS-2010, NOM-001-STPS-2008 y OSHA gracias a nuestra exclusiva app, ya implementada con nuestros principales clientes, <a href="#clientes">conócelos aquí</a>.</p>
+        <?php idindustrial_banner([
+          'pagina' => 'alarmas',
+          'imagen' => 'assets/img/sistema-alarma-contra-incendios-planta-industrial.webp',
+          'ancho' => 1920,
+          'alto' => 500,
+          'alt' => 'Detectar a tiempo es proteger vidas: panel de alarma contra incendios en un pasillo de servicio',
+          'titulo' => 'Alarmas contra incendios',
+          'enlace' => 'Conoce nuestros sistemas de detección y alarma contra incendios',
+          'sizes' => $bannerSizes,
+        ], $basePath); ?>
+        <?php idindustrial_banner([
+          'pagina' => 'contraincendios',
+          'imagen' => 'assets/img/ingenieria-proteccion-contra-incendios-queretaro.webp',
+          'ancho' => 1920,
+          'alto' => 500,
+          'alt' => 'Ingeniería de mitigación de incendios para naves industriales: ingeniero frente a tablero de control',
+          'titulo' => 'Ingeniería de mitigación de incendios',
+          'enlace' => 'Conoce nuestros sistemas contra incendios y de mitigación',
+          'sizes' => $bannerSizes,
+        ], $basePath); ?>
+      </section>
+
+      <section aria-labelledby="bitacora-id">
+        <?php /* CORRECCIÓN: el Word dice «Con Bitácora ID recibe:»; va «recibes», de tú como el resto. CORRECCIÓN (Requisitos, punto 7): la lista va suavizada igual que en /bitacora-id/ (docs/web-nueva/correcciones/bitacora-id.md, filas 4 a 9). */ ?>
+        <h2 id="bitacora-id">Con Bitácora ID recibes</h2>
+        <ul>
+          <li>Monitoreo en tiempo real, de acuerdo con los equipos, conectividad e integración de cada proyecto.</li>
+          <li>Reportes, gráficas y tendencias de manera mensual.</li>
+          <li>ROI, visibilidad y trazabilidad de los recursos financieros destinados a la infraestructura de TIC, seguridad (alarma y mitigación de incendio), control de accesos y CCTV.</li>
+          <li>Apoyo para el cumplimiento de auditorías.</li>
+          <li>Respaldo documental para el VoBo de protección civil estatal.</li>
+          <li>Apoyo para reducir la carga del personal en el monitoreo y mantenimiento preventivo de tu infraestructura en seguridad y TIC.</li>
+          <li>Una bitácora digital que te apoya en tus procesos de calidad, certificaciones, gestión, mantenimiento y seguridad.</li>
         </ul>
-      </div>
-      <div class="integration__visual reveal reveal--delay">
-        <img src="assets/img/optimized/home-servidores.jpg" alt="Infraestructura de servidores y site industrial" width="1920" height="800" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
+        <?php idindustrial_banner([
+          'pagina' => 'bitacora',
+          'imagen' => 'assets/img/bitacora-id-app-mantenimiento-industrial.webp',
+          'ancho' => 1920,
+          'alto' => 500,
+          'alt' => 'Conoce Bitácora ID y cómo te apoya en el mantenimiento: estructuras de una subestación eléctrica',
+          'titulo' => 'Bitácora ID',
+          'texto' => 'Incidentes, falsas alarmas y mantenimiento de tus sistemas, en tu celular.',
+          'enlace' => 'Conoce Bitácora ID, la app de seguimiento de incidentes y mantenimiento',
+          'sizes' => $bannerSizes,
+        ], $basePath); ?>
+      </section>
 
-  <section id="recomendaciones-tecnicas" class="journal section-dark section-pad">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Recomendaciones técnicas</p>
-        <h2>Decisiones prácticas antes de intervenir infraestructura crítica.</h2>
-      </div>
-      <div class="journal__grid">
-        <?php foreach ($recommendations as $entry): ?>
-          <article class="journal-card reveal">
-            <span><?php echo htmlspecialchars($entry['tag']); ?></span>
-            <h3><?php echo htmlspecialchars($entry['title']); ?></h3>
-            <p><?php echo htmlspecialchars($entry['copy']); ?></p>
-          </article>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
+      <section aria-labelledby="accesos-jornada">
+        <h2 id="accesos-jornada">Control de accesos y registro electrónico de la jornada laboral</h2>
+        <?php /* CORRECCIÓN: «Harwareless» → «hardwareless». */ ?>
+        <p>Te apoyamos con el registro electrónico de la jornada laboral de tu personal con la instalación de controles de acceso o el <span lang="en">upgrade</span> de los actuales controles de accesos, bajo el principio de <span lang="en">hardwareless</span>, donde a través de la tecnología de nuestra app <span lang="en">web services</span>, aprovechamos la infraestructura instalada y te apoyamos a cumplir con la nueva reforma a la Ley Federal del Trabajo (LFT), publicada el 1 de mayo de 2026, que adiciona la fracción XXXIV al artículo 132, obligando a las empresas a registrar la jornada laboral de cada trabajador, incluyendo hora de entrada y salida, disminuyendo la inversión financiera en dispositivos electrónicos que te ayuden a cumplir con la nueva disposición.</p>
+        <?php /* CORRECCIÓN: «Hikvision &amp; ZKteko» → «Hikvision y ZKTeco»; faltaba el punto final. */ ?>
+        <p>Si no cuentas con controles de acceso, podemos apoyarte a cotizarlos, instalarlos y configurarlos de las marcas Hikvision y ZKTeco.</p>
+        <?php /* CORRECCIÓN: «whatsapp» → «WhatsApp». */ ?>
+        <p>También contamos con software de gestión de nómina, personal y robots de WhatsApp que te pueden generar importantes ahorros en la gestión de tu equipo de colaboradores, gracias a la automatización de las tareas repetitivas del departamento de recursos humanos, ideal para empresas con más de 50 colaboradores en nómina.</p>
+        <?php idindustrial_banner([
+          'pagina' => 'control-accesos',
+          'imagen' => 'assets/img/control-acceso-tarjeta-rfid-nave-industrial.webp',
+          'ancho' => 1920,
+          'alto' => 500,
+          'alt' => 'Control de acceso para naves industriales: lector de tarjeta RFID y pluma vehicular en el acceso',
+          'titulo' => 'Control de acceso para naves industriales',
+          'enlace' => 'Conoce nuestros sistemas de control de acceso biométrico',
+          'sizes' => $bannerSizes,
+        ], $basePath); ?>
+        <?php idindustrial_banner([
+          'pagina' => 'reloj-checador',
+          'titulo' => 'Control de acceso y reloj checador',
+          'enlace' => 'Conoce el reloj checador y el registro electrónico de la jornada',
+        ], $basePath); ?>
+      </section>
 
-</main>
+      <section aria-labelledby="obra-civil">
+        <h2 id="obra-civil">Obra civil industrial con DRO y corresponsables</h2>
+        <?php /* CORRECCIÓN: «DRO’s», «CSE’s», «CIME’s» → sin apóstrofo; se quita «certificados» (afirmación sin respaldo, CLAUDE.md y 01-PLAN §3). */ ?>
+        <p>Si necesitas contratistas confiables en obra civil industrial, contamos con DRO (Directores responsables de obra), CSE (Corresponsables de seguridad estructural), CIME (Corresponsables de instalaciones mecánicas y eléctricas), CSHI (Corresponsable en seguridad hidráulica e instalaciones) o una solvente cuadrilla que puede apoyarte en la obra civil que requieras tanto en oficinas corporativas como en edificios, hospitales, naves industriales, centros y plazas comerciales, hoteles, etc.</p>
+        <?php idindustrial_banner([
+          'pagina' => 'quienes-somos',
+          'titulo' => 'Quiénes somos y DRO',
+          'enlace' => 'Conoce nuestros servicios de DRO y obra civil industrial',
+        ], $basePath); ?>
+      </section>
 
-<button class="quote-fab" type="button" data-quote-open aria-controls="cotizacion">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.4L5 20v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v8h3v1.4L8.6 14H20V6H4Zm3 2h10v2H7V8Zm0 3h7v2H7v-2Z"/></svg>
-  <span>Cotizar</span>
-</button>
+      <section id="clientes" aria-labelledby="clientes-titulo">
+        <?php /* La sección de la página publicada hoy, con su título y su texto. */ ?>
+        <h2 id="clientes-titulo">Empresas que confían en nuestras soluciones técnicas industriales</h2>
+        <p>Conoce algunas de las empresas que forman parte de nuestras referencias industriales.</p>
+        <ul class="servicio-fichas">
+          <?php foreach ($clientes as [$cliente, $zona, $mapa]): ?>
+            <li>
+              <p class="servicio-fichas__nombre"><?php echo htmlspecialchars($cliente); ?></p>
+              <p><?php echo htmlspecialchars($zona); ?></p>
+              <p class="servicio-fichas__enlaces"><a href="<?php echo htmlspecialchars($mapa); ?>" target="_blank" rel="noopener" aria-label="<?php echo htmlspecialchars('Ver ubicación de ' . $cliente . ' en Google Maps'); ?>">Ver ubicación</a></p>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </section>
 
-<?php $quoteModalStartsOpen = (bool) $formStatus || $formData['service'] !== ''; ?>
-<div id="cotizacion" class="quote-modal <?php echo $quoteModalStartsOpen ? 'is-open' : ''; ?>" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" aria-describedby="quote-modal-description" aria-hidden="<?php echo $quoteModalStartsOpen ? 'false' : 'true'; ?>" data-quote-modal>
-  <div class="quote-modal__overlay" data-quote-close></div>
-  <div class="quote-modal__panel" role="document">
-    <header class="quote-modal__head">
-      <span class="quote-modal__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.4L5 20v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v8h3v1.4L8.6 14H20V6H4Zm3 2h10v2H7V8Zm0 3h7v2H7v-2Z"/></svg>
-      </span>
-      <div class="quote-modal__head-copy">
-        <span class="quote-modal__eyebrow">Solicitud técnica</span>
-        <h3 id="quote-modal-title">Cotiza tu servicio</h3>
-        <p id="quote-modal-description">Cuéntanos lo esencial del proyecto. Nuestro equipo revisará la información antes de contactarte.</p>
-      </div>
-      <div class="quote-modal__assurances" aria-label="Beneficios de la solicitud">
-        <span><i aria-hidden="true"></i> Seguimiento visible</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm0 2.2L18 6.5V11c0 3.8-2.4 7.5-6 8.8C8.4 18.5 6 14.8 6 11V6.5l6-2.3Zm-1 10.6-3-3 1.4-1.4 1.6 1.6 3.6-3.6 1.4 1.4-5 5Z"/></svg> Datos protegidos</span>
-      </div>
-      <button class="quote-modal__close" type="button" aria-label="Cerrar solicitud" data-quote-close>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
-      </button>
-    </header>
+      <section aria-labelledby="hablemos" class="servicio-cotiza">
+        <?php /* El Word no trae cierre: va el bloque «Hablemos de tu proyecto» del PDF de Contacto. */ ?>
+        <h2 id="hablemos">Hablemos de tu proyecto</h2>
+        <p>Cada planta, nave industrial, oficina o edificio corporativo tiene condiciones distintas. Por eso, antes de cotizar, preferimos escuchar tu necesidad: una falla en CCTV, la ampliación de tu red de fibra óptica, la instalación de servidores, controles de acceso o la integración completa de infraestructura para un centro comercial.</p>
+        <p class="servicio-cta"><a class="button button--primary" href="<?php echo htmlspecialchars($enlaceContacto); ?>">Solicitar visita técnica</a></p>
+      </section>
+<?php $articulo = ob_get_clean(); ?>
 
-    <div class="quote-modal__body">
-      <form id="quote-request-form" class="contact-form quote-form" action="<?php echo htmlspecialchars(crm_public_url('', [], 'cotizacion')); ?>" method="post" enctype="multipart/form-data" data-contact-form>
-        <?php if ($formStatus): ?>
-          <div class="quote-form__status">
-            <p class="form-status form-status--<?php echo htmlspecialchars($formStatus['type']); ?>" role="<?php echo $formStatus['type'] === 'error' ? 'alert' : 'status'; ?>"><?php echo htmlspecialchars($formStatus['text']); ?></p>
-            <?php if ($formStatus['type'] === 'error'): ?><a class="form-fallback" href="https://wa.me/<?php echo htmlspecialchars($whatsapp); ?>?text=Hola%20ID%20Industrial,%20quiero%20solicitar%20una%20evaluacion%20tecnica" target="_blank" rel="noopener noreferrer">Continuar por WhatsApp</a><?php endif; ?>
-          </div>
-        <?php endif; ?>
-
-        <section class="quote-form__section" aria-labelledby="quote-step-contact-title">
-          <header class="quote-form__section-head">
-            <span class="quote-form__step" aria-hidden="true">01</span>
-            <span class="quote-form__section-copy">
-              <span class="quote-form__section-kicker">Paso 1 de 3</span>
-              <strong id="quote-step-contact-title">Datos de contacto</strong>
-              <small>Para identificarte y darte seguimiento.</small>
-            </span>
-          </header>
-          <div class="quote-form__section-body">
-          <div class="quote-form__grid">
-            <label class="quote-field" for="contact-name">
-              <span class="quote-field__label">Nombre completo <b aria-hidden="true">*</b></span>
-              <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="160" placeholder="Ej. Andrea Martínez" value="<?php echo htmlspecialchars($formData['name']); ?>" required aria-invalid="<?php echo isset($formErrors['name']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['name'])): ?> aria-describedby="contact-name-error"<?php endif; ?>>
-              <?php if (isset($formErrors['name'])): ?><span class="field-error" id="contact-name-error" role="alert"><?php echo htmlspecialchars($formErrors['name']); ?></span><?php endif; ?>
-            </label>
-            <label class="quote-field" for="contact-company">
-              <span class="quote-field__label">Empresa <b aria-hidden="true">*</b></span>
-              <input id="contact-company" type="text" name="company" autocomplete="organization" maxlength="190" placeholder="Nombre de la empresa" value="<?php echo htmlspecialchars($formData['company']); ?>" required aria-invalid="<?php echo isset($formErrors['company']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['company'])): ?> aria-describedby="contact-company-error"<?php endif; ?>>
-              <?php if (isset($formErrors['company'])): ?><span class="field-error" id="contact-company-error" role="alert"><?php echo htmlspecialchars($formErrors['company']); ?></span><?php endif; ?>
-            </label>
-            <label class="quote-field" for="contact-email">
-              <span class="quote-field__label">Correo corporativo <b aria-hidden="true">*</b></span>
-              <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="190" placeholder="correo@empresa.com" value="<?php echo htmlspecialchars($formData['email']); ?>" required aria-invalid="<?php echo isset($formErrors['email']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['email'])): ?> aria-describedby="contact-email-error"<?php endif; ?>>
-              <?php if (isset($formErrors['email'])): ?><span class="field-error" id="contact-email-error" role="alert"><?php echo htmlspecialchars($formErrors['email']); ?></span><?php endif; ?>
-            </label>
-            <label class="quote-field" for="contact-phone">
-              <span class="quote-field__label">Teléfono WhatsApp <b aria-hidden="true">*</b></span>
-              <input id="contact-phone" type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" minlength="10" maxlength="10" pattern="[0-9]{10}" placeholder="4420000000" value="<?php echo htmlspecialchars($formData['phone']); ?>" required data-quote-phone aria-invalid="<?php echo isset($formErrors['phone']) ? 'true' : 'false'; ?>" aria-describedby="contact-phone-help<?php echo isset($formErrors['phone']) ? ' contact-phone-error' : ''; ?>">
-              <span class="field-help" id="contact-phone-help">10 dígitos, sin espacios ni +52.</span>
-              <?php if (isset($formErrors['phone'])): ?><span class="field-error" id="contact-phone-error" role="alert"><?php echo htmlspecialchars($formErrors['phone']); ?></span><?php endif; ?>
-            </label>
-          </div>
-          </div>
-        </section>
-
-        <section class="quote-form__section" aria-labelledby="quote-step-project-title">
-          <header class="quote-form__section-head">
-            <span class="quote-form__step" aria-hidden="true">02</span>
-            <span class="quote-form__section-copy">
-              <span class="quote-form__section-kicker">Paso 2 de 3</span>
-              <strong id="quote-step-project-title">Información del proyecto</strong>
-              <small>Ayúdanos a preparar el alcance inicial.</small>
-            </span>
-          </header>
-          <div class="quote-form__section-body">
-          <div class="quote-form__grid">
-            <label class="quote-field" for="contact-request-type">
-              <span class="quote-field__label">Tipo de solicitud <b aria-hidden="true">*</b></span>
-              <select id="contact-request-type" name="request_type" required aria-invalid="<?php echo isset($formErrors['request_type']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['request_type'])): ?> aria-describedby="contact-request-type-error"<?php endif; ?>>
-                <option value="">Seleccionar una opción</option>
-                <?php foreach ($requestTypeOptions as $option): ?>
-                  <option value="<?php echo htmlspecialchars($option); ?>" <?php echo $formData['request_type'] === $option ? 'selected' : ''; ?>><?php echo htmlspecialchars($option); ?></option>
-                <?php endforeach; ?>
-              </select>
-              <?php if (isset($formErrors['request_type'])): ?><span class="field-error" id="contact-request-type-error" role="alert"><?php echo htmlspecialchars($formErrors['request_type']); ?></span><?php endif; ?>
-            </label>
-            <label class="quote-field" for="contact-service">
-              <span class="quote-field__label">Servicio de interés <b aria-hidden="true">*</b></span>
-              <select id="contact-service" name="service" data-quote-service-field required aria-invalid="<?php echo isset($formErrors['service']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['service'])): ?> aria-describedby="contact-service-error"<?php endif; ?>>
-                <option value="">Seleccionar un servicio</option>
-                <?php foreach ($serviceOptions as $option): ?>
-                  <option value="<?php echo htmlspecialchars($option); ?>" <?php echo $formData['service'] === $option ? 'selected' : ''; ?>><?php echo htmlspecialchars($option); ?></option>
-                <?php endforeach; ?>
-              </select>
-              <span class="field-help">Si eliges Otro, describe el servicio o integracion que necesitas en Requerimientos.</span>
-              <?php if (isset($formErrors['service'])): ?><span class="field-error" id="contact-service-error" role="alert"><?php echo htmlspecialchars($formErrors['service']); ?></span><?php endif; ?>
-            </label>
-            <label class="quote-field" for="contact-city">
-              <span class="quote-field__label">Locación del proyecto <b aria-hidden="true">*</b></span>
-              <input id="contact-city" type="text" name="city" autocomplete="address-level2" maxlength="160" placeholder="Ej. Querétaro, Qro." value="<?php echo htmlspecialchars($formData['city']); ?>" required aria-invalid="<?php echo isset($formErrors['city']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['city'])): ?> aria-describedby="contact-city-error"<?php endif; ?>>
-              <?php if (isset($formErrors['city'])): ?><span class="field-error" id="contact-city-error" role="alert"><?php echo htmlspecialchars($formErrors['city']); ?></span><?php endif; ?>
-            </label>
-            <label class="quote-field" for="contact-execution-date">
-              <span class="quote-field__label">Fecha deseada de ejecución <b aria-hidden="true">*</b></span>
-              <input id="contact-execution-date" type="date" name="desired_execution_date" min="<?php echo htmlspecialchars($quoteMinDate->format('Y-m-d')); ?>" max="<?php echo htmlspecialchars($quoteMaxDate->format('Y-m-d')); ?>" value="<?php echo htmlspecialchars($formData['desired_execution_date']); ?>" required aria-invalid="<?php echo isset($formErrors['desired_execution_date']) ? 'true' : 'false'; ?>" aria-describedby="contact-date-help<?php echo isset($formErrors['desired_execution_date']) ? ' contact-date-error' : ''; ?>">
-              <span class="field-help" id="contact-date-help">Disponible desde hoy y hasta 6 meses.</span>
-              <?php if (isset($formErrors['desired_execution_date'])): ?><span class="field-error" id="contact-date-error" role="alert"><?php echo htmlspecialchars($formErrors['desired_execution_date']); ?></span><?php endif; ?>
-            </label>
-          </div>
-          </div>
-        </section>
-
-        <section class="quote-form__section quote-form__section--documents" aria-labelledby="quote-step-documents-title">
-          <header class="quote-form__section-head">
-            <span class="quote-form__step" aria-hidden="true">03</span>
-            <span class="quote-form__section-copy">
-              <span class="quote-form__section-kicker">Paso 3 de 3</span>
-              <strong id="quote-step-documents-title">Documentación y requerimientos</strong>
-              <small>Comparte contexto técnico para una revisión más precisa.</small>
-            </span>
-          </header>
-          <div class="quote-form__section-body">
-          <label class="file-field" for="contact-project-files">
-            <input class="file-field__input" id="contact-project-files" type="file" name="project_files[]" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" multiple required data-quote-files aria-invalid="<?php echo isset($formErrors['project_files']) ? 'true' : 'false'; ?>" aria-describedby="contact-files-help contact-files-summary<?php echo isset($formErrors['project_files']) ? ' contact-files-error' : ''; ?>">
-            <span class="file-field__visual">
-              <span class="file-field__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M11 16V8.8L8.4 11.4 7 10l5-5 5 5-1.4 1.4L13 8.8V16h-2Zm-5 4a4 4 0 0 1-4-4c0-1.8 1.2-3.4 2.9-3.8A7 7 0 0 1 18.7 10 5 5 0 0 1 19 20H6Zm0-2h13a3 3 0 1 0-1.8-5.4l-.7.5-.7-.5A5 5 0 0 0 7 15v1H6a2 2 0 1 0 0 4v-2Z"/></svg>
-              </span>
-              <span class="file-field__copy">
-                <strong>Arrastra archivos aquí o selecciónalos</strong>
-                <small id="contact-files-help">PDF, JPG, PNG o WEBP · Hasta 5 archivos · 8 MB por archivo</small>
-              </span>
-              <span class="file-field__action">Elegir archivos</span>
-            </span>
-            <span class="file-selection" id="contact-files-summary" data-file-summary aria-live="polite">Aún no has seleccionado archivos.</span>
-            <?php if (isset($formErrors['project_files'])): ?><span class="field-error" id="contact-files-error" role="alert"><?php echo htmlspecialchars($formErrors['project_files']); ?></span><?php endif; ?>
-          </label>
-
-          <label class="quote-field quote-field--wide" for="contact-message">
-            <span class="quote-field__label">Requerimientos del proyecto <b aria-hidden="true">*</b></span>
-            <textarea id="contact-message" name="message" rows="5" maxlength="4000" placeholder="Describe el alcance, tipo de instalación, prioridad y cualquier detalle técnico relevante." required aria-invalid="<?php echo isset($formErrors['message']) ? 'true' : 'false'; ?>"<?php if (isset($formErrors['message'])): ?> aria-describedby="contact-message-error"<?php endif; ?>><?php echo htmlspecialchars($formData['message']); ?></textarea>
-            <?php if (isset($formErrors['message'])): ?><span class="field-error" id="contact-message-error" role="alert"><?php echo htmlspecialchars($formErrors['message']); ?></span><?php endif; ?>
-          </label>
-          </div>
-        </section>
-
-        <label class="honeypot" for="company-site">
-          Sitio
-          <input id="company-site" type="text" name="company_site" tabindex="-1" autocomplete="off">
-        </label>
-
-        <footer class="quote-form__footer">
-          <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm0 2.2L18 6.5V11c0 3.8-2.4 7.5-6 8.8C8.4 18.5 6 14.8 6 11V6.5l6-2.3Z"/></svg><span>Todos los campos son obligatorios. Al enviar aceptas el <a href="aviso-de-privacidad/">Aviso de Privacidad</a>.</span></p>
-          <button class="button button--primary" type="submit">
-            <span>Enviar solicitud</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2Z"/></svg>
-          </button>
-        </footer>
-      </form>
+  <div class="servicio-cuerpo">
+    <div class="container servicio-cuerpo__rejilla">
+      <aside class="servicio-cuerpo__lado">
+        <?php idindustrial_indice($articulo); ?>
+      </aside>
+      <article class="servicio-articulo">
+<?php echo $articulo; ?>
+      </article>
     </div>
   </div>
-</div>
+</main>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

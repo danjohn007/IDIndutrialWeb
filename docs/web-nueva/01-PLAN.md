@@ -162,6 +162,15 @@ cada página.
   hoy, PDF de Detección y Mitigación, Word de inicio) y todo va a aprobación; el origen de cada
   sección está en `docs/web-nueva/correcciones/bitacora-id.md`. Sin portada. La sección de Bitácora
   de Inicio sigue hasta que se rehaga Inicio. Pieza nueva: `.servicio-etapas--rejilla`.
+- **Inicio, hecha el 15-dic-2026.** `index.php`, con el Word de inicio y los H1 y H2 que propone
+  00-QUE-PIDEN §3.2; de la página de hoy solo queda la sección de clientes (13 tarjetas, ancla
+  `#clientes`). Cambios al texto: `docs/web-nueva/correcciones/inicio.md`. La portada usa un slide
+  de CCTV, Control de accesos, Alarmas y Sistemas contraincendios hasta que haya imágenes de
+  Inicio. Se quitaron el modal de cotización, su manejo del POST y la franja de clientes del CRM;
+  `/?servicio=…` redirige (302) a `/contacto/?servicio=…#solicitud`, para la página de aire
+  acondicionado y los enlaces viejos. La lista de 5 NOM del final del Word no se publicó (duda
+  abierta). El código del modal en `main.js` ya no corre (no hay modal) y puede quitarse en el
+  paso 5, junto con el `index.html` viejo.
 
 ### Paso 4. Formulario y analítica
 
