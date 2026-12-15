@@ -1,45 +1,27 @@
 <?php
 require_once __DIR__ . '/datos.php';
+require_once __DIR__ . '/paginas.php';
 $datos = idindustrial_datos();
 $assetBase = $basePath ?? '';
 $currentPath = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '', '/');
 $clientPortalHref = $assetBase . 'crm/portal';
 
-// El menú de 00-QUE-PIDEN §3.1. 'ruta' es la URL nueva, desde la raíz. 'mientras' es a dónde
-// lleva mientras esa página no exista en el repo; se quita en el paso 5 de 01-PLAN, cuando ya
-// estén todas.
+// El menú de 00-QUE-PIDEN §3.1: cada página con sus subpáginas. Nombres y URL, en paginas.php.
 $menu = [
-  ['label' => 'Inicio', 'ruta' => ''],
-  ['label' => 'Quiénes somos', 'ruta' => 'dro-director-responsable-obra-queretaro/', 'mientras' => '#quienes-somos'],
-  ['label' => 'Alarmas incendio', 'ruta' => 'sistema-alarma-deteccion-incendios-queretaro/', 'mientras' => 'deteccion-y-mitigacion-de-incendios-industriales-queretaro/'],
-  [
-    'label' => 'Control de accesos',
-    'ruta' => 'control-de-acceso-empresarial-queretaro/',
-    'mientras' => 'control-de-acceso-de-personal-queretaro/',
-    'submenu' => [
-      ['label' => 'Reloj checador', 'ruta' => 'control-acceso-reloj-checador/', 'mientras' => 'control-de-acceso-de-personal-queretaro/'],
-    ],
-  ],
-  ['label' => 'CCTV industrial', 'ruta' => 'instalacion-camaras-seguridad-queretaro/', 'mientras' => 'instalacion-camaras-seguridad-industrial-queretaro/'],
-  ['label' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
-  ['label' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/', 'mientras' => 'deteccion-y-mitigacion-de-incendios-industriales-queretaro/'],
-  ['label' => 'Bitácora ID', 'ruta' => 'bitacora-id/', 'mientras' => '#bitacora-id'],
-  ['label' => 'Contacto', 'ruta' => 'contacto/', 'mientras' => '#cotizacion'],
+  'inicio' => [],
+  'quienes-somos' => [],
+  'alarmas' => [],
+  'control-accesos' => ['reloj-checador'],
+  'cctv' => [],
+  'cableado' => [],
+  'contraincendios' => [],
+  'bitacora' => [],
+  'contacto' => [],
 ];
 
-// Ruta de destino de un elemento: la nueva si ya existe su página, si no la de 'mientras'.
-function idindustrial_menu_ruta(array $item): string
+function idindustrial_menu_enlace(string $clave, string $base, string $currentPath): string
 {
-  $raiz = dirname(__DIR__) . '/';
-  if ($item['ruta'] === '' || !isset($item['mientras']) || is_file($raiz . $item['ruta'] . 'index.php')) {
-    return $item['ruta'];
-  }
-  return $item['mientras'];
-}
-
-function idindustrial_menu_enlace(array $item, string $base, string $currentPath): string
-{
-  $ruta = idindustrial_menu_ruta($item);
+  $ruta = idindustrial_ruta($clave) ?? '';
   $href = $base . $ruta;
   if ($href === '') {
     $href = './';
@@ -50,7 +32,7 @@ function idindustrial_menu_enlace(array $item, string $base, string $currentPath
 
   return '<a href="' . htmlspecialchars($href) . '"'
     . ($activo ? ' class="is-active" aria-current="page"' : '')
-    . '>' . htmlspecialchars($item['label']) . '</a>';
+    . '>' . htmlspecialchars(idindustrial_paginas()[$clave]['nombre']) . '</a>';
 }
 ?>
 
@@ -65,16 +47,16 @@ function idindustrial_menu_enlace(array $item, string $base, string $currentPath
       <span></span>
     </button>
     <div class="nav-menu" id="main-menu" data-nav-menu>
-      <?php foreach ($menu as $i => $item): ?>
-        <?php echo idindustrial_menu_enlace($item, $assetBase, $currentPath); ?>
-        <?php if (!empty($item['submenu'])): ?>
+      <?php foreach ($menu as $clave => $submenu): ?>
+        <?php echo idindustrial_menu_enlace($clave, $assetBase, $currentPath); ?>
+        <?php if ($submenu): ?>
           <div class="nav-dropdown nav-dropdown--flecha" data-dropdown>
-            <button class="nav-dropdown__button" type="button" aria-expanded="false" aria-controls="submenu-<?php echo $i; ?>" aria-label="Más de <?php echo htmlspecialchars($item['label']); ?>" data-dropdown-toggle>
+            <button class="nav-dropdown__button" type="button" aria-expanded="false" aria-controls="submenu-<?php echo $clave; ?>" aria-label="Más de <?php echo htmlspecialchars(idindustrial_paginas()[$clave]['nombre']); ?>" data-dropdown-toggle>
               <span aria-hidden="true"></span>
             </button>
-            <div class="nav-dropdown__menu" id="submenu-<?php echo $i; ?>" data-dropdown-menu>
-              <?php foreach ($item['submenu'] as $subitem): ?>
-                <?php echo idindustrial_menu_enlace($subitem, $assetBase, $currentPath); ?>
+            <div class="nav-dropdown__menu" id="submenu-<?php echo $clave; ?>" data-dropdown-menu>
+              <?php foreach ($submenu as $subclave): ?>
+                <?php echo idindustrial_menu_enlace($subclave, $assetBase, $currentPath); ?>
               <?php endforeach; ?>
             </div>
           </div>

@@ -74,6 +74,27 @@ Cada paso cabe en una sesión y termina con un commit en `web-nueva`.
 - Se revisa con el Rich Results Test (pegando el HTML) y con PageSpeed en local.
 - **Esta página es el molde de las demás.** Antes de seguir, Luis la revisa.
 
+**Hecha el 15-dic-2026; falta que Luis la revise.** Lo que hay que saber para el paso 3:
+
+- Los cambios al texto del PDF, para que el cliente los apruebe, están en
+  `docs/web-nueva/correcciones/cctv.md`. Cada página nueva lleva su archivo ahí.
+- Imágenes: las 25 del cliente ya están en `assets/img/` con los nombres de §5, más sus versiones
+  de 640, 1024 y 1440 px (las hizo Chrome; no hay GD con WebP ni ImageMagick). Los slides miden
+  1920×800 y los banners 1920×500.
+- Estructura de la página (el molde): portada con carrusel (`.portada`, usa el `[data-carousel]`
+  de `main.js`), intro oscura con migas, H1, texto, botones y fecha (`.servicio-intro`), y el
+  cuerpo claro con el índice a un lado (`.servicio-cuerpo`). El índice lo arma
+  `idindustrial_indice()` con los H2 que tienen `id`; los H2 sin `id` (tarjetas) no entran.
+- `includes/paginas.php` es el registro de secciones: URL nueva, `mientras` y nombre. Lo usan el
+  menú, los banners e `idindustrial_enlace_cotizar()`. Al terminar una página, se le quita su
+  `mientras`.
+- `html` y `body` pasan a `overflow-x: clip` (donde el navegador lo soporta): con `hidden`, el
+  índice no se quedaba fijo al bajar.
+- La tabla de parques se lee como fichas en celular. Los botones flotantes de redes tapan parte del
+  texto en celular; ya pasaba en las páginas de hoy.
+- Falta: Rich Results Test (pegar el HTML) y PageSpeed. No hay Lighthouse en local sin instalar
+  paquetes de npm; se corren en el servidor de pruebas o a mano.
+
 ### Paso 3. Resto de páginas
 
 En este orden: Control de accesos → Reloj checador (ID human) → Alarmas → Sistemas contraincendios
