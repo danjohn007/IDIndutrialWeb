@@ -5639,3 +5639,9 @@ body.has-quote-modal-open {
     justify-self: stretch;
   }
 }
+/* Etapas cortas en rejilla (los 4 estados de Bitácora ID). */
+@media (min-width: 700px) {
+  .servicio-etapas--rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

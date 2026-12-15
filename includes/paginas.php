@@ -17,7 +17,7 @@ function idindustrial_paginas(): array
     'cctv' => ['nombre' => 'CCTV industrial', 'ruta' => 'instalacion-camaras-seguridad-queretaro/'],
     'cableado' => ['nombre' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
     'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
-    'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/', 'mientras' => '#bitacora-id'],
+    'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/'],
     'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/'],
     // Sin menú: se llega por banners y por el pie. No tiene 'mientras': sus banners no salen
     // hasta que la página exista.

@@ -37,6 +37,7 @@ DirectoryIndex index.php index.html
   RewriteRule ^dro-director-responsable-obra-queretaro$ dro-director-responsable-obra-queretaro/ [R=301,L,NE]
   RewriteRule ^design-build-data-center-queretaro$ design-build-data-center-queretaro/ [R=301,L,NE]
   RewriteRule ^contacto$ contacto/ [R=301,L,NE]
+  RewriteRule ^bitacora-id$ bitacora-id/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
   RewriteCond %{REQUEST_URI} !/crm/ [NC]

@@ -157,6 +157,11 @@ cada página.
   su modal y su manejo del POST pueden irse: sus botones llevarían aquí. Ojo al probar en local: el
   envío se guarda en `crm/data/idindustrial_crm.sqlite` (ignorada por git); los correos no salen
   porque el SMTP está apagado.
+- **Bitácora ID, hecha el 15-dic-2026.** `bitacora-id/`; el menú y los banners de Alarmas y Sistemas
+  contraincendios ya llevan ahí. No hay documento: se armó solo con textos que ya existen (Inicio de
+  hoy, PDF de Detección y Mitigación, Word de inicio) y todo va a aprobación; el origen de cada
+  sección está en `docs/web-nueva/correcciones/bitacora-id.md`. Sin portada. La sección de Bitácora
+  de Inicio sigue hasta que se rehaga Inicio. Pieza nueva: `.servicio-etapas--rejilla`.
 
 ### Paso 4. Formulario y analítica
 
