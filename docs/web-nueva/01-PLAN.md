@@ -141,6 +141,12 @@ cada página.
   ya lleva ahí. Cambios al texto: `docs/web-nueva/correcciones/quienes-somos-dro.md`. Sin portada.
   Sale «20+ años»; se queda «6 especialidades», que ya usa el sitio. `Person` para el DRO con lo que
   se ve. Pieza nueva: `.servicio-datos` (ficha de dato y valor).
+- **Data Center, hecha el 15-dic-2026.** `design-build-data-center-queretaro/`, sin menú; ya está
+  en el pie y salen los banners hacia ella de Cableado, Sistemas contraincendios y CCTV. Cambios al
+  texto: `docs/web-nueva/correcciones/data-center.md`. Sin portada. El bloque de contacto del PDF
+  queda para Contacto; aquí, un enlace. Los botones abren el formulario con «Otro» hasta que
+  Contacto traiga la opción «Centro de Datos». Pieza nueva: H4 (preguntas dentro de un H3 y
+  grupos de checklist en tarjetas `.servicio-tipos`).
 
 ### Paso 4. Formulario y analítica
 

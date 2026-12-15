@@ -27,6 +27,7 @@
       <a href="<?php echo htmlspecialchars($assetBase); ?>control-de-acceso-empresarial-queretaro/">Control de Accesos</a>
       <a href="<?php echo htmlspecialchars($assetBase); ?>sistemas-contra-incendios-queretaro/">Sistemas Contra Incendios</a>
       <a href="<?php echo htmlspecialchars($assetBase); ?>sistema-alarma-deteccion-incendios-queretaro/">Detección y Alarma de Incendios</a>
+      <a href="<?php echo htmlspecialchars($assetBase); ?>design-build-data-center-queretaro/">Design &amp; Build Data Centers</a>
     </nav>
 
     <div class="footer__region">

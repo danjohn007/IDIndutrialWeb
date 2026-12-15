@@ -5416,3 +5416,18 @@ body.has-quote-modal-open {
 .servicio-datos dd {
   margin: 0;
 }
+/* Preguntas y grupos de checklist dentro de un H3 (Data Center): H4. */
+.servicio-articulo h4 {
+  margin: 24px 0 8px;
+  color: #111316;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.servicio-tipos h4 {
+  margin-top: 0;
+}
+
+.servicio-tipos ul {
+  margin-bottom: 0;
+}
