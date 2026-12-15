@@ -11,6 +11,7 @@
 //     'texto'  => 'Biometría, tarjetas RFID y torniquetes integrados con CCTV.',   // opcional
 //     'enlace' => 'Conoce nuestros sistemas de control de acceso biométrico',      // nunca «clic aquí»
 //     'sizes'  => '(max-width: 860px) calc(100vw - 28px), 760px',                  // opcional
+//     'ancla'  => 'alarma-incendios',   // opcional: id de una sección de la página de destino
 //   ], $basePath);
 //
 // Si la página de destino no existe y no tiene 'mientras', el banner no se imprime: sale solo el
@@ -45,6 +46,8 @@ function idindustrial_banner(array $b, string $base): void
     }
   }
   $sizes = $b['sizes'] ?? '(max-width: 1280px) calc(100vw - 40px), 1240px';
+  // El ancla solo aplica a la página nueva: la de 'mientras' no tiene esas secciones.
+  $ancla = !empty($b['ancla']) && $ruta === idindustrial_paginas()[$b['pagina']]['ruta'] ? '#' . $b['ancla'] : '';
   ?>
   <aside class="banner-enlace<?php echo empty($b['imagen']) ? ' banner-enlace--texto' : ''; ?>">
     <?php if (!empty($b['imagen'])): ?>
@@ -55,7 +58,7 @@ function idindustrial_banner(array $b, string $base): void
       <?php if (!empty($b['texto'])): ?>
         <p class="banner-enlace__texto"><?php echo htmlspecialchars($b['texto']); ?></p>
       <?php endif; ?>
-      <a class="banner-enlace__enlace" href="<?php echo htmlspecialchars($base . $ruta); ?>"><?php echo htmlspecialchars($b['enlace']); ?></a>
+      <a class="banner-enlace__enlace" href="<?php echo htmlspecialchars($base . $ruta . $ancla); ?>"><?php echo htmlspecialchars($b['enlace']); ?></a>
     </div>
   </aside>
   <?php

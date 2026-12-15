@@ -478,7 +478,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h2 id="parques-industriales">Instalación de cámaras de seguridad en parques industriales de Querétaro</h2>
         <p><strong>Base de operaciones: Querétaro, Qro.</strong> Desde Querétaro, ID Industrial cuenta con capacidad para atender proyectos de CCTV empresarial e industrial en un radio aproximado de 100 km, sujeto a la ubicación, alcance y condiciones de cada proyecto.</p>
         <p>La ubicación de los parques industriales representa una oportunidad para atender empresas manufactureras, proveedores de la industria automotriz, electrónica, aeroespacial y otros sectores que requieren infraestructura de videovigilancia profesional.</p>
-        <table class="tabla-parques">
+        <table class="servicio-tabla">
           <caption>Parques industriales de Querétaro que atendemos</caption>
           <thead>
             <tr>
@@ -492,7 +492,7 @@ include __DIR__ . '/../includes/navbar.php';
               <tr>
                 <th scope="row"><?php echo htmlspecialchars($nombre); ?></th>
                 <td><?php echo htmlspecialchars($texto); ?></td>
-                <td><a href="<?php echo htmlspecialchars($mapa); ?>" target="_blank" rel="noopener" aria-label="Ver en Google Maps: <?php echo htmlspecialchars($nombre); ?>">Ver en Google Maps</a></td>
+                <td class="servicio-tabla__accion"><a href="<?php echo htmlspecialchars($mapa); ?>" target="_blank" rel="noopener" aria-label="Ver en Google Maps: <?php echo htmlspecialchars($nombre); ?>">Ver en Google Maps</a></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

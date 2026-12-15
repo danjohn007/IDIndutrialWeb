@@ -27,8 +27,9 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
   `reloj-checador-registro-electronico-asistencia.webp` y
   `ley-registro-obligatorio-asistencia-via-electronica.webp` (sin acento en «vía», que sí trae el
   PDF). Mientras, la página empieza sin portada.
-- **ID human en iOS y Android.** ¿Ya está en App Store y Google Play? Si todavía no, se quita
-  «(disponible para iOS y Android)» hasta que esté.
+- **ID human en iOS y Android (resuelta el 15-dic-2026).** Todavía no está en App Store ni en
+  Google Play: está en desarrollo. Luis decidió dejar «(disponible para iOS y Android)» para que
+  la página quede lista. Revisar que ya esté publicada antes de subir el sitio.
 - **Texto legal.** La página cita el artículo 132, fracción XXXIV, y el 994, fracción IV Bis, de la
   Ley Federal del Trabajo, y una multa de 250 a 5,000 UMA. Conviene que alguien del lado legal lo
   confirme contra el decreto.

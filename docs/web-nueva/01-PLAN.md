@@ -118,6 +118,14 @@ cada página.
   `docs/web-nueva/correcciones/reloj-checador.md`. Sin portada mientras no lleguen sus slides
   (`.servicio-intro--sin-portada`). Piezas nuevas: antetítulo (`.eyebrow` dentro del artículo),
   `.servicio-etapas` y `.servicio-destacado`. `https://idhuman.online/sistema/` ya abre.
+- **Alarmas incendio, hecha el 15-dic-2026.** `sistema-alarma-deteccion-incendios-queretaro/`.
+  Cambios al texto: `docs/web-nueva/correcciones/alarmas-incendio.md`. En H2, H3 y botones dice
+  «detección y alarma contra incendios» (§3.3). La página de hoy
+  (`deteccion-y-mitigacion-de-incendios-industriales-queretaro/`) sigue: §3.5 la manda a Sistemas
+  contraincendios, que es la que sigue. Piezas nuevas: `$ctaEnlace` (la línea «CTA:» como enlace
+  de texto, `.servicio-cta-enlace`), `.servicio-intro__lema`, `.servicio-tipos`; `.tabla-parques`
+  pasó a `.servicio-tabla` (también en CCTV) y `idindustrial_banner()` acepta `'ancla'`, que solo
+  se usa si el banner lleva a la página nueva.
 
 ### Paso 4. Formulario y analítica
 

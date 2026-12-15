@@ -30,6 +30,7 @@ DirectoryIndex index.php index.html
   RewriteRule ^control-de-acceso-de-personal-queretaro(?:\.php|/|/index\.php)?$ control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
   RewriteRule ^control-de-acceso-empresarial-queretaro$ control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
   RewriteRule ^control-acceso-reloj-checador$ control-acceso-reloj-checador/ [R=301,L,NE]
+  RewriteRule ^sistema-alarma-deteccion-incendios-queretaro$ sistema-alarma-deteccion-incendios-queretaro/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
   RewriteCond %{REQUEST_URI} !/crm/ [NC]

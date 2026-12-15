@@ -5032,7 +5032,7 @@ body.has-quote-modal-open {
   margin: 0;
 }
 
-.tabla-parques {
+.servicio-tabla {
   width: 100%;
   margin: 24px 0;
   border-collapse: collapse;
@@ -5040,22 +5040,22 @@ body.has-quote-modal-open {
   line-height: 1.5;
 }
 
-.tabla-parques caption {
+.servicio-tabla caption {
   margin-bottom: 10px;
   color: #111316;
   font-weight: 850;
   text-align: left;
 }
 
-.tabla-parques th,
-.tabla-parques td {
+.servicio-tabla th,
+.servicio-tabla td {
   padding: 12px 14px;
   border-bottom: 1px solid #dedacd;
   text-align: left;
   vertical-align: top;
 }
 
-.tabla-parques thead th {
+.servicio-tabla thead th {
   background: #111316;
   color: #fff;
   font-size: 0.78rem;
@@ -5063,16 +5063,16 @@ body.has-quote-modal-open {
   text-transform: uppercase;
 }
 
-.tabla-parques tbody th {
+.servicio-tabla tbody th {
   width: 34%;
   font-weight: 750;
 }
 
-.tabla-parques tbody tr:nth-child(even) {
+.servicio-tabla tbody tr:nth-child(even) {
   background: rgba(255, 255, 255, 0.6);
 }
 
-.tabla-parques td:last-child {
+.servicio-tabla__accion {
   white-space: nowrap;
 }
 
@@ -5177,7 +5177,7 @@ body.has-quote-modal-open {
     padding-top: 88px;
   }
 
-  .tabla-parques thead {
+  .servicio-tabla thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -5185,25 +5185,25 @@ body.has-quote-modal-open {
     clip: rect(0 0 0 0);
   }
 
-  .tabla-parques tr,
-  .tabla-parques th,
-  .tabla-parques td {
+  .servicio-tabla tr,
+  .servicio-tabla th,
+  .servicio-tabla td {
     display: block;
   }
 
-  .tabla-parques tr {
+  .servicio-tabla tr {
     padding: 14px 0;
     border-bottom: 1px solid #dedacd;
   }
 
-  .tabla-parques tbody th,
-  .tabla-parques td {
+  .servicio-tabla tbody th,
+  .servicio-tabla td {
     width: auto;
     padding: 2px 0;
     border: 0;
   }
 
-  .tabla-parques td:last-child {
+  .servicio-tabla__accion {
     padding-top: 6px;
   }
 
@@ -5369,4 +5369,25 @@ body.has-quote-modal-open {
   .servicio-destacado {
     padding: 18px;
   }
+}
+
+/* Piezas de página de servicio que agregó Alarmas incendio. */
+.servicio-intro .servicio-intro__lema {
+  max-width: 760px;
+  color: #fff;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.servicio-cta-enlace {
+  margin: 4px 0 24px;
+}
+
+.servicio-cta-enlace a::after {
+  content: " \2192";
+}
+
+.servicio-tipos h3 {
+  margin-top: 0;
 }
