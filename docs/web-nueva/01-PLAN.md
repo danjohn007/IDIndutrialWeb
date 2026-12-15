@@ -133,6 +133,10 @@ cada página.
   la tarjeta de Inicio y el sitemap ya apuntan a la nueva, y Alarmas y Sistemas contraincendios
   perdieron su `mientras`. Las normas enlazan a nfpa.org y al DOF (NOM-002, numeral 5.7, revisado).
   `$cta` y `$ctaEnlace` aceptan otro destino. Con 16 H2, el índice lateral usa su propio scroll.
+- **Cableado, hecha el 15-dic-2026.** `industriales/cableado-estructurado-queretaro/`, la misma URL
+  de hoy, reemplazada completa. Cambios al texto: `docs/web-nueva/correcciones/cableado.md`. Sin
+  portada mientras no lleguen sus slides. Las fichas de clientes aceptan varios enlaces
+  (`.servicio-fichas__enlaces`).
 
 ### Paso 4. Formulario y analítica
 

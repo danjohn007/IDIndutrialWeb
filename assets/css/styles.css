@@ -5391,3 +5391,10 @@ body.has-quote-modal-open {
 .servicio-tipos h3 {
   margin-top: 0;
 }
+/* Ficha con más de un enlace (Sitmobel y Conva en Cableado). */
+.servicio-fichas__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
