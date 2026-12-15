@@ -3,9 +3,6 @@ $basePath = '../';
 $siteUrl = 'https://idindustrial.com.mx/';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/terminos-y-condiciones/';
-$phone = '+52 442 598 6318';
-$whatsapp = '524425986318';
-$contactEmail = 'contacto@idindustrial.com.mx';
 $heroMobileImage = 'assets/img/hero-mobile.webp';
 $heroDesktopImage = 'assets/img/hero-desktop.webp';
 
@@ -66,9 +63,9 @@ include __DIR__ . '/../includes/navbar.php';
       <aside class="detail-panel legal-aside reveal reveal--delay">
         <h3>Atención comercial</h3>
         <ul>
-          <li>Correo: contacto@idindustrial.com.mx</li>
-          <li>Teléfono: +52 442 598 6318</li>
-          <li>WhatsApp: +52 442 598 6318</li>
+          <li>Correo: <?php echo htmlspecialchars($datos['correo_paginas']); ?></li>
+          <li>Teléfono: <?php echo htmlspecialchars($datos['telefonos'][0]['texto']); ?></li>
+          <li>WhatsApp: <?php echo htmlspecialchars($datos['telefonos'][0]['texto']); ?></li>
         </ul>
       </aside>
     </div>

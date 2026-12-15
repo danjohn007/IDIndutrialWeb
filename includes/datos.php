@@ -1,0 +1,122 @@
+<?php
+// Datos de contacto de ID Industrial. Es el único lugar donde se escriben: las páginas,
+// head.php, navbar.php y footer.php los leen de aquí (docs/web-nueva/01-PLAN.md, paso 1).
+
+function idindustrial_datos(): array
+{
+  return [
+    'nombre' => 'ID Industrial',
+    'url' => 'https://idindustrial.com.mx/',
+
+    // Los dos se usan (00-QUE-PIDEN §0). El primero es el principal y también es el WhatsApp.
+    'telefonos' => [
+      ['texto' => '+52 442 598 6318', 'tel' => '+524425986318'],
+      ['texto' => '+52 442 219 8567', 'tel' => '+524422198567'],
+    ],
+    'whatsapp' => '524425986318',
+
+    // Pendiente: el PDF de Contacto dice ventas@ (duda 1 de 00-QUE-PIDEN §8.2). Mientras, cada
+    // lugar conserva el que ya usa: 'correo' en Inicio, el pie y el aviso de privacidad, y
+    // 'correo_paginas' en las páginas de servicio y en términos. Cuando el cliente decida, se
+    // queda uno solo.
+    'correo' => 'tecnologia@idindustrial.com.mx',
+    'correo_paginas' => 'contacto@idindustrial.com.mx',
+
+    'direccion' => [
+      'calle' => 'Av. Paseo de la Constitución 100, int. 3, Villas del Parque',
+      'ciudad' => 'Santiago de Querétaro',
+      'estado' => 'Qro.',
+      'cp' => '76140',
+      'pais' => 'MX',
+    ],
+
+    // Del PDF de Contacto.
+    'horario' => [
+      'texto' => 'Lunes a viernes · 8:00 a 18:00 h',
+      'dias' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      'abre' => '08:00',
+      'cierra' => '18:00',
+    ],
+
+    // Facebook es un enlace de «compartir», no la página: falta la dirección real (duda 11 de
+    // 00-QUE-PIDEN §8.2). Por eso no va en el JSON-LD.
+    'redes' => [
+      'facebook' => 'https://www.facebook.com/share/1PZdBWCVkd/',
+      'instagram' => 'https://www.instagram.com/idindustrialmx',
+    ],
+
+    // Contenedor de Google Tag Manager (GTM-XXXXXXX). Vacío = apagado: se prende cuando el
+    // cliente dé las cuentas (01-PLAN, paso 4). En el sitio de prueba va uno de pruebas.
+    'gtm' => '',
+  ];
+}
+
+// Los @id fijos a los que las demás páginas hacen referencia (00-QUE-PIDEN §4.1).
+function idindustrial_id_org(): string
+{
+  return idindustrial_datos()['url'] . '#org';
+}
+
+function idindustrial_id_sitio(): string
+{
+  return idindustrial_datos()['url'] . '#website';
+}
+
+// Organization y WebSite: solo los arma Inicio (00-QUE-PIDEN §4.2).
+function idindustrial_jsonld_organizacion(): array
+{
+  $d = idindustrial_datos();
+  $telefonos = array_map(static fn(array $t): string => $t['tel'], $d['telefonos']);
+
+  return [
+    '@type' => 'Organization',
+    '@id' => idindustrial_id_org(),
+    'name' => $d['nombre'],
+    'url' => $d['url'],
+    'logo' => $d['url'] . 'assets/img/logo-idindustrial.webp',
+    'description' => 'Ingeniería e instalación de CCTV, cableado estructurado, fibra óptica, control de accesos, detección y mitigación de incendios y data centers para naves industriales, hospitales y corporativos en Querétaro y el Bajío.',
+    'email' => $d['correo'],
+    'telephone' => $telefonos[0],
+    'address' => [
+      '@type' => 'PostalAddress',
+      'streetAddress' => $d['direccion']['calle'],
+      'addressLocality' => $d['direccion']['ciudad'],
+      'addressRegion' => $d['direccion']['estado'],
+      'postalCode' => $d['direccion']['cp'],
+      'addressCountry' => $d['direccion']['pais'],
+    ],
+    'areaServed' => array_map(
+      static fn(string $ciudad): array => ['@type' => 'City', 'name' => $ciudad],
+      ['Querétaro', 'El Marqués', 'Colón', 'San Juan del Río', 'Celaya', 'Salamanca', 'San José Iturbide', 'San Miguel de Allende']
+    ),
+    'contactPoint' => [[
+      '@type' => 'ContactPoint',
+      'contactType' => 'sales',
+      'telephone' => $telefonos,
+      'email' => $d['correo'],
+      'areaServed' => 'MX',
+      'availableLanguage' => 'es',
+      'hoursAvailable' => [
+        '@type' => 'OpeningHoursSpecification',
+        'dayOfWeek' => $d['horario']['dias'],
+        'opens' => $d['horario']['abre'],
+        'closes' => $d['horario']['cierra'],
+      ],
+    ]],
+    'sameAs' => [$d['redes']['instagram']],
+  ];
+}
+
+function idindustrial_jsonld_sitio(): array
+{
+  $d = idindustrial_datos();
+
+  return [
+    '@type' => 'WebSite',
+    '@id' => idindustrial_id_sitio(),
+    'url' => $d['url'],
+    'name' => $d['nombre'],
+    'inLanguage' => 'es-MX',
+    'publisher' => ['@id' => idindustrial_id_org()],
+  ];
+}

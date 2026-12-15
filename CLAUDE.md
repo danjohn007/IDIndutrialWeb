@@ -45,8 +45,10 @@ Las reglas que no se rompen:
   inyectado con JavaScript. `Organization` y `WebSite` solo en Inicio; las demás los citan por
   `@id`. Nada marcado que no se vea en la página.
 - `head.php` sirve `styles.min.css` y `footer.php` `main.min.js` si existen: **un cambio en
-  `styles.css` o `main.js` se pasa a su `.min`** en el mismo trabajo, o no se ve. El `?v=` sale
-  solo de la fecha del archivo.
+  `styles.css` o `main.js` se pasa a su `.min`** en el mismo trabajo, o no se ve. No hay
+  minificador en el repo: las reglas nuevas van al final de `styles.css` y, compactadas a mano,
+  al final de `styles.min.css`; una regla que ya existe se cambia con el mismo reemplazo en los
+  dos. El `?v=` sale solo de la fecha del archivo.
 
 ## Ramas
 

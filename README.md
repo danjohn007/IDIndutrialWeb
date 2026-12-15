@@ -27,12 +27,8 @@ http://127.0.0.1:8099/
 
 Subir todos los archivos y carpetas del repositorio al directorio público del dominio, normalmente `public_html`.
 
-Antes de publicar, confirmar estos datos en `index.php`:
-
-- `$contactEmail`
-- `$phone`
-- `$whatsapp`
-- `$siteUrl`
+Antes de publicar, confirmar los datos de contacto (teléfonos, WhatsApp, correo, dirección, redes
+y el contenedor de GTM) en `includes/datos.php`: es el único lugar donde se escriben.
 
 Después de publicar, visitar:
 

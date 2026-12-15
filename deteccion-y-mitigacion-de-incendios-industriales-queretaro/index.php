@@ -3,9 +3,6 @@ $basePath = '../';
 $siteUrl = 'https://idindustrial.com.mx/';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/deteccion-y-mitigacion-de-incendios-industriales-queretaro/';
-$phone = '+52 442 598 6318';
-$whatsapp = '524425986318';
-$contactEmail = 'contacto@idindustrial.com.mx';
 $heroMobileImage = 'assets/img/optimized/deteccion-incendios-brigada-industrial.jpg';
 $heroDesktopImage = 'assets/img/optimized/deteccion-incendios-brigada-industrial.jpg';
 

@@ -3,9 +3,6 @@ $basePath = '../';
 $siteUrl = 'https://idindustrial.com.mx/';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/control-de-acceso-de-personal-queretaro/';
-$phone = '+52 442 598 6318';
-$whatsapp = '524425986318';
-$contactEmail = 'contacto@idindustrial.com.mx';
 $heroMobileImage = 'assets/img/optimized/service-control-acceso.jpg';
 $heroDesktopImage = 'assets/img/optimized/service-control-acceso.jpg';
 

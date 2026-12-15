@@ -2,9 +2,9 @@
 $siteUrl = 'https://idindustrial.com.mx/';
 $publicOrigin = 'https://idindustrial.com.mx';
 $assetUrlBase = 'https://idindustrial.com.mx/';
-$phone = '+52 442 598 6318';
-$whatsapp = '524425986318';
-$contactEmail = 'tecnologia@idindustrial.com.mx';
+require_once __DIR__ . '/includes/datos.php';
+$whatsapp = idindustrial_datos()['whatsapp'];
+$contactEmail = idindustrial_datos()['correo'];
 $currentSection = 'inicio';
 require_once __DIR__ . '/crm/lib/database.php';
 if (crm_uses_legacy_php_url('index.php')) {
@@ -17,6 +17,21 @@ $description = 'Ingeniería industrial en Querétaro para cableado estructurado,
 $keywords = 'ID Industrial, infraestructura industrial Querétaro, cableado estructurado Querétaro, CCTV industrial, control de accesos Querétaro, HVAC industrial';
 $requestPath = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
 $canonicalUrl = rtrim($publicOrigin, '/') . ($requestPath === '/' ? '/' : $requestPath);
+// Organization y WebSite van solo aquí; las demás páginas los citan por @id (00-QUE-PIDEN §4.1).
+$jsonLd = [
+  idindustrial_jsonld_organizacion(),
+  idindustrial_jsonld_sitio(),
+  [
+    '@type' => 'WebPage',
+    '@id' => $siteUrl . '#webpage',
+    'url' => $siteUrl,
+    'name' => $title,
+    'description' => $description,
+    'inLanguage' => 'es-MX',
+    'isPartOf' => ['@id' => idindustrial_id_sitio()],
+    'about' => ['@id' => idindustrial_id_org()],
+  ],
+];
 try {
   $crmPdoForQuoteEmail = crm_db();
   $quoteRequestAdminEmail = crm_quote_request_admin_email($crmPdoForQuoteEmail, $contactEmail);

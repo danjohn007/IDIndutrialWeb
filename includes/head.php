@@ -2,17 +2,30 @@
 <html lang="es-MX">
 <head>
   <?php
+    require_once __DIR__ . '/datos.php';
+    require_once __DIR__ . '/migas.php';
+    $datos = idindustrial_datos();
     $assetBase = $basePath ?? '';
     $stylesFile = is_file(__DIR__ . '/../assets/css/styles.min.css') ? 'styles.min.css' : 'styles.css';
     $stylesVersion = @filemtime(__DIR__ . '/../assets/css/' . $stylesFile) ?: '1';
     $stylesHref = $assetBase . 'assets/css/' . $stylesFile . '?v=' . $stylesVersion;
     $publicAssetBase = $assetUrlBase ?? 'https://idindustrial.com.mx/';
+    $gtmId = preg_match('/^GTM-[A-Z0-9]+$/', $datos['gtm']) ? $datos['gtm'] : '';
+
+    // JSON-LD: un solo @graph por página. Cada página arma sus nodos en $jsonLd; aquí solo se
+    // agrega el BreadcrumbList de $migas y se imprime (00-QUE-PIDEN §4).
+    $grafoJsonLd = $jsonLd ?? [];
+    if (!empty($migas)) {
+      $grafoJsonLd[] = idindustrial_migas_jsonld($migas, $canonicalUrl ?? $datos['url']);
+    }
   ?>
   <meta charset="utf-8">
+<?php if ($gtmId !== ''): ?>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?php echo $gtmId; ?>');</script>
+<?php endif; ?>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?php echo htmlspecialchars($title ?? 'ID Industrial'); ?></title>
   <meta name="description" content="<?php echo htmlspecialchars($description ?? 'Soluciones industriales en Querétaro.'); ?>">
-  <meta name="keywords" content="<?php echo htmlspecialchars($keywords ?? 'ID Industrial'); ?>">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl ?? $siteUrl ?? 'https://idindustrial.com.mx/'); ?>">
   <meta name="theme-color" content="#0a0b0d">
@@ -57,48 +70,12 @@
   </style>
   <link rel="preload" href="<?php echo htmlspecialchars($stylesHref); ?>" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="<?php echo htmlspecialchars($stylesHref); ?>"></noscript>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "ID Industrial",
-    "url": "<?php echo htmlspecialchars($siteUrl ?? 'https://idindustrial.com.mx/'); ?>",
-    "image": "<?php echo htmlspecialchars($publicAssetBase . 'assets/img/logo-idindustrial.webp'); ?>",
-    "telephone": "<?php echo htmlspecialchars($phone ?? '+52 442 598 6318'); ?>",
-    "email": "<?php echo htmlspecialchars($contactEmail ?? 'contacto@idindustrial.com.mx'); ?>",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Querétaro",
-      "addressRegion": "Querétaro",
-      "addressCountry": "MX"
-    },
-    "areaServed": ["Querétaro", "El Marqués", "Corregidora", "Bajío"],
-    "knowsAbout": [
-      "cableado estructurado industrial",
-      "fibra óptica",
-      "infraestructura TI industrial",
-      "CCTV industrial",
-      "control de accesos",
-      "HVAC industrial",
-      "detección de incendios",
-      "mitigación de incendios industrial",
-      "brigadas contra incendio",
-      "Smart Factories e IoT industrial"
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Soluciones industriales",
-      "itemListElement": [
-        {"@type": "Service", "name": "Cableado estructurado y fibra óptica"},
-        {"@type": "Service", "name": "Detección y mitigación de incendios"},
-        {"@type": "Service", "name": "Sistemas HVAC"},
-        {"@type": "Service", "name": "Control de accesos"},
-        {"@type": "Service", "name": "CCTV industrial"},
-        {"@type": "Service", "name": "Smart Factories / IoT"}
-      ]
-    }
-  }
-  </script>
+<?php if ($grafoJsonLd): ?>
+  <script type="application/ld+json"><?php echo json_encode(['@context' => 'https://schema.org', '@graph' => $grafoJsonLd], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
+<?php endif; ?>
 </head>
 <body>
+<?php if ($gtmId !== ''): ?>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo $gtmId; ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<?php endif; ?>
 <a class="skip-link" href="#inicio">Saltar al contenido</a>

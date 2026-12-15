@@ -45,6 +45,24 @@ Cada paso cabe en una sesión y termina con un commit en `web-nueva`.
 5. **Revisar** que Inicio y las 5 páginas actuales sigan abriendo igual en local y que `/crm/portal`
    no cambie.
 
+**Hecho el 15-dic-2026.** Lo que hay que saber para seguir:
+
+- **Menú.** Las 9 secciones con los nombres del cliente no caben en la barra de 1240 px. Quedó
+  así: barra desde 1440 px de ancho (más ancha, 1400 px, y con letra un poco menor); abajo de
+  1440, el menú de celular, que antes empezaba en 1120. En laptops de 1366 se ve el menú de
+  celular. Si Luis lo quiere en barra ahí, la salida es acortar los nombres («Alarmas»,
+  «Contraincendios», «Cableado»): es cambiar el texto del cliente, así que lo decide él.
+- Cada sección del menú tiene su URL nueva y una `mientras` (la página de hoy o un ancla de Inicio)
+  que se usa sola mientras la página nueva no exista. En el paso 5 se quitan las `mientras`.
+- En el menú de celular, Reloj checador se ve siempre debajo de Control de accesos; en la barra,
+  con la flecha.
+- El pie ya lleva los dos teléfonos y la dirección. Su lista «Especializaciones» sigue con las URL
+  de hoy: se cambia en el paso 3, conforme existan las páginas.
+- Las páginas de hoy conservan su propio JSON-LD dentro del cuerpo (con un `Organization` de
+  `@id` distinto y redes sin confirmar) hasta que se reemplacen. Su `$keywords` ya no se imprime.
+- Componentes: `idindustrial_migas($migas, $basePath)` y `idindustrial_banner([...], $basePath)`;
+  cómo se usan, en el comentario de arriba de cada archivo.
+
 ### Paso 2. Página modelo: CCTV
 
 - Carpeta `instalacion-camaras-seguridad-queretaro/index.php`, con el texto del PDF de CCTV y sus

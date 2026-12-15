@@ -1,0 +1,47 @@
+<?php
+// Banner de enlace interno: imagen + texto en HTML + un enlace descriptivo a la sección
+// (00-QUE-PIDEN §3.4). Va debajo o a un lado del párrafo que menciona el servicio.
+//
+//   idindustrial_banner([
+//     'ruta'   => 'control-de-acceso-empresarial-queretaro/',   // destino, desde la raíz, con / final
+//     'imagen' => 'assets/img/control-acceso-tarjeta-rfid-nave-industrial.webp',
+//     'ancho'  => 1920, 'alto' => 500,
+//     'alt'    => 'Control de acceso para naves industriales: lector de tarjeta RFID y pluma vehicular',
+//     'titulo' => 'Control de acceso para naves industriales',
+//     'texto'  => 'Biometría, tarjetas RFID y torniquetes integrados con CCTV.',   // opcional
+//     'enlace' => 'Conoce nuestros sistemas de control de acceso biométrico',      // nunca «clic aquí»
+//   ], $basePath);
+//
+// Si junto a la imagen existen versiones con el ancho al final (…-640.webp, …-1024.webp,
+// …-1440.webp), entran solas al srcset (00-QUE-PIDEN §5, «Peso»).
+//
+// El título no es encabezado: un banner no cambia la jerarquía de H2 y H3 de la página.
+
+function idindustrial_banner(array $b, string $base): void
+{
+  $raiz = dirname(__DIR__) . '/';
+
+  $srcset = [];
+  $info = pathinfo($b['imagen']);
+  foreach ([640, 1024, 1440] as $ancho) {
+    $variante = $info['dirname'] . '/' . $info['filename'] . '-' . $ancho . '.' . $info['extension'];
+    if (is_file($raiz . $variante)) {
+      $srcset[] = $base . $variante . ' ' . $ancho . 'w';
+    }
+  }
+  if ($srcset) {
+    $srcset[] = $base . $b['imagen'] . ' ' . $b['ancho'] . 'w';
+  }
+  ?>
+  <aside class="banner-enlace">
+    <img src="<?php echo htmlspecialchars($base . $b['imagen']); ?>"<?php if ($srcset): ?> srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="(max-width: 1280px) calc(100vw - 40px), 1240px"<?php endif; ?> alt="<?php echo htmlspecialchars($b['alt']); ?>" width="<?php echo (int) $b['ancho']; ?>" height="<?php echo (int) $b['alto']; ?>" loading="lazy" decoding="async">
+    <div class="banner-enlace__cuerpo">
+      <p class="banner-enlace__titulo"><?php echo htmlspecialchars($b['titulo']); ?></p>
+      <?php if (!empty($b['texto'])): ?>
+        <p class="banner-enlace__texto"><?php echo htmlspecialchars($b['texto']); ?></p>
+      <?php endif; ?>
+      <a class="banner-enlace__enlace" href="<?php echo htmlspecialchars($base . $b['ruta']); ?>"><?php echo htmlspecialchars($b['enlace']); ?></a>
+    </div>
+  </aside>
+  <?php
+}
