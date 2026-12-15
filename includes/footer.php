@@ -25,7 +25,8 @@
       <a href="<?php echo htmlspecialchars($assetBase); ?>instalacion-aire-acondicionado-industrial-queretaro/">HVAC Industrial &amp; Chillers</a>
       <a href="<?php echo htmlspecialchars($assetBase); ?>instalacion-camaras-seguridad-queretaro/">CCTV Industrial</a>
       <a href="<?php echo htmlspecialchars($assetBase); ?>control-de-acceso-empresarial-queretaro/">Control de Accesos</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>deteccion-y-mitigacion-de-incendios-industriales-queretaro/">Detección y Mitigación de Incendios</a>
+      <a href="<?php echo htmlspecialchars($assetBase); ?>sistemas-contra-incendios-queretaro/">Sistemas Contra Incendios</a>
+      <a href="<?php echo htmlspecialchars($assetBase); ?>sistema-alarma-deteccion-incendios-queretaro/">Detección y Alarma de Incendios</a>
     </nav>
 
     <div class="footer__region">

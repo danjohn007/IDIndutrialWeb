@@ -126,6 +126,13 @@ cada página.
   de texto, `.servicio-cta-enlace`), `.servicio-intro__lema`, `.servicio-tipos`; `.tabla-parques`
   pasó a `.servicio-tabla` (también en CCTV) y `idindustrial_banner()` acepta `'ancla'`, que solo
   se usa si el banner lleva a la página nueva.
+- **Sistemas contraincendios, hecha el 15-dic-2026.** `sistemas-contra-incendios-queretaro/`, la
+  página general de incendios. Cambios al texto:
+  `docs/web-nueva/correcciones/sistemas-contraincendios.md`. La de hoy
+  (`deteccion-y-mitigacion-de-incendios-industriales-queretaro/`) se borró y redirige aquí; el pie,
+  la tarjeta de Inicio y el sitemap ya apuntan a la nueva, y Alarmas y Sistemas contraincendios
+  perdieron su `mientras`. Las normas enlazan a nfpa.org y al DOF (NOM-002, numeral 5.7, revisado).
+  `$cta` y `$ctaEnlace` aceptan otro destino. Con 16 H2, el índice lateral usa su propio scroll.
 
 ### Paso 4. Formulario y analítica
 

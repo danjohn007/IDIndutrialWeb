@@ -9,14 +9,14 @@ function idindustrial_paginas(): array
   return [
     'inicio' => ['nombre' => 'Inicio', 'ruta' => ''],
     'quienes-somos' => ['nombre' => 'Quiénes somos', 'ruta' => 'dro-director-responsable-obra-queretaro/', 'mientras' => '#quienes-somos'],
-    'alarmas' => ['nombre' => 'Alarmas incendio', 'ruta' => 'sistema-alarma-deteccion-incendios-queretaro/', 'mientras' => 'deteccion-y-mitigacion-de-incendios-industriales-queretaro/'],
+    'alarmas' => ['nombre' => 'Alarmas incendio', 'ruta' => 'sistema-alarma-deteccion-incendios-queretaro/'],
     'control-accesos' => ['nombre' => 'Control de accesos', 'ruta' => 'control-de-acceso-empresarial-queretaro/'],
     // Reloj checador no tiene 'mientras': la página de hoy que lo cubría redirige a Control de
     // accesos. Hasta que exista, no sale en el menú ni en banners.
     'reloj-checador' => ['nombre' => 'Reloj checador', 'ruta' => 'control-acceso-reloj-checador/'],
     'cctv' => ['nombre' => 'CCTV industrial', 'ruta' => 'instalacion-camaras-seguridad-queretaro/'],
     'cableado' => ['nombre' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
-    'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/', 'mientras' => 'deteccion-y-mitigacion-de-incendios-industriales-queretaro/'],
+    'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
     'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/', 'mientras' => '#bitacora-id'],
     'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/', 'mientras' => '#cotizacion'],
     // Sin menú: se llega por banners y por el pie. No tiene 'mientras': sus banners no salen
