@@ -102,6 +102,18 @@ En este orden: Control de accesos → Reloj checador (ID human) → Alarmas → 
 (con la sección de clientes que ya existe) → 404. Las 301 de §3.5 se agregan conforme se reemplaza
 cada página.
 
+**Avance:**
+
+- **Control de accesos, hecha el 15-dic-2026.** `control-de-acceso-empresarial-queretaro/`; la de
+  hoy (`control-de-acceso-de-personal-queretaro/`) se borró y redirige. Cambios al texto:
+  `docs/web-nueva/correcciones/control-de-accesos.md`. Las preguntas repetidas del final del PDF se
+  fusionaron en la sección de su tema, como pregunta en negritas (Requisitos). Piezas nuevas del
+  molde: `$cta('texto')` para las líneas «CTA:» del PDF, `.servicio-fichas` (antes
+  `.servicio-clientes`; sirve para marcas y clientes), `.servicio-opciones` (lista de definiciones
+  en tarjetas), `.servicio-lista-columnas` y `.servicio-intro__lista`.
+- Reloj checador perdió su `mientras` (apuntaba a la página que ya redirige): no sale en el menú ni
+  en banners hasta que exista. El menú ahora oculta las subpáginas sin ruta.
+
 ### Paso 4. Formulario y analítica
 
 - El formulario de cotización sigue mandando al CRM (`crm_public_url('', [], 'cotizacion')`), con

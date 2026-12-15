@@ -48,6 +48,7 @@ function idindustrial_menu_enlace(string $clave, string $base, string $currentPa
     </button>
     <div class="nav-menu" id="main-menu" data-nav-menu>
       <?php foreach ($menu as $clave => $submenu): ?>
+        <?php $submenu = array_filter($submenu, static fn(string $sub): bool => idindustrial_ruta($sub) !== null); ?>
         <?php echo idindustrial_menu_enlace($clave, $assetBase, $currentPath); ?>
         <?php if ($submenu): ?>
           <div class="nav-dropdown nav-dropdown--flecha" data-dropdown>

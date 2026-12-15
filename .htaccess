@@ -25,8 +25,10 @@ DirectoryIndex index.php index.html
   RewriteRule ^ https://idindustrial.com.mx%{REQUEST_URI} [R=301,L]
 
   # Public legacy files now use directory URLs.
-  # Web nueva: la URL vieja de CCTV (con o sin .php o index.php) va directo a la nueva, sin cadenas.
+  # Web nueva: cada URL vieja (con o sin .php o index.php) va directo a la nueva, sin cadenas.
   RewriteRule ^instalacion-camaras-seguridad-industrial-queretaro(?:\.php|/|/index\.php)?$ instalacion-camaras-seguridad-queretaro/ [R=301,L,NE]
+  RewriteRule ^control-de-acceso-de-personal-queretaro(?:\.php|/|/index\.php)?$ control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
+  RewriteRule ^control-de-acceso-empresarial-queretaro$ control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
   RewriteCond %{REQUEST_URI} !/crm/ [NC]

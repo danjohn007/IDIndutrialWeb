@@ -544,10 +544,10 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="experiencia">
         <h2 id="experiencia">Experiencia que respalda nuestra capacidad de ejecución</h2>
         <p>La experiencia de ID Industrial incluye proyectos de videovigilancia e infraestructura tecnológica para empresas de diferentes sectores. Entre los proyectos realizados se encuentran:</p>
-        <ul class="servicio-clientes">
+        <ul class="servicio-fichas">
           <?php foreach ($clientes as [$cliente, $mapa, $servicios]): ?>
             <li>
-              <p class="servicio-clientes__nombre"><?php echo htmlspecialchars($cliente); ?></p>
+              <p class="servicio-fichas__nombre"><?php echo htmlspecialchars($cliente); ?></p>
               <ul>
                 <?php foreach ($servicios as $servicio): ?>
                   <li><?php echo htmlspecialchars($servicio); ?></li>

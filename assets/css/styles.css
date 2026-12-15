@@ -5015,7 +5015,7 @@ body.has-quote-modal-open {
 }
 
 .servicio-tipos section,
-.servicio-clientes > li {
+.servicio-fichas > li {
   border: 1px solid #dedacd;
   border-radius: 8px;
   background: #fff;
@@ -5085,7 +5085,7 @@ body.has-quote-modal-open {
   margin-bottom: 8px;
 }
 
-.servicio-clientes {
+.servicio-fichas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
@@ -5093,27 +5093,27 @@ body.has-quote-modal-open {
   list-style: none;
 }
 
-.servicio-clientes > li {
+.servicio-fichas > li {
   margin: 0;
 }
 
-.servicio-clientes ul {
+.servicio-fichas ul {
   margin-bottom: 10px;
   font-size: 0.92rem;
 }
 
-.servicio-clientes ul li {
+.servicio-fichas ul li {
   margin-bottom: 2px;
 }
 
-.servicio-clientes__nombre {
+.servicio-fichas__nombre {
   margin-bottom: 8px;
   font-size: 1.05rem;
   font-weight: 850;
   color: #111316 !important;
 }
 
-.servicio-clientes a {
+.servicio-fichas a {
   font-size: 0.9rem;
 }
 
@@ -5251,4 +5251,75 @@ body.has-quote-modal-open {
 
 .indice details[open] summary::after {
   content: "\2212";
+}
+
+
+/* Piezas de página de servicio que agregó Control de accesos. */
+.servicio-intro__lista {
+  max-width: 980px;
+  margin: 0 0 18px;
+  padding-left: 1.2em;
+  color: rgba(247, 247, 242, 0.8);
+}
+
+.servicio-intro__lista li {
+  margin-bottom: 4px;
+}
+
+.servicio-intro__lista li::marker {
+  color: var(--yellow);
+}
+
+.servicio-cta {
+  margin: 24px 0;
+}
+
+.servicio-cta .button {
+  text-align: center;
+}
+
+.servicio-opciones {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.servicio-opciones > div {
+  border: 1px solid #dedacd;
+  border-radius: 8px;
+  background: #fff;
+  padding: 18px 20px;
+}
+
+.servicio-opciones dt {
+  margin-bottom: 6px;
+  color: #111316;
+  font-weight: 850;
+}
+
+.servicio-opciones dd {
+  margin: 0;
+  color: #3d4147;
+}
+
+.servicio-firma {
+  margin: 28px 0 0;
+  font-size: 0.92rem;
+}
+
+@media (min-width: 700px) {
+  .servicio-opciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* En columnas, no en rejilla: una lista numerada se lee hacia abajo. */
+  .servicio-lista-columnas {
+    columns: 2;
+    column-gap: 36px;
+  }
+
+  .servicio-intro__lista {
+    columns: 2;
+    column-gap: 40px;
+  }
 }
