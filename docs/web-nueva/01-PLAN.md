@@ -137,6 +137,10 @@ cada página.
   de hoy, reemplazada completa. Cambios al texto: `docs/web-nueva/correcciones/cableado.md`. Sin
   portada mientras no lleguen sus slides. Las fichas de clientes aceptan varios enlaces
   (`.servicio-fichas__enlaces`).
+- **Quiénes somos/DRO, hecha el 15-dic-2026.** `dro-director-responsable-obra-queretaro/`; el menú
+  ya lleva ahí. Cambios al texto: `docs/web-nueva/correcciones/quienes-somos-dro.md`. Sin portada.
+  Sale «20+ años»; se queda «6 especialidades», que ya usa el sitio. `Person` para el DRO con lo que
+  se ve. Pieza nueva: `.servicio-datos` (ficha de dato y valor).
 
 ### Paso 4. Formulario y analítica
 

@@ -5398,3 +5398,21 @@ body.has-quote-modal-open {
   gap: 4px 16px;
   margin: 0;
 }
+/* Ficha del responsable técnico (Quiénes somos/DRO): dato y valor en un renglón. */
+.servicio-datos {
+  margin: 0 0 20px;
+}
+
+.servicio-datos div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+
+.servicio-datos dt {
+  font-weight: 800;
+}
+
+.servicio-datos dd {
+  margin: 0;
+}
