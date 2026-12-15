@@ -5323,3 +5323,50 @@ body.has-quote-modal-open {
     column-gap: 40px;
   }
 }
+
+/* Piezas de página de servicio que agregó Reloj checador. */
+.servicio-intro--sin-portada {
+  padding-top: 136px;
+}
+
+.servicio-articulo .eyebrow {
+  margin-bottom: 10px;
+  color: #7b5d00;
+}
+
+.servicio-etapas {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.servicio-etapas > li,
+.servicio-destacado {
+  margin: 0;
+  border: 1px solid #dedacd;
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  background: #fff;
+  padding: 22px;
+}
+
+.servicio-etapas h3 {
+  margin-top: 0;
+}
+
+.servicio-etapas > li > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 699.98px) {
+  .servicio-intro--sin-portada {
+    padding-top: 112px;
+  }
+
+  .servicio-etapas > li,
+  .servicio-destacado {
+    padding: 18px;
+  }
+}

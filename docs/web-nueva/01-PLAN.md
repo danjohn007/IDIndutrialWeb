@@ -113,6 +113,11 @@ cada página.
   en tarjetas), `.servicio-lista-columnas` y `.servicio-intro__lista`.
 - Reloj checador perdió su `mientras` (apuntaba a la página que ya redirige): no sale en el menú ni
   en banners hasta que exista. El menú ahora oculta las subpáginas sin ruta.
+- **Reloj checador (ID human), hecha el 15-dic-2026.** `control-acceso-reloj-checador/`, con migas
+  de 3 niveles (Inicio › Control de accesos › Reloj checador). Cambios al texto:
+  `docs/web-nueva/correcciones/reloj-checador.md`. Sin portada mientras no lleguen sus slides
+  (`.servicio-intro--sin-portada`). Piezas nuevas: antetítulo (`.eyebrow` dentro del artículo),
+  `.servicio-etapas` y `.servicio-destacado`. `https://idhuman.online/sistema/` ya abre.
 
 ### Paso 4. Formulario y analítica
 
