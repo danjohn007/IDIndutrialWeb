@@ -127,6 +127,6 @@ if (preg_match('#^iot/(.+)$#', $relativePath, $match)) {
     exit;
   }
 }
+// Web nueva: la misma 404 que sirve Apache con ErrorDocument (404.php).
 http_response_code(404);
-header('Content-Type: text/plain; charset=UTF-8');
-echo 'Ruta no encontrada.';
+require $documentRoot . DIRECTORY_SEPARATOR . '404.php';

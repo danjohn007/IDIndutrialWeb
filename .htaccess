@@ -1,5 +1,7 @@
 Options -Indexes
 DirectoryIndex index.php index.html
+# Web nueva: página 404 propia, con código 404 (404.php).
+ErrorDocument 404 /404.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On

@@ -171,6 +171,11 @@ cada página.
   acondicionado y los enlaces viejos. La lista de 5 NOM del final del Word no se publicó (duda
   abierta). El código del modal en `main.js` ya no corre (no hay modal) y puede quitarse en el
   paso 5, junto con el `index.html` viejo.
+- **404, hecha el 16-dic-2026.** `404.php` en la raíz, con código 404, `noindex` y sin canonical
+  (`$indexable = false` en `head.php`); rutas desde la raíz porque sale a cualquier profundidad.
+  Apache la sirve con `ErrorDocument 404 /404.php`; en local, `router.php` en lugar de su texto
+  plano. Texto nuevo, para aprobar: `docs/web-nueva/correcciones/404.md`. **Con esto termina el
+  paso 3.**
 
 ### Paso 4. Formulario y analítica
 

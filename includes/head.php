@@ -10,6 +10,8 @@
     $stylesVersion = @filemtime(__DIR__ . '/../assets/css/' . $stylesFile) ?: '1';
     $stylesHref = $assetBase . 'assets/css/' . $stylesFile . '?v=' . $stylesVersion;
     $publicAssetBase = $assetUrlBase ?? 'https://idindustrial.com.mx/';
+    // $indexable = false (la 404): noindex y sin canonical ni og:url.
+    $indexable = $indexable ?? true;
     $gtmId = preg_match('/^GTM-[A-Z0-9]+$/', $datos['gtm']) ? $datos['gtm'] : '';
 
     // JSON-LD: un solo @graph por página. Cada página arma sus nodos en $jsonLd; aquí solo se
@@ -26,14 +28,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?php echo htmlspecialchars($title ?? 'ID Industrial'); ?></title>
   <meta name="description" content="<?php echo htmlspecialchars($description ?? 'Soluciones industriales en Querétaro.'); ?>">
+<?php if ($indexable): ?>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl ?? $siteUrl ?? 'https://idindustrial.com.mx/'); ?>">
+<?php else: ?>
+  <meta name="robots" content="noindex, follow">
+<?php endif; ?>
   <meta name="theme-color" content="#0a0b0d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="<?php echo htmlspecialchars($title ?? 'ID Industrial'); ?>">
   <meta property="og:description" content="<?php echo htmlspecialchars($description ?? 'Soluciones industriales en Querétaro.'); ?>">
+<?php if ($indexable): ?>
   <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl ?? $siteUrl ?? 'https://idindustrial.com.mx/'); ?>">
+<?php endif; ?>
   <meta property="og:image" content="<?php echo htmlspecialchars($publicAssetBase . 'assets/img/og-id-industrial.webp'); ?>">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<?php echo htmlspecialchars($title ?? 'ID Industrial'); ?>">
