@@ -192,6 +192,34 @@ cada página.
 - Paquete para cPanel, como los de `paquetes_cpanel/`.
 - Sitio de prueba con `noindex`.
 
+**Avance (16-dic-2026):**
+
+- **Revisión de 00-QUE-PIDEN §6 en local**, página por página del sitemap: un H1, sin saltos de
+  encabezado, title y description únicos, canonical y `og:url` a sí misma, Open Graph, JSON-LD
+  que parsea (Organization y WebSite solo en Inicio), migas y BreadcrumbList, fecha visible,
+  enlaces internos a 200 sin redirección y con `/` final, anclas, `alt` y tamaños en imágenes,
+  primera imagen con `fetchpriority`, externos con `noopener`, sin `iframe`. Todo pasa salvo:
+  title de CCTV (66 caracteres, el del PDF; es aviso) y la página de aire acondicionado (title
+  de 75 y sin fecha; su texto espera al cliente).
+- **Aire acondicionado, Aviso y Términos** (páginas viejas): ganan migas visibles y su
+  BreadcrumbList. En aire acondicionado, además, sus botones van directo a Contacto y su JSON-LD
+  ya no repite Organization (cita `#org` de Inicio); el texto no se tocó.
+- **Limpieza:** se borró el `index.html` viejo (copia estática del Inicio de antes, con su
+  formulario); de `main.js` y su `.min` salen el modal de cotización, el campo de archivos y los
+  contadores (nadie los usa ya; probado: carrusel, reveal, menú y teléfono de Contacto).
+  `paginas.php` ya no tiene `mientras` y el botón de cotizar siempre va a Contacto (antes, sin
+  Contacto, habría hecho un ciclo con la redirección de Inicio).
+- **Accesibilidad:** en celular, el logo y los botones del dock social pasan a 44 px. Las migas
+  (28 px de alto) y los enlaces del índice (31 px, a todo lo ancho) se dejan: pasan el mínimo de
+  WCAG 2.2 (24 px). El carrusel no avanza solo, así que no necesita pausa; se maneja con flechas
+  y teclado.
+- **Sin cambio:** `robots.txt` ya permite todo menos `/crm/` y apunta al sitemap; los bots de
+  búsqueda de IA no se bloquean y los de entrenamiento los decide el cliente. El sitemap tiene
+  las 14 URL canónicas.
+- **Falta:** paquete para cPanel (¿en `paquetes_cpanel/`, que no se toca?), sitio de prueba
+  (necesita el hosting), Rich Results Test y PageSpeed (en línea), contraste y prueba en
+  celular real, y las 301 y la 404 de Apache, que solo se prueban en el servidor.
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.

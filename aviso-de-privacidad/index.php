@@ -10,6 +10,11 @@ $title = 'Aviso de privacidad | ID Industrial';
 $description = 'Aviso de privacidad de ID Industrial sobre tratamiento de datos personales, finalidades, derechos ARCO y medios de contacto.';
 $keywords = 'aviso de privacidad ID Industrial, datos personales, derechos ARCO, privacidad Querétaro';
 
+$migas = [
+  ['nombre' => 'Inicio', 'ruta' => ''],
+  ['nombre' => 'Aviso de privacidad'],
+];
+
 include __DIR__ . '/../includes/head.php';
 include __DIR__ . '/../includes/navbar.php';
 ?>
@@ -24,6 +29,7 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
     <div class="service-hero__overlay" aria-hidden="true"></div>
     <div class="container service-hero__content reveal">
+      <?php idindustrial_migas($migas, $basePath); ?>
       <p class="eyebrow">ID Industrial</p>
       <h1><span>Aviso de</span><span>privacidad</span></h1>
       <p>Última actualización: 28 de julio de 2026.</p>

@@ -1,26 +1,23 @@
 <?php
 // Las páginas del sitio nuevo y su URL (00-QUE-PIDEN §3.1): el menú, los banners y el botón de
-// cotizar las sacan de aquí. 'ruta' es la URL nueva, desde la raíz y con / final. 'mientras' es a
-// dónde se lleva mientras esa página no exista en el repo (la página de hoy o un ancla de
-// Inicio); se quita en el paso 5 de 01-PLAN, cuando ya estén todas.
+// cotizar las sacan de aquí. 'ruta' es la URL, desde la raíz y con / final. Ya existen todas;
+// 'mientras' (a dónde llevar si una página no existiera) se quitó en el paso 5 de 01-PLAN, pero
+// idindustrial_ruta() lo sigue aceptando.
 
 function idindustrial_paginas(): array
 {
   return [
     'inicio' => ['nombre' => 'Inicio', 'ruta' => ''],
-    'quienes-somos' => ['nombre' => 'Quiénes somos', 'ruta' => 'dro-director-responsable-obra-queretaro/', 'mientras' => '#quienes-somos'],
+    'quienes-somos' => ['nombre' => 'Quiénes somos', 'ruta' => 'dro-director-responsable-obra-queretaro/'],
     'alarmas' => ['nombre' => 'Alarmas incendio', 'ruta' => 'sistema-alarma-deteccion-incendios-queretaro/'],
     'control-accesos' => ['nombre' => 'Control de accesos', 'ruta' => 'control-de-acceso-empresarial-queretaro/'],
-    // Reloj checador no tiene 'mientras': la página de hoy que lo cubría redirige a Control de
-    // accesos. Hasta que exista, no sale en el menú ni en banners.
     'reloj-checador' => ['nombre' => 'Reloj checador', 'ruta' => 'control-acceso-reloj-checador/'],
     'cctv' => ['nombre' => 'CCTV industrial', 'ruta' => 'instalacion-camaras-seguridad-queretaro/'],
     'cableado' => ['nombre' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
     'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
     'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/'],
     'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/'],
-    // Sin menú: se llega por banners y por el pie. No tiene 'mientras': sus banners no salen
-    // hasta que la página exista.
+    // Sin menú: se llega por banners y por el pie.
     'data-center' => ['nombre' => 'Design & Build Data Centers', 'ruta' => 'design-build-data-center-queretaro/'],
   ];
 }
@@ -36,11 +33,10 @@ function idindustrial_ruta(string $clave): ?string
   return $pagina['mientras'] ?? null;
 }
 
-// Enlace del botón «Cotizar» con el servicio ya elegido: el formulario de /contacto/ y, si esa
-// página no existe, el de Inicio (se abre solo con ?servicio=). $servicio es una clave de
-// idindustrial_cotizacion_servicios() en includes/cotizacion.php (cctv, accesos, cableado…).
+// Enlace del botón «Cotizar» con el servicio ya elegido: el formulario de /contacto/. $servicio
+// es una clave de idindustrial_cotizacion_servicios() en includes/cotizacion.php (cctv,
+// accesos, cableado…). Inicio redirige aquí sus enlaces viejos /?servicio=….
 function idindustrial_enlace_cotizar(string $base, string $servicio): string
 {
-  $destino = is_file(dirname(__DIR__) . '/contacto/index.php') ? 'contacto/' : '';
-  return $base . $destino . '?servicio=' . rawurlencode($servicio) . ($destino !== '' ? '#solicitud' : '');
+  return $base . 'contacto/?servicio=' . rawurlencode($servicio) . '#solicitud';
 }

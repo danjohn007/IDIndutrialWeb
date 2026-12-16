@@ -10,6 +10,11 @@ $title = 'Términos y condiciones | ID Industrial';
 $description = 'Términos y condiciones de uso del sitio web de ID Industrial, información comercial, cotizaciones y propiedad intelectual.';
 $keywords = 'términos y condiciones ID Industrial, uso del sitio, cotizaciones, propiedad intelectual';
 
+$migas = [
+  ['nombre' => 'Inicio', 'ruta' => ''],
+  ['nombre' => 'Términos y condiciones'],
+];
+
 include __DIR__ . '/../includes/head.php';
 include __DIR__ . '/../includes/navbar.php';
 ?>
@@ -24,6 +29,7 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
     <div class="service-hero__overlay" aria-hidden="true"></div>
     <div class="container service-hero__content reveal">
+      <?php idindustrial_migas($migas, $basePath); ?>
       <p class="eyebrow">ID Industrial</p>
       <h1><span>Términos y</span><span>condiciones</span></h1>
       <p>Última actualización: 28 de julio de 2026.</p>

@@ -45,6 +45,16 @@ $faqItems = [
   ],
 ];
 
+// Web nueva (01-PLAN, paso 5): el texto se queda como está hasta que el cliente decida la página
+// (00-QUE-PIDEN §0.2). Solo se ajustó lo técnico: migas visibles (su BreadcrumbList lo arma
+// head.php), los botones de cotizar van a Contacto y el Service cita la Organization de Inicio.
+require_once __DIR__ . '/../includes/paginas.php';
+$enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'hvac');
+$migas = [
+  ['nombre' => 'Inicio', 'ruta' => ''],
+  ['nombre' => 'Aire acondicionado industrial'],
+];
+
 include __DIR__ . '/../includes/head.php';
 include __DIR__ . '/../includes/navbar.php';
 ?>
@@ -59,11 +69,12 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
     <div class="service-hero__overlay" aria-hidden="true"></div>
     <div class="container service-hero__content reveal">
+      <?php idindustrial_migas($migas, $basePath); ?>
       <p class="eyebrow">Aire acondicionado industrial Querétaro</p>
       <h1><span>Instalación de</span><span>aire acondicionado</span><span>industrial</span></h1>
       <p>Diseñamos e implementamos sistemas HVAC, chillers, ventilación y climatización industrial para empresas que requieren control térmico preciso, eficiencia energética y continuidad operativa.</p>
       <div class="hero__actions">
-        <a class="button button--primary" href="<?php echo htmlspecialchars($basePath); ?>?servicio=hvac#cotizacion">Cotizar proyecto</a>
+        <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Cotizar proyecto</a>
         <a class="button button--ghost" href="#soluciones">Ver soluciones</a>
       </div>
     </div>
@@ -188,7 +199,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p class="eyebrow">Diagnóstico técnico</p>
         <h2>Optimiza el control térmico de tu planta con una propuesta HVAC adaptada a tu operación.</h2>
       </div>
-      <a class="button button--primary" href="<?php echo htmlspecialchars($basePath); ?>?servicio=hvac#cotizacion">Solicitar cotización</a>
+      <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicitar cotización</a>
     </div>
   </section>
 </main>
@@ -198,30 +209,12 @@ include __DIR__ . '/../includes/navbar.php';
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://idindustrial.com.mx/#organization",
-      "name": "ID Industrial",
-      "url": "https://idindustrial.com.mx/",
-      "areaServed": ["Querétaro", "Guanajuato", "Monterrey"],
-      "knowsAbout": [
-        "HVAC industrial",
-        "aire acondicionado industrial",
-        "chillers",
-        "ventilación industrial",
-        "cableado estructurado",
-        "CCTV",
-        "control de accesos",
-        "subestaciones eléctricas",
-        "sistemas contra incendio"
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://idindustrial.com.mx/instalacion-aire-acondicionado-industrial-queretaro/#service",
       "name": "Instalación de aire acondicionado industrial",
       "serviceType": "HVAC industrial",
       "provider": {
-        "@id": "https://idindustrial.com.mx/#organization"
+        "@id": "https://idindustrial.com.mx/#org"
       },
       "areaServed": {
         "@type": "Place",
@@ -257,14 +250,6 @@ include __DIR__ . '/../includes/navbar.php';
             }
           }<?php echo $index < count($faqItems) - 1 ? ',' : ''; ?>
         <?php endforeach; ?>
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://idindustrial.com.mx/instalacion-aire-acondicionado-industrial-queretaro/#breadcrumb",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://idindustrial.com.mx/"},
-        {"@type": "ListItem", "position": 2, "name": "Instalación de aire acondicionado industrial Querétaro", "item": "https://idindustrial.com.mx/instalacion-aire-acondicionado-industrial-queretaro/"}
       ]
     }
   ]

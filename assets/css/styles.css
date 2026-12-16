@@ -207,6 +207,7 @@ p {
 .brand {
   display: flex;
   align-items: center;
+  min-height: 44px;
 }
 
 .brand img {
@@ -3082,8 +3083,8 @@ p {
   }
 
   .social-dock__link {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
 
   .social-dock__link--whatsapp {
