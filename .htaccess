@@ -40,6 +40,10 @@ ErrorDocument 404 /404.php
   RewriteRule ^design-build-data-center-queretaro$ design-build-data-center-queretaro/ [R=301,L,NE]
   RewriteRule ^contacto$ contacto/ [R=301,L,NE]
   RewriteRule ^bitacora-id$ bitacora-id/ [R=301,L,NE]
+  # Páginas sueltas del sitio anterior que siguen en la raíz del servidor.
+  RewriteRule ^contacto\.php$ contacto/ [R=301,L,NE]
+  RewriteRule ^cableado-estructurado-queretaro(?:\.php|/)?$ industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
+  RewriteRule ^instalacion-aire-acondicionado-industrial-queretaro\.php$ instalacion-aire-acondicionado-industrial-queretaro/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
   RewriteCond %{REQUEST_URI} !/crm/ [NC]
@@ -123,7 +127,8 @@ ErrorDocument 404 /404.php
   </FilesMatch>
 </IfModule>
 
-<FilesMatch "(^error_log$|^config(?:\.(?:sample|example))?\.php$|^DEPLOY_PUBLIC_HTML\.md$|^CLAUDE\.md$|\.(?:sqlite|db|sql|log|bak|ini)$)">
+# Respaldos (.zip, .bak), notas (.md) y archivos de git que se dejen en public_html no se descargan.
+<FilesMatch "(^error_log$|^config(?:\.(?:sample|example))?\.php$|^DEPLOY_PUBLIC_HTML\.md$|^CLAUDE\.md$|^\.git|\.bak|\.(?:sqlite|db|sql|log|bak|ini|zip|md)$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
