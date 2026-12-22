@@ -49,8 +49,10 @@ cada una se deshace con solo cambiar la línea si el cliente no la aprueba.
   NOM-009-STPS-1999, NOM-017-STPS-2001, NOM 112-STPS-2009, NOM-027-STPS-2000). No se publicaron:
   ¿para qué son y dónde van? Antes de publicarlas hay que revisarlas contra el DOF.
 - **ISO 45001** (fila 11).
-- **Clientes.** ¿Hay permiso para publicar los 13 nombres? ¿«AB Mexco» y «Deadong HEMEX» están
-  bien escritos? En la página de CCTV salen como «AB Mexco» y «Daechang».
+- **Clientes.** El 22-dic-2026 el cliente mandó la lista de 16 empresas con los trabajos que se les
+  hicieron, y pidió quitar la zona y la ubicación. Las tarjetas ya la usan, con sus nombres y en su
+  orden. Falta: los trabajos de **Feyel** (llegó sin ninguno) y confirmar «AB Mexco» y «Deadong
+  HEMEX», que se ven como erratas de «AB Mexico» y «Daedong».
 - **Imágenes.** Inicio no tiene imágenes propias: la portada usa un slide de CCTV, Control de
   accesos, Alarmas y Sistemas contraincendios. Pedir a Rodrigo las de Inicio.
 - **Aire acondicionado.** Su página sigue como está; sus botones llegan a Contacto por la

@@ -1,7 +1,7 @@
 <?php
 // Inicio (01-PLAN, paso 3). Texto: «página de inicio ID industrial Nov 26.docx», sin reescribirlo;
 // sus H1 y H2 no vienen en el Word y van los de 00-QUE-PIDEN §3.2. De la página de inicio de hoy solo
-// se conserva la sección de clientes (las 13 tarjetas publicadas, con zona y ubicación). Cada cambio
+// se conserva la sección de clientes, con los trabajos realizados que mandó el cliente. Cada cambio
 // al texto lleva un comentario CORRECCIÓN y está en docs/web-nueva/correcciones/inicio.md.
 // El formulario ya no vive aquí: los botones llevan a /contacto/ (includes/cotizacion.php).
 // Organization y WebSite van solo en esta página; las demás los citan por @id (00-QUE-PIDEN §4.1).
@@ -56,21 +56,26 @@ $slides = [
   ['imagen' => 'assets/img/optimized/home-hero-logicas.jpg', 'alt' => 'Lógicas industriales'],
 ];
 
-// La sección de clientes de la página publicada hoy, tal cual (nombre, zona y ubicación en Maps).
+// La sección de clientes: nombres y trabajos tal como los mandó el cliente el 22-dic-2026, en su
+// orden, en lugar de la zona y la ubicación en Maps. Solo se pone en mayúscula la primera letra de
+// cada trabajo. Feyel llegó sin trabajos.
 $clientes = [
-  ['Hansol', 'Parque Industrial Tres Naciones, SLP', 'https://maps.app.goo.gl/z8u1Am16wviwESuw8'],
-  ['Woshing', 'Parque Industrial Tres Naciones, SLP', 'https://maps.app.goo.gl/aMsQYeMznmX9ZvsP8'],
-  ['WIESAUPLAST', 'Parque Industrial Opción, San José Iturbide, Guanajuato', 'https://maps.app.goo.gl/piqTEt9fy9D7WjLN7'],
-  ['AB Mexco', 'Parque Industrial Opción, San José Iturbide, Guanajuato', 'https://maps.app.goo.gl/bMpp6aH8AcwspDfv5'],
-  ['AIQ', 'Aeropuerto Internacional de Querétaro · Colón', 'https://maps.app.goo.gl/pPnYYDDm6gqnrjMA8'],
-  ['Deadong HEMEX', 'Dulces Nombres, Nuevo León', 'https://maps.app.goo.gl/sDkaM9Tk9ydbGNmh7'],
-  ['DR-ENC', 'Parque Industrial Querétaro', 'https://maps.app.goo.gl/BAnQaZJTM63zoJ5y7'],
-  ['Global Daechang', 'Zona de Industria Minera, Querétaro', 'https://maps.app.goo.gl/APWDCiB3qZSKs1PT7'],
-  ['Harman', 'Parque Industrial Querétaro', 'https://maps.app.goo.gl/m3UrkbX935Sc3kP57'],
-  ['Michelin', 'Fraccionamiento Industrial Benito Juárez', 'https://maps.app.goo.gl/kKzt7MPScshoLMEYA'],
-  ['Pollux', 'VYNMSA Querétaro Industrial Park', 'https://maps.app.goo.gl/ZdvFDgQafnvC8RRQ9'],
-  ['PSSL Seguridad', 'León, Guanajuato', 'https://maps.app.goo.gl/XW825M5Gb36x2Fy19'],
-  ['Samsung EA', 'Parque Industrial Querétaro', 'https://maps.app.goo.gl/CWBbtHUuzG3d1qwC6'],
+  ['AIQ', ['Desarrollo de aplicación móvil', 'CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo']],
+  ['Michelin', ['Desarrollo de software']],
+  ['Feyel', []],
+  ['Pollux by Accenture', ['CCTV', 'Cableado estructurado']],
+  ['PSSL Seguridad Privada', ['Cableado estructurado']],
+  ['Sit Mobel & Conva', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo']],
+  ['Samsung EA', ['Sistema de alarmas contraincendios', 'Sistema de mitigación de incendios a base de gases']],
+  ['Daechang', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo', 'Sistema de alarmas contraincendios', 'Diseño, equipamiento e instalación de site']],
+  ['Cideteq', ['Diagnóstico fibra óptica']],
+  ['DRenc Monterrey', ['Instalación de HVAC']],
+  ['Hansol Technics', ['Sistema de alarma contraincendios', 'CCTV industrial', 'Equipo de ambientación industrial']],
+  ['Woshing', ['CCTV industrial']],
+  ['AB Mexco', ['CCTV industrial', 'Equipo de ambientación industrial', 'Cableado estructurado', 'Diseño, equipamiento e instalación de site']],
+  ['Deadong HEMEX', ['Instalación de HVAC industrial']],
+  ['Harman Querétaro', ['CCTV']],
+  ['SCHERDEL WIESAUPLAST', ['Mantenimiento correctivo a sistema de alarma contraincendio']],
 ];
 
 $enlaceContacto = $basePath . idindustrial_ruta('contacto') . '#solicitud';
@@ -154,7 +159,7 @@ include __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <?php /* La sección de clientes del inicio publicado, en su mismo lugar y con sus tarjetas. */ ?>
+  <?php /* CORRECCIÓN (cliente, 22-dic-2026): las tarjetas ya no llevan zona ni ubicación, sino los trabajos realizados. */ ?>
   <section id="clientes" class="clients-strip section-light" aria-labelledby="clientes-titulo">
     <div class="container">
       <div class="section-head">
@@ -163,11 +168,16 @@ include __DIR__ . '/includes/navbar.php';
         <p>Conoce algunas de las empresas que forman parte de nuestras referencias industriales.</p>
       </div>
       <div class="id-client-grid">
-        <?php foreach ($clientes as [$cliente, $zona, $mapa]): ?>
+        <?php foreach ($clientes as [$cliente, $trabajos]): ?>
           <article class="id-client-card">
-            <span class="id-client-card__label"><?php echo htmlspecialchars($zona); ?></span>
             <h3><?php echo htmlspecialchars($cliente); ?></h3>
-            <a href="<?php echo htmlspecialchars($mapa); ?>" target="_blank" rel="noopener" aria-label="<?php echo htmlspecialchars('Ver ubicación de ' . $cliente . ' en Google Maps'); ?>">Ver ubicación <span aria-hidden="true">↗</span></a>
+            <?php if ($trabajos): ?>
+            <ul class="id-client-card__trabajos">
+              <?php foreach ($trabajos as $trabajo): ?>
+              <li><?php echo htmlspecialchars($trabajo); ?></li>
+              <?php endforeach; ?>
+            </ul>
+            <?php endif; ?>
           </article>
         <?php endforeach; ?>
       </div>
