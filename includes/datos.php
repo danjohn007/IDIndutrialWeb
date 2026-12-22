@@ -49,7 +49,7 @@ function idindustrial_datos(): array
 
     // Contenedor de Google Tag Manager (GTM-XXXXXXX). Vacío = apagado: se prende cuando el
     // cliente dé las cuentas (01-PLAN, paso 4). En el sitio de prueba va uno de pruebas.
-    'gtm' => '',
+    'gtm' => 'GTM-TPCSHB7Z',
   ];
 }
 
