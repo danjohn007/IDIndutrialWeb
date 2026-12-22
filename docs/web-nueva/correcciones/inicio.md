@@ -51,8 +51,11 @@ cada una se deshace con solo cambiar la línea si el cliente no la aprueba.
 - **ISO 45001** (fila 11).
 - **Clientes.** El 22-dic-2026 el cliente mandó la lista de 16 empresas con los trabajos que se les
   hicieron, y pidió quitar la zona y la ubicación. Las tarjetas ya la usan, con sus nombres y en su
-  orden. Falta: los trabajos de **Feyel** (llegó sin ninguno) y confirmar «AB Mexco» y «Deadong
-  HEMEX», que se ven como erratas de «AB Mexico» y «Daedong».
+  orden. Después pidió quitar Feyel, agregar «Control de accesos» a Pollux, PSSL, Sit Mobel,
+  Daechang, Hansol y AB Mexco, y a Hansol «Sistema de ambientación y sonido». Falta confirmar «AB
+  Mexco» y «Deadong HEMEX», que se ven como erratas de «AB Mexico» y «Daedong».
+- **Pie de página.** El cliente pidió que sea igual al menú de arriba: ahora lo arma el mismo
+  `idindustrial_menu()`. Con eso Aire acondicionado ya no tiene enlace en el pie.
 - **Imágenes.** Inicio no tiene imágenes propias: la portada usa un slide de CCTV, Control de
   accesos, Alarmas y Sistemas contraincendios. Pedir a Rodrigo las de Inicio.
 - **Aire acondicionado.** Su página sigue como está; sus botones llegan a Contacto por la

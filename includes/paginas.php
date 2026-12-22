@@ -17,8 +17,25 @@ function idindustrial_paginas(): array
     'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
     'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/'],
     'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/'],
-    // Sin menú: se llega por banners y por el pie.
+    // Sin menú ni pie: se llega por los banners.
     'data-center' => ['nombre' => 'Design & Build Data Centers', 'ruta' => 'design-build-data-center-queretaro/'],
+  ];
+}
+
+// El menú de 00-QUE-PIDEN §3.1: cada página con sus subpáginas. Lo usan la barra de arriba y el
+// pie, que por corrección del cliente (22-dic-2026) es igual al menú.
+function idindustrial_menu(): array
+{
+  return [
+    'inicio' => [],
+    'quienes-somos' => [],
+    'alarmas' => [],
+    'control-accesos' => ['reloj-checador'],
+    'cctv' => [],
+    'cableado' => [],
+    'contraincendios' => [],
+    'bitacora' => [],
+    'contacto' => [],
   ];
 }
 

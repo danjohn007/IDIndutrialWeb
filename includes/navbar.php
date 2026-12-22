@@ -6,18 +6,8 @@ $assetBase = $basePath ?? '';
 $currentPath = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '', '/');
 $clientPortalHref = $assetBase . 'crm/portal';
 
-// El menú de 00-QUE-PIDEN §3.1: cada página con sus subpáginas. Nombres y URL, en paginas.php.
-$menu = [
-  'inicio' => [],
-  'quienes-somos' => [],
-  'alarmas' => [],
-  'control-accesos' => ['reloj-checador'],
-  'cctv' => [],
-  'cableado' => [],
-  'contraincendios' => [],
-  'bitacora' => [],
-  'contacto' => [],
-];
+// El menú, sus nombres y sus URL, en paginas.php.
+$menu = idindustrial_menu();
 
 function idindustrial_menu_enlace(string $clave, string $base, string $currentPath): string
 {

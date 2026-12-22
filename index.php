@@ -58,21 +58,21 @@ $slides = [
 
 // La sección de clientes: nombres y trabajos tal como los mandó el cliente el 22-dic-2026, en su
 // orden, en lugar de la zona y la ubicación en Maps. Solo se pone en mayúscula la primera letra de
-// cada trabajo. Feyel llegó sin trabajos.
+// cada trabajo. Después pidió quitar Feyel; agregar «Control de accesos» a Pollux, PSSL, Sit Mobel,
+// Daechang, Hansol y AB Mexco, y a Hansol también «Sistema de ambientación y sonido».
 $clientes = [
   ['AIQ', ['Desarrollo de aplicación móvil', 'CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo']],
   ['Michelin', ['Desarrollo de software']],
-  ['Feyel', []],
-  ['Pollux by Accenture', ['CCTV', 'Cableado estructurado']],
-  ['PSSL Seguridad Privada', ['Cableado estructurado']],
-  ['Sit Mobel & Conva', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo']],
+  ['Pollux by Accenture', ['CCTV', 'Cableado estructurado', 'Control de accesos']],
+  ['PSSL Seguridad Privada', ['Cableado estructurado', 'Control de accesos']],
+  ['Sit Mobel & Conva', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo', 'Control de accesos']],
   ['Samsung EA', ['Sistema de alarmas contraincendios', 'Sistema de mitigación de incendios a base de gases']],
-  ['Daechang', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo', 'Sistema de alarmas contraincendios', 'Diseño, equipamiento e instalación de site']],
+  ['Daechang', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo', 'Sistema de alarmas contraincendios', 'Diseño, equipamiento e instalación de site', 'Control de accesos']],
   ['Cideteq', ['Diagnóstico fibra óptica']],
   ['DRenc Monterrey', ['Instalación de HVAC']],
-  ['Hansol Technics', ['Sistema de alarma contraincendios', 'CCTV industrial', 'Equipo de ambientación industrial']],
+  ['Hansol Technics', ['Sistema de alarma contraincendios', 'CCTV industrial', 'Equipo de ambientación industrial', 'Sistema de ambientación y sonido', 'Control de accesos']],
   ['Woshing', ['CCTV industrial']],
-  ['AB Mexco', ['CCTV industrial', 'Equipo de ambientación industrial', 'Cableado estructurado', 'Diseño, equipamiento e instalación de site']],
+  ['AB Mexco', ['CCTV industrial', 'Equipo de ambientación industrial', 'Cableado estructurado', 'Diseño, equipamiento e instalación de site', 'Control de accesos']],
   ['Deadong HEMEX', ['Instalación de HVAC industrial']],
   ['Harman Querétaro', ['CCTV']],
   ['SCHERDEL WIESAUPLAST', ['Mantenimiento correctivo a sistema de alarma contraincendio']],

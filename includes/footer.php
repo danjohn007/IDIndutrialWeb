@@ -1,6 +1,7 @@
 <footer class="site-footer">
   <?php
     require_once __DIR__ . '/datos.php';
+    require_once __DIR__ . '/paginas.php';
     $datos = idindustrial_datos();
     $assetBase = $basePath ?? '';
     $scriptFile = is_file(__DIR__ . '/../assets/js/main.min.js') ? 'main.min.js' : 'main.js';
@@ -19,15 +20,15 @@
       </div>
     </div>
 
-    <nav class="footer__nav" aria-label="Especializaciones ID Industrial">
-      <h2>Especializaciones</h2>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>industriales/cableado-estructurado-queretaro/">Cableado Estructurado &amp; Fibra</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>instalacion-aire-acondicionado-industrial-queretaro/">HVAC Industrial &amp; Chillers</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>instalacion-camaras-seguridad-queretaro/">CCTV Industrial</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>control-de-acceso-empresarial-queretaro/">Control de Accesos</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>sistemas-contra-incendios-queretaro/">Sistemas Contra Incendios</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>sistema-alarma-deteccion-incendios-queretaro/">Detección y Alarma de Incendios</a>
-      <a href="<?php echo htmlspecialchars($assetBase); ?>design-build-data-center-queretaro/">Design &amp; Build Data Centers</a>
+    <?php /* CORRECCIÓN (cliente, 22-dic-2026): el pie es igual al menú de arriba (idindustrial_menu()). */ ?>
+    <nav class="footer__nav" aria-label="Mapa de navegación">
+      <h2>Mapa de navegación</h2>
+      <?php foreach (idindustrial_menu() as $clave => $submenu): ?>
+        <?php foreach (array_merge([$clave], $submenu) as $pagina): ?>
+          <?php $ruta = idindustrial_ruta($pagina); if ($ruta === null) continue; $href = $assetBase . $ruta; ?>
+          <a href="<?php echo htmlspecialchars($href !== '' ? $href : './'); ?>"><?php echo htmlspecialchars(idindustrial_paginas()[$pagina]['nombre']); ?></a>
+        <?php endforeach; ?>
+      <?php endforeach; ?>
     </nav>
 
     <div class="footer__region">
