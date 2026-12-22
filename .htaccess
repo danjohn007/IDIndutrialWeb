@@ -6,10 +6,20 @@ ErrorDocument 404 /404.php
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # ── ID Industrial: equipos que solo hablan HTTP (ZKTeco ADMS y Hikvision) ──
+  # ZKTeco PUSH/ADMS: los checadores siempre llaman a /iclock/ en la raiz.
+  RewriteRule ^iclock/(.*)$ ID-Industrial/api/zkteco_adms.php?adms_ruta=$1 [QSA,L]
+  # Hikvision: ruta corta para configurar a mano en el equipo.
+  RewriteRule ^h/([A-Za-z0-9]{12})$ ID-Industrial/api/hikvision_evento.php?c=$1 [QSA,L]
+  # ── Fin ID Industrial ──
+
+  # Destinos de redireccion (R=...) siempre absolutos ("/..."): con destinos relativos
+  # Apache antepone la ruta del disco y redirige a /home2/idindust/public_html/...
+
   # Redirect the previous /sistema deployment to the public root.
   RewriteCond %{THE_REQUEST} \s/+sistema(?:[/?\s]) [NC]
-  RewriteRule ^sistema/?$ ./ [R=301,L,NE]
-  RewriteRule ^sistema/(.+)$ $1 [R=301,L,NE]
+  RewriteRule ^sistema/?$ / [R=301,L,NE]
+  RewriteRule ^sistema/(.+)$ /$1 [R=301,L,NE]
 
   # Redirect the previous /IoT container deployment to the public root.
   # Case-sensitive on purpose: the real IoT module routes stay lowercase
@@ -19,38 +29,42 @@ ErrorDocument 404 /404.php
   RewriteRule ^IoT/(.+)$ $1 [R=301,L]
 
   # Canonical host and protocol in production.
+  # ID Industrial: ZKTeco y Hikvision no siguen redirecciones ni usan HTTPS,
+  # por eso sus rutas quedan fuera (THE_REQUEST es la peticion original).
+  RewriteCond %{THE_REQUEST} !\s/+(iclock/|h/[A-Za-z0-9]{12}|ID-Industrial/api/(hikvision_evento|zkteco_adms)\.php)
   RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+  RewriteCond %{THE_REQUEST} !\s/+(iclock/|h/[A-Za-z0-9]{12}|ID-Industrial/api/(hikvision_evento|zkteco_adms)\.php)
   RewriteCond %{HTTP_HOST} ^www\.idindustrial\.com\.mx$ [NC]
   RewriteRule ^ https://idindustrial.com.mx%{REQUEST_URI} [R=301,L]
 
   # Public legacy files now use directory URLs.
   # Web nueva: cada URL vieja (con o sin .php o index.php) va directo a la nueva, sin cadenas.
-  RewriteRule ^instalacion-camaras-seguridad-industrial-queretaro(?:\.php|/|/index\.php)?$ instalacion-camaras-seguridad-queretaro/ [R=301,L,NE]
-  RewriteRule ^control-de-acceso-de-personal-queretaro(?:\.php|/|/index\.php)?$ control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
-  RewriteRule ^control-de-acceso-empresarial-queretaro$ control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
-  RewriteRule ^control-acceso-reloj-checador$ control-acceso-reloj-checador/ [R=301,L,NE]
-  RewriteRule ^sistema-alarma-deteccion-incendios-queretaro$ sistema-alarma-deteccion-incendios-queretaro/ [R=301,L,NE]
-  RewriteRule ^deteccion-y-mitigacion-de-incendios-industriales-queretaro(?:\.php|/|/index\.php)?$ sistemas-contra-incendios-queretaro/ [R=301,L,NE]
-  RewriteRule ^sistemas-contra-incendios-queretaro$ sistemas-contra-incendios-queretaro/ [R=301,L,NE]
-  RewriteRule ^industriales/cableado-estructurado-queretaro$ industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
-  RewriteRule ^dro-director-responsable-obra-queretaro$ dro-director-responsable-obra-queretaro/ [R=301,L,NE]
-  RewriteRule ^design-build-data-center-queretaro$ design-build-data-center-queretaro/ [R=301,L,NE]
-  RewriteRule ^contacto$ contacto/ [R=301,L,NE]
-  RewriteRule ^bitacora-id$ bitacora-id/ [R=301,L,NE]
+  RewriteRule ^instalacion-camaras-seguridad-industrial-queretaro(?:\.php|/|/index\.php)?$ /instalacion-camaras-seguridad-queretaro/ [R=301,L,NE]
+  RewriteRule ^control-de-acceso-de-personal-queretaro(?:\.php|/|/index\.php)?$ /control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
+  RewriteRule ^control-de-acceso-empresarial-queretaro$ /control-de-acceso-empresarial-queretaro/ [R=301,L,NE]
+  RewriteRule ^control-acceso-reloj-checador$ /control-acceso-reloj-checador/ [R=301,L,NE]
+  RewriteRule ^sistema-alarma-deteccion-incendios-queretaro$ /sistema-alarma-deteccion-incendios-queretaro/ [R=301,L,NE]
+  RewriteRule ^deteccion-y-mitigacion-de-incendios-industriales-queretaro(?:\.php|/|/index\.php)?$ /sistemas-contra-incendios-queretaro/ [R=301,L,NE]
+  RewriteRule ^sistemas-contra-incendios-queretaro$ /sistemas-contra-incendios-queretaro/ [R=301,L,NE]
+  RewriteRule ^industriales/cableado-estructurado-queretaro$ /industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
+  RewriteRule ^dro-director-responsable-obra-queretaro$ /dro-director-responsable-obra-queretaro/ [R=301,L,NE]
+  RewriteRule ^design-build-data-center-queretaro$ /design-build-data-center-queretaro/ [R=301,L,NE]
+  RewriteRule ^contacto$ /contacto/ [R=301,L,NE]
+  RewriteRule ^bitacora-id$ /bitacora-id/ [R=301,L,NE]
   # Páginas sueltas del sitio anterior que siguen en la raíz del servidor.
-  RewriteRule ^contacto\.php$ contacto/ [R=301,L,NE]
-  RewriteRule ^cableado-estructurado-queretaro(?:\.php|/)?$ industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
-  RewriteRule ^instalacion-aire-acondicionado-industrial-queretaro\.php$ instalacion-aire-acondicionado-industrial-queretaro/ [R=301,L,NE]
+  RewriteRule ^contacto\.php$ /contacto/ [R=301,L,NE]
+  RewriteRule ^cableado-estructurado-queretaro(?:\.php|/)?$ /industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
+  RewriteRule ^instalacion-aire-acondicionado-industrial-queretaro\.php$ /instalacion-aire-acondicionado-industrial-queretaro/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
   RewriteCond %{REQUEST_URI} !/crm/ [NC]
-  RewriteRule ^(.+)/index\.php$ $1/ [R=301,L,NE]
+  RewriteRule ^(.+)/index\.php$ /$1/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
-  RewriteRule ^index\.php$ ./ [R=301,L,NE]
+  RewriteRule ^index\.php$ / [R=301,L,NE]
 
   # Client portal routes.
   RewriteRule ^crm/portal/notificaciones/estado/?$ crm/cliente.php?notification_poll=1 [QSA,L]
@@ -85,17 +99,11 @@ ErrorDocument 404 /404.php
   RewriteRule ^crm/iot/?$ crm/iot-sso.php [QSA,L]
   RewriteRule ^crm/?$ crm/index.php?view=dashboard [QSA,L]
 
-  # Compatibilidad temporal con el despliegue anterior /IoT/iot/.
-  # La API se reescribe internamente para no romper POST de ESP32 viejos.
-  RewriteRule ^IoT/iot/api/(.+)$ IoT/api/$1 [QSA,L,NC]
-  RewriteRule ^IoT/iot/?$ iot/ [R=301,L,NE,NC]
-  RewriteRule ^IoT/iot/(.+)$ iot/$1 [R=301,L,NE,NC]
-
   # Modulo IoT: panel web en /iot/ y API en /iot/api/
   # Keep the trailing slash so relative CSS, JS, image and API URLs resolve
   # below /iot/ instead of from the public deployment directory.
-  RewriteRule ^iot$ iot/ [R=301,L,NE]
-  RewriteRule ^iot/login\.html$ crm/ [R=302,L,NE]
+  RewriteRule ^iot$ /iot/ [R=301,L,NE]
+  RewriteRule ^iot/login\.html$ /crm/ [R=302,L,NE]
   RewriteRule ^iot/api/(.+)$ IoT/api/$1 [QSA,L]
   RewriteRule ^iot/?$ IoT/web/index.html [L]
   RewriteRule ^iot/(.+)$ IoT/web/$1 [L]
@@ -137,3 +145,10 @@ ErrorDocument 404 /404.php
     Deny from all
   </IfModule>
 </FilesMatch>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Configure el paquete “alt-php74” como el lenguaje de programación predeterminado “PHP”.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php74___lsphp .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

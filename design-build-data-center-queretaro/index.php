@@ -18,7 +18,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -69,6 +68,10 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
+  <div class="portada portada--foto" aria-hidden="true">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-servidores.jpg" alt="" width="1920" height="800" fetchpriority="high" decoding="async">
+  </div>
+
   <section class="servicio-intro servicio-intro--sin-portada">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
@@ -84,7 +87,10 @@ include __DIR__ . '/../includes/navbar.php';
 
 <?php ob_start(); ?>
       <section aria-labelledby="ingenieria-integracion">
+        <div class="banda__titulo">
         <h2 id="ingenieria-integracion">Ingeniería e integración de infraestructura para centros de datos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un proyecto data center requiere coordinar múltiples especialidades que deben funcionar como una sola infraestructura. La obra civil, la distribución eléctrica, los sistemas de enfriamiento, el cableado, la detección y supresión de incendios y la infraestructura TI deben definirse considerando capacidad, disponibilidad, operación, seguridad y crecimiento.</p>
         <p>ID Industrial es una firma de ingeniería e integración tecnológica con experiencia en instalaciones empresariales e industriales. Su participación en un proyecto de centro de datos se plantea a partir del levantamiento de requerimientos, la evaluación de infraestructura existente y la definición del alcance técnico y de ejecución.</p>
         <p>El objetivo es evitar que cada especialidad se desarrolle de manera aislada y facilitar la coordinación entre las disciplinas que intervienen en la construcción y puesta en operación.</p>
@@ -107,10 +113,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>La asignación de ingeniería especializada, cálculos, estudios, certificaciones y pruebas debe definirse según el proyecto, las normas aplicables y las responsabilidades de cada contratista y especialista.</p>
         <?php $cta('Solicita una evaluación del alcance de tu proyecto'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="diseno">
+        <div class="banda__titulo">
         <h2 id="diseno">Diseño centro de datos: comenzar con los requerimientos de operación</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El diseño centro de datos debe partir de las necesidades actuales y futuras de la infraestructura TI. Antes de definir obra civil, equipos o distribución de racks, es necesario conocer la carga crítica, densidad de potencia, disponibilidad requerida, condiciones ambientales, redundancia y crecimiento esperado.</p>
         <p>Un diseño mal coordinado puede provocar interferencias entre instalaciones, capacidad eléctrica insuficiente, problemas de enfriamiento, recorridos ineficientes de cableado y dificultades durante la operación.</p>
         <p>Para desarrollar el proyecto deben definirse, como mínimo:</p>
@@ -146,10 +156,14 @@ include __DIR__ . '/../includes/navbar.php';
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): las preguntas sueltas del PDF van como encabezado de su sección: H3 bajo un H2, H4 bajo un H3. */ ?>
         <h4>¿Hay alguna buena práctica para los materiales de construcción de un data center?</h4>
         <p>Sí. Los materiales de un data center deben seleccionarse según su comportamiento estructural, resistencia al fuego, control de humedad, limpieza, durabilidad y compatibilidad con los sistemas eléctricos y mecánicos. Se deben especificar materiales adecuados para pisos técnicos, muros, sellos de penetraciones, canalizaciones, soportes y áreas de equipos. También es importante controlar polvo y residuos durante la construcción, utilizar materiales compatibles con los requisitos de protección contra incendios y documentar las especificaciones y pruebas de aceptación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="electrica">
+        <div class="banda__titulo">
         <h2 id="electrica">Infraestructura eléctrica para centros de datos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La continuidad eléctrica es uno de los aspectos más críticos de un centro de datos. La infraestructura debe dimensionarse considerando la demanda de TI, las cargas mecánicas, los sistemas auxiliares, el crecimiento y la estrategia de redundancia.</p>
         <p>El diseño eléctrico debe contemplar la acometida, subestación cuando aplique, transformadores, tableros, protecciones, UPS, bancos de baterías, generadores, transferencia, distribución hacia racks, puesta a tierra y monitoreo.</p>
         <h3 lang="en">Data center substation: <span lang="es">subestación y alimentación eléctrica</span></h3>
@@ -178,10 +192,14 @@ include __DIR__ . '/../includes/navbar.php';
         <h4>¿Cómo se dimensionan las necesidades de suministro eléctrico para un data center?</h4>
         <p>Las necesidades de suministro eléctrico se dimensionan a partir de la capacidad de TI prevista, la potencia por rack, el número de racks, las cargas mecánicas y auxiliares, la redundancia requerida y el crecimiento esperado. Con esa información se calcula la demanda, se define la arquitectura de distribución, se seleccionan UPS y generadores y se verifican acometida, subestación, protecciones, puesta a tierra y escenarios de contingencia. El resultado debe documentarse en diagramas unifilares, memorias de cálculo y estudios eléctricos.</p>
         <?php $ctaEnlace('Agenda una reunión para revisar los requerimientos eléctricos de tu data center'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="cableado-racks">
+        <div class="banda__titulo">
         <h2 id="cableado-racks">Infraestructura data center: cableado estructurado y organización de racks</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El cableado de un centro de datos debe diseñarse para facilitar la conectividad, administración, mantenimiento y crecimiento. Una mala distribución puede dificultar la identificación de circuitos, generar obstrucciones al flujo de aire y complicar futuras ampliaciones.</p>
         <p>La ingeniería debe definir rutas, canalizaciones, separación de servicios, densidad de conexiones, etiquetado, radios de curvatura, organización de patch panels y administración de cables en racks.</p>
         <p>ID Industrial cuenta con experiencia en proyectos de cableado estructurado, servidores y equipamiento de sites. Para cada proyecto se debe revisar el diseño, las distancias, las categorías de cable, la fibra requerida, las condiciones del inmueble y las especificaciones de conectividad.</p>
@@ -203,20 +221,28 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Paneles ciegos y accesorios donde se requieran.</li>
           <li>Actualización de planos conforme a obra.</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="costo-cableado">
+        <div class="banda__titulo">
         <h2 id="costo-cableado">Costo de cableado estructurado y colocación de nodos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El costo depende de la cantidad de nodos, distancia, tipo de cable, canalización, altura, accesibilidad, terminaciones, pruebas y documentación.</p>
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): decía «¿Cuál es el costo del cableado y la colocación de nodo para datos? Necesitamos realizar 47 nodos; el más largo es de 50 metros aproximadamente.». */ ?>
         <h3>¿Cuál es el costo del cableado y la colocación de nodos para datos?</h3>
         <p>Ejemplo: 47 nodos; el más largo, de 50 metros aproximadamente.</p>
         <p>Para cotizar 47 nodos de datos con una longitud máxima aproximada de 50 metros, se necesita conocer la categoría de cable, rutas y canalizaciones existentes, tipo de instalación, ubicación de racks, terminaciones, patch panels, placas, certificación requerida y condiciones de acceso. La longitud de 50 metros debe verificarse como recorrido real del enlace permanente y no estimarse únicamente en línea recta. El precio debe calcularse por nodo y por trabajos adicionales de canalización, adecuaciones, pruebas y documentación. ID Industrial puede programar un levantamiento para cuantificar materiales, mano de obra y alcance.</p>
         <?php $ctaEnlace('Solicita un levantamiento y cotización de cableado estructurado', idindustrial_enlace_cotizar($basePath, 'cableado')); ?>
+        </div>
       </section>
 
       <section aria-labelledby="enfriamiento">
+        <div class="banda__titulo">
         <h2 id="enfriamiento"><span lang="en">Data center cooling systems</span>: diseño e integración de enfriamiento</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los sistemas de enfriamiento son fundamentales para mantener las condiciones de operación de los equipos TI. Su selección depende de la densidad térmica, la capacidad instalada, la distribución de racks, las condiciones ambientales y la arquitectura de redundancia.</p>
         <p>Los <span lang="en">data center cooling systems</span> deben coordinarse desde el diseño con la distribución de racks, la arquitectura eléctrica, la contención de pasillos y la infraestructura del inmueble.</p>
         <h3>Sistemas de enfriamiento para centros de datos</h3>
@@ -233,10 +259,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>La ingeniería debe validar la capacidad térmica, los flujos de aire, la eficiencia, las condiciones de operación y la compatibilidad con la arquitectura del centro de datos.</p>
         <p><strong>Nota de alcance:</strong> el tipo de sistema y su capacidad deben definirse mediante ingeniería mecánica especializada. No es correcto seleccionar equipos únicamente con base en los metros cuadrados del cuarto.</p>
+        </div>
       </section>
 
       <section aria-labelledby="incendios">
+        <div class="banda__titulo">
         <h2 id="incendios">Sistemas especializados de protección contra incendios para centros de datos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un centro de datos contiene infraestructura eléctrica, electrónica y de comunicaciones de alto valor. La estrategia de protección contra incendios debe considerar detección temprana, notificación, integración con sistemas de seguridad y un método de supresión adecuado para los riesgos y equipos protegidos.</p>
         <p>La selección no debe limitarse a instalar detectores y un sistema de descarga. Debe contemplar análisis de riesgo, compartimentación, detección, lógica de activación, alarmas, interbloqueos, señalización, procedimientos de evacuación y recuperación.</p>
         <p>ID Industrial cuenta con experiencia en sistemas de alarma contra incendios y soluciones de mitigación de incendios. Para proyectos de data center, el diseño y la selección de agentes, equipos y secuencias deben validarse con especialistas y conforme a las normas y requisitos aplicables al inmueble.</p>
@@ -255,10 +285,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Pruebas funcionales y documentación.</li>
         </ul>
         <p>La selección final debe considerar las normas de protección contra incendios, las especificaciones del proyecto y la autoridad competente.</p>
+        </div>
       </section>
 
       <section aria-labelledby="cuarto-servidores">
+        <div class="banda__titulo">
         <h2 id="cuarto-servidores"><span lang="en">Server room construction</span>: construcción de cuartos de servidores</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La construcción de un cuarto de servidores requiere más que acondicionar un espacio e instalar racks. Deben considerarse estructura, cargas, accesos, seguridad, energía, enfriamiento, cableado, detección y protección contra incendios.</p>
         <p>Un cuarto de servidores puede ser una instalación independiente o una etapa inicial para una infraestructura de mayor capacidad.</p>
         <p>El alcance de <span lang="en">server room construction</span> debe definirse con base en:</p>
@@ -274,24 +308,36 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Monitoreo y mantenimiento.</li>
           <li>Requerimientos de disponibilidad.</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="modular">
+        <div class="banda__titulo">
         <h2 id="modular">Centro de datos modular y <span lang="en">modular data center</span></h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un centro de datos modular permite implementar capacidad de infraestructura mediante módulos integrados o prefabricados. Puede ser una alternativa cuando se busca desplegar capacidad por etapas, reducir tiempos de construcción en sitio o ampliar una instalación existente.</p>
         <p>La selección debe evaluar capacidad eléctrica, enfriamiento, seguridad, protección contra incendios, transporte, cimentación, conectividad, expansión y condiciones ambientales.</p>
         <p><span lang="en">Modular data center</span> no significa automáticamente menor costo ni mayor disponibilidad. La viabilidad debe analizarse con base en la capacidad requerida, ubicación y estrategia de crecimiento.</p>
+        </div>
       </section>
 
       <section aria-labelledby="tier-iii">
+        <div class="banda__titulo">
         <h2 id="tier-iii">Centro de datos Tier III: disponibilidad y diseño</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La clasificación Tier III se relaciona con criterios específicos de infraestructura y mantenibilidad concurrente. No debe utilizarse como una etiqueta comercial para cualquier centro de datos que cuente con redundancia o UPS.</p>
         <p>Si el proyecto busca un centro de datos Tier III, los requerimientos deben establecerse desde el diseño y validarse contra los criterios de la entidad correspondiente. La arquitectura eléctrica, mecánica, distribución, mantenimiento y operación deben responder a dichos requisitos.</p>
         <p>ID Industrial puede revisar los requerimientos de infraestructura y el alcance de integración del proyecto. Cualquier declaración de certificación Tier III debe sustentarse en la evaluación y certificación correspondiente, no únicamente en la instalación de equipos redundantes.</p>
+        </div>
       </section>
 
       <section aria-labelledby="epc">
+        <div class="banda__titulo">
         <h2 id="epc">EPC data center y <span lang="en">data center design build</span></h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los proyectos EPC y design-build requieren coordinación entre ingeniería, adquisición de equipos, construcción, instalación, integración y puesta en marcha.</p>
         <p>La modalidad contractual debe definir claramente:</p>
         <ul class="servicio-lista-columnas">
@@ -314,10 +360,14 @@ include __DIR__ . '/../includes/navbar.php';
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): decía «Buscamos empresa constructora de data center calificado contratista design-build con experiencia comprobada en centros de datos.». */ ?>
         <h3>¿Cómo contratar una constructora design-build de data centers con experiencia comprobada?</h3>
         <p>Para contratar una empresa design-build de data center se debe solicitar evidencia de proyectos comparables, estructura de gestión, capacidades de ingeniería, experiencia MEP, control de calidad, seguridad, administración de subcontratistas y responsabilidad sobre pruebas y commissioning. También deben verificarse las referencias, acreditaciones y experiencia específica de las disciplinas críticas. ID Industrial puede evaluar el requerimiento y definir su participación en ingeniería e integración tecnológica, de acuerdo con el alcance y las capacidades acreditables para el proyecto.</p>
+        </div>
       </section>
 
       <section aria-labelledby="commissioning">
+        <div class="banda__titulo">
         <h2 id="commissioning">Commissioning data center: validar antes de entregar</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El commissioning data center es una etapa fundamental para comprobar que los sistemas instalados funcionan de acuerdo con los criterios de diseño y las especificaciones del proyecto.</p>
         <p>No debe limitarse a encender equipos. Requiere procedimientos de prueba, criterios de aceptación, registros de resultados, control de desviaciones y documentación.</p>
         <p>El alcance puede incluir pruebas individuales, pruebas funcionales integradas y escenarios de operación y falla, según la estrategia de commissioning del proyecto.</p>
@@ -455,10 +505,14 @@ include __DIR__ . '/../includes/navbar.php';
           </section>
         </div>
         <?php $ctaEnlace('Solicita una reunión para revisar el commissioning o la migración de tu infraestructura'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="mantenimiento">
+        <div class="banda__titulo">
         <h2 id="mantenimiento">Mantenimiento centro de datos: conservar la disponibilidad de la infraestructura</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El mantenimiento centro de datos debe planearse considerando la criticidad de cada sistema, recomendaciones de fabricante, ventanas de mantenimiento, redundancia y procedimientos de operación.</p>
         <p>Una estrategia de mantenimiento debe contemplar inspecciones, pruebas programadas, revisión de alarmas, limpieza técnica, documentación y control de cambios.</p>
         <p>Las actividades pueden incluir, según el alcance:</p>
@@ -474,10 +528,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Actualización de planos e inventarios.</li>
         </ul>
         <p>Los trabajos sobre sistemas eléctricos, UPS, generadores, enfriamiento y supresión deben ser ejecutados por personal competente y conforme a los procedimientos de seguridad y mantenimiento correspondientes.</p>
+        </div>
       </section>
 
       <section aria-labelledby="costo">
+        <div class="banda__titulo">
         <h2 id="costo"><span lang="en">Data center construction cost</span>: ¿cuánto cuesta construir un centro de datos?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El costo de construcción de un data center depende de la capacidad de TI, densidad de potencia, ubicación, condiciones del inmueble, disponibilidad eléctrica, arquitectura de enfriamiento, redundancia, sistemas de protección, seguridad y nivel de disponibilidad requerido.</p>
         <p>No es técnicamente correcto cotizar un centro de datos únicamente por metro cuadrado. Dos instalaciones de dimensiones similares pueden tener costos muy diferentes por su densidad de potencia, configuración eléctrica, enfriamiento, redundancia y alcance de obra.</p>
         <p>Para estimar el <span lang="en">data center construction cost</span> se requiere, como mínimo:</p>
@@ -498,10 +556,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Crecimiento previsto.</li>
         </ul>
         <?php $cta('Solicita una evaluación preliminar y cotización de tu proyecto Data Center'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="infraestructura-critica">
+        <div class="banda__titulo">
         <h2 id="infraestructura-critica">Ingeniería e instalación de infraestructura crítica empresarial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>ID Industrial cuenta con experiencia en proyectos de ingeniería e instalación para inmuebles empresariales e industriales. Entre sus capacidades documentadas se encuentran trabajos de CCTV, control de accesos, cableado estructurado, servidores, equipamiento de sites y sistemas de alarma contra incendios.</p>
         <p>Esta experiencia permite abordar componentes relevantes de la infraestructura tecnológica de un centro de datos, especialmente en las disciplinas de integración e instalación.</p>
         <p>La participación en un proyecto de data center debe definirse con base en el alcance solicitado, las especificaciones técnicas y las competencias necesarias para cada disciplina.</p>
@@ -567,28 +629,28 @@ include __DIR__ . '/../includes/navbar.php';
         <h4>Servidores y sites en Qro</h4>
         <p>Experiencia en instalación de servidores y equipamiento de sites en proyectos empresariales.</p>
         <?php $ctaEnlace('Venta e instalación de racks, sites y servidores', $basePath . idindustrial_ruta('cableado') . '#racks-sites'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="cotizacion" class="servicio-cotiza">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN: el bloque de cierre venía sin etiqueta; su pregunta va como H2. */ ?>
         <h2 id="cotizacion">¿Tienes un proyecto de construcción, ampliación o modernización de un Data Center?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En ID Industrial podemos revisar tus requerimientos de infraestructura tecnológica y definir el alcance de ingeniería e integración que necesita tu proyecto.</p>
         <p>Ya sea que estés planeando un centro de datos nuevo, una ampliación, un cuarto de servidores, una migración o la modernización de instalaciones existentes, el primer paso es conocer las especificaciones y condiciones del sitio.</p>
         <p>Agenda una reunión técnica o solicita una cotización.</p>
         <?php $cta('Cotizar proyecto Data Center'); ?>
         <?php $ctaEnlace('Agendar levantamiento técnico', $enlaceContacto); ?>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

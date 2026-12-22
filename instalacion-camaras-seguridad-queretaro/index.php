@@ -14,7 +14,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -172,10 +171,6 @@ include __DIR__ . '/../includes/navbar.php';
       <?php /* CORRECCIÓN (Requisitos): el H1 del PDF no trae «en». */ ?>
       <h1>Instalación de cámaras de seguridad en Querétaro</h1>
       <p>En ID Industrial diseñamos, suministramos e instalamos sistemas de cámaras de seguridad y videovigilancia CCTV para empresas, plantas productivas, naves industriales, edificios, hospitales, oficinas corporativas y parques industriales.</p>
-      <p>Nuestra base de operaciones se encuentra en Querétaro, Qro., con capacidad para atender proyectos en un radio aproximado de 100 km, sujeto a las condiciones y alcance de cada servicio.</p>
-      <p>Nos especializamos en proyectos empresariales e industriales que requieren planeación técnica, infraestructura de comunicaciones, canalización, cableado estructurado, instalación profesional y conocimiento de entornos productivos.</p>
-      <p>Trabajamos con soluciones de marcas como Hikvision y Ubiquiti, seleccionadas de acuerdo con las necesidades del proyecto, la arquitectura del sistema y los objetivos de cada empresa.</p>
-      <p>Contamos con experiencia en proyectos de CCTV industrial, cableado estructurado, servidores, infraestructura tecnológica y sistemas complementarios. Esto nos permite comprender que una instalación de videovigilancia no debe evaluarse únicamente por la cantidad de cámaras, sino por su contribución a la seguridad, continuidad y eficiencia de la operación.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicitar cotización de CCTV</a>
         <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema CCTV'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -184,9 +179,25 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
   </section>
 
+  <div class="servicio-presentacion">
+    <div class="container servicio-presentacion__rejilla">
+      <div class="servicio-presentacion__texto">
+        <p>Nuestra base de operaciones se encuentra en Querétaro, Qro., con capacidad para atender proyectos en un radio aproximado de 100 km, sujeto a las condiciones y alcance de cada servicio.</p>
+      </div>
+      <div class="servicio-presentacion__lado">
+        <p>Nos especializamos en proyectos empresariales e industriales que requieren planeación técnica, infraestructura de comunicaciones, canalización, cableado estructurado, instalación profesional y conocimiento de entornos productivos.</p>
+        <p>Trabajamos con soluciones de marcas como Hikvision y Ubiquiti, seleccionadas de acuerdo con las necesidades del proyecto, la arquitectura del sistema y los objetivos de cada empresa.</p>
+        <p>Contamos con experiencia en proyectos de CCTV industrial, cableado estructurado, servidores, infraestructura tecnológica y sistemas complementarios. Esto nos permite comprender que una instalación de videovigilancia no debe evaluarse únicamente por la cantidad de cámaras, sino por su contribución a la seguridad, continuidad y eficiencia de la operación.</p>
+      </div>
+    </div>
+  </div>
+
 <?php ob_start(); ?>
       <section aria-labelledby="empresa">
+        <div class="banda__titulo">
         <h2 id="empresa">¿Qué empresa instala cámaras de seguridad industriales en Querétaro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>ID Industrial diseña e instala sistemas CCTV para naves industriales, plantas de manufactura, oficinas corporativas, hospitales y parques industriales en Querétaro y el Bajío. Su experiencia incluye proyectos de videovigilancia, cableado estructurado, servidores e infraestructura tecnológica para empresas como AIQ, Pollux by Accenture, Daechang y Harman Querétaro.</p>
         <h3>Arquitectura CCTV, NVR, VMS y conectividad PoE</h3>
         <p>Una instalación profesional no termina con el montaje de las cámaras. También requiere definir cómo se transmitirán, administrarán, almacenarán y consultarán las imágenes. Según los requerimientos del proyecto, la arquitectura puede contemplar:</p>
@@ -201,10 +212,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Integración con sistemas de control de acceso y otras plataformas.</li>
         </ul>
         <p>Entre las plataformas que pueden evaluarse, según compatibilidad, licenciamiento y alcance, se encuentran HikCentral, Milestone XProtect y NX Witness. La selección debe realizarse con base en la arquitectura tecnológica del cliente y los equipos instalados.</p>
+        </div>
       </section>
 
       <section aria-labelledby="vms">
+        <div class="banda__titulo">
         <h2 id="vms">¿Qué es un VMS y cuál me conviene: HikCentral, Milestone o NX Witness?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un VMS (Video Management System) es una plataforma que permite administrar cámaras, grabadores, usuarios, permisos, grabaciones, eventos y visualización de video desde una interfaz centralizada.</p>
         <p>La selección depende de la cantidad de cámaras, sedes, marcas, integraciones y necesidades de operación.</p>
         <h3>HikCentral</h3>
@@ -216,21 +231,33 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Cuál VMS conviene para una empresa con varias plantas industriales?</h3>
         <p>Para una empresa con varias plantas, la selección debe priorizar administración multisede, compatibilidad con cámaras y grabadores, permisos por usuario, gestión de eventos, escalabilidad y arquitectura de almacenamiento.</p>
         <p>Si el entorno es principalmente Hikvision, HikCentral puede ser una alternativa para evaluar. Si existen múltiples fabricantes y necesidades de integración, conviene comparar Milestone XProtect y NX Witness. La decisión final requiere una matriz de compatibilidad y una prueba técnica.</p>
+        </div>
       </section>
 
       <section aria-labelledby="ancho-de-banda">
+        <div class="banda__titulo">
         <h2 id="ancho-de-banda">¿Cuánto ancho de banda y almacenamiento necesita un sistema CCTV industrial con inteligencia artificial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El ancho de banda y almacenamiento dependen del número de cámaras, resolución, compresión, tasa de cuadros, bitrate, grabación continua o por evento, días de retención y cantidad de usuarios que consultan video.</p>
         <p>La inteligencia artificial no implica automáticamente un mayor consumo de almacenamiento. El impacto depende de la resolución, bitrate, grabación y arquitectura de procesamiento.</p>
+        </div>
       </section>
 
       <section aria-labelledby="evaluar">
+        <div class="banda__titulo">
         <h2 id="evaluar">¿Qué debe evaluar una empresa antes de contratar un sistema CCTV industrial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Debe evaluar la cobertura de áreas críticas, las condiciones de iluminación, la infraestructura de red, el almacenamiento de video, la escalabilidad, la conectividad, la ciberseguridad y las posibilidades de integración con otros sistemas. También debe considerar la experiencia del integrador y su capacidad para documentar e instalar infraestructura en entornos industriales.</p>
+        </div>
       </section>
 
       <section aria-labelledby="marcas">
+        <div class="banda__titulo">
         <h2 id="marcas">Cámaras de seguridad profesionales para entornos industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En ID Industrial seleccionamos tecnología de videovigilancia de acuerdo con los objetivos operativos, técnicos y presupuestales de cada proyecto. Marcas de referencia:</p>
         <ul>
           <li><strong>Hikvision:</strong> soluciones de videovigilancia para diferentes aplicaciones empresariales e industriales.</li>
@@ -249,16 +276,24 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>Una consideración importante: las cámaras con IA y las arquitecturas de integración avanzada representan una inversión financiera considerable. Su selección debe responder a un caso de uso, un objetivo operativo y una estrategia de crecimiento; no solamente a la incorporación de tecnología por tendencia.</p>
         <p>La integración con SCADA, IIoT u otros sistemas depende de la compatibilidad de equipos, protocolos, software, arquitectura de red y alcance de ingeniería contratado.</p>
+        </div>
       </section>
 
       <section aria-labelledby="costo-ia">
+        <div class="banda__titulo">
         <h2 id="costo-ia">¿Cuánto cuesta instalar cámaras de seguridad industriales con inteligencia artificial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El costo depende de la cantidad y tipo de cámaras, sus capacidades de analítica, la infraestructura de red, el almacenamiento, la canalización, el cableado y las integraciones requeridas. Los sistemas industriales con IA suelen representar una inversión mayor que una instalación CCTV convencional, por lo que requieren un levantamiento técnico y una propuesta de ingeniería.</p>
         <p>Un sistema CCTV puede formar parte de una estrategia de integración con SCADA e IIoT para aportar información visual a procesos de supervisión y análisis. El alcance debe definirse mediante ingeniería y validación técnica; la instalación de cámaras por sí sola no constituye una implementación completa de SCADA o IIoT.</p>
+        </div>
       </section>
 
       <section aria-labelledby="nave-8000">
+        <div class="banda__titulo">
         <h2 id="nave-8000">¿Cuántas cámaras se necesitan para una nave industrial de 8,000 m² en El Marqués, Querétaro y cuánto cuesta el proyecto?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La cantidad de cámaras con IA para una nave industrial de 8,000 m² depende de su distribución, perímetro, altura, iluminación, procesos productivos, andenes, almacenes, accesos y nivel de detalle requerido. No existe una cantidad estándar de cámaras por metro cuadrado que garantice una cobertura adecuada.</p>
         <?php /* CORRECCIÓN (Requisitos): errata «levantammiento». */ ?>
         <p>Para determinar el número de equipos se necesita realizar un levantamiento y desarrollar un plano de cobertura que identifique:</p>
@@ -276,10 +311,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>También debe definirse si se requieren cámaras fijas, cámaras PTZ, cámaras 4K, reconocimiento de placas, detección de intrusión o analítica de comportamiento.</p>
         <p>El precio depende de la cantidad y modelos de cámaras, NVR o servidores, licencias VMS, almacenamiento, cableado, canalización, infraestructura de red, configuración e integración. Los sistemas industriales con IA representan una inversión superior a una instalación CCTV convencional, por lo que recomendamos cotizar con base en ingeniería y no en un precio genérico por cámara.</p>
         <p><strong>Para cotizar tu nave en El Marqués:</strong> ID Industrial puede evaluar los planos, realizar un levantamiento técnico y preparar una propuesta con alcance, equipos, infraestructura y costos desglosados.</p>
+        </div>
       </section>
 
       <section aria-labelledby="camaras-existentes">
+        <div class="banda__titulo">
         <h2 id="camaras-existentes">¿Tengo 40 cámaras Hikvision sin inteligencia artificial? ¿Puedo agregar analítica sin cambiar las cámaras?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En algunos casos sí. Es posible incorporar analítica de video a un sistema existente sin reemplazar todas las cámaras, pero depende del modelo, firmware, resolución, compatibilidad y capacidad de procesamiento del sistema actual.</p>
         <p>Existen tres escenarios:</p>
         <ol class="servicio-escenarios">
@@ -289,10 +328,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ol>
         <p><strong>¿Es necesario cambiar las 40 cámaras?</strong> No necesariamente. Primero hay que elaborar un inventario de modelos, firmware, NVR, resolución y topología de red. Después se determina qué cámaras pueden conservarse, cuáles necesitan actualización y dónde conviene incorporar equipos con IA.</p>
         <p>ID Industrial puede evaluar la infraestructura existente y proponer una estrategia de modernización gradual para proteger la inversión realizada.</p>
+        </div>
       </section>
 
       <section aria-labelledby="integrador-queretaro">
+        <div class="banda__titulo">
         <h2 id="integrador-queretaro">Empresas de cámaras de seguridad en Querétaro con experiencia en infraestructura industrial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Contratar un sistema de videovigilancia para una planta industrial requiere mucho más que comprar cámaras y colocarlas en puntos estratégicos. Se necesita un integrador que comprenda la operación, la infraestructura y las condiciones de trabajo de una instalación empresarial.</p>
         <h3>Experiencia en instalaciones industriales y corporativas</h3>
         <p>Contamos con experiencia en proyectos para plantas industriales, empresas manufactureras, oficinas corporativas y otros inmuebles de operación especializada.</p>
@@ -311,20 +354,32 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Evaluamos soluciones que permitan evolucionar desde un sistema de videovigilancia hacia proyectos de integración tecnológica, inteligencia artificial, IIoT y manufactura 4.0, cuando los objetivos y la infraestructura del cliente lo justifican.</p>
         <h3>Atención a cadenas de suministro y empresas trasnacionales</h3>
         <p>Comprendemos que la seguridad de una planta industrial también tiene implicaciones comerciales. La protección de materias primas, procesos, almacenes y embarques puede ser un factor relevante para mantener la confianza de clientes, corporativos y socios de la cadena de suministro.</p>
+        </div>
       </section>
 
       <section aria-labelledby="integrador-vs-instalador">
+        <div class="banda__titulo">
         <h2 id="integrador-vs-instalador">¿Qué diferencia a un integrador CCTV industrial de un instalador convencional?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un integrador CCTV industrial considera la operación completa: infraestructura de red, canalización, cableado, servidores, almacenamiento, cobertura de áreas críticas, uso de grúas articuladas y Genies, documentación y posibilidades de integración. Un instalador convencional puede limitarse al montaje de cámaras. En proyectos industriales, la experiencia técnica y la capacidad de ejecutar infraestructura son factores decisivos.</p>
+        </div>
       </section>
 
       <section aria-labelledby="tier">
+        <div class="banda__titulo">
         <h2 id="tier">¿Cómo puede un sistema CCTV ayudar a una empresa que trabaja con clientes Tier 1 y Tier 2?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un sistema CCTV correctamente diseñado puede fortalecer la supervisión de procesos, la protección de materias primas, el control visual de almacenes y la documentación de operaciones de embarque. Cuando el cliente lo requiere y la arquitectura lo permite, también puede habilitar el intercambio de información visual en tiempo real. Esto puede contribuir a fortalecer la confianza de clientes y socios comerciales, sin sustituir auditorías, certificaciones ni otros requisitos de cumplimiento.</p>
+        </div>
       </section>
 
       <section aria-labelledby="competitividad">
+        <div class="banda__titulo">
         <h2 id="competitividad">La seguridad industrial también forma parte de tu competitividad comercial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En las cadenas de suministro actuales, la seguridad de una planta no es un asunto aislado. Puede influir en la continuidad de los procesos, la protección de inventarios, la confianza entre empresas y la capacidad de responder a los requerimientos de clientes corporativos.</p>
         <p>Para empresas que forman parte de cadenas de suministro automotrices, electrónicas, aeroespaciales, manufactureras y de otros sectores industriales, contar con infraestructura de videovigilancia puede aportar valor más allá de la prevención de incidentes. Un sistema CCTV industrial puede ayudar a supervisar visualmente:</p>
         <ul>
@@ -354,15 +409,23 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Fortalecer la confianza de clientes y socios comerciales.</li>
         </ul>
         <p>La tecnología no sustituye los procedimientos de calidad, seguridad o cumplimiento de cada empresa. Sin embargo, puede convertirse en una herramienta de apoyo para ejecutarlos y documentarlos mejor.</p>
+        </div>
       </section>
 
       <section aria-labelledby="cadena-de-suministro">
+        <div class="banda__titulo">
         <h2 id="cadena-de-suministro">¿Por qué una empresa manufacturera necesita CCTV para fortalecer su cadena de suministro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Porque permite supervisar áreas críticas como recepción de materias primas, producción, almacenes y embarques. Además, cuando la infraestructura lo permite, puede compartir información visual con clientes y corporativos autorizados. Esto contribuye a la visibilidad operativa, la protección de activos y la confianza entre los participantes de la cadena de suministro.</p>
+        </div>
       </section>
 
       <section aria-labelledby="corporativo-en-construccion">
+        <div class="banda__titulo">
         <h2 id="corporativo-en-construccion">¿Qué sistema de videovigilancia con IA recomiendan para un corporativo en construcción con control de acceso y monitoreo remoto?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Para un corporativo en construcción recomendamos diseñar una arquitectura de seguridad desde la etapa de obra, considerando CCTV IP, analítica de video, infraestructura de red, almacenamiento, control de acceso y administración centralizada.</p>
         <p>La solución debe definirse mediante un proyecto de ingeniería que contemple:</p>
         <ul>
@@ -392,10 +455,14 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce nuestros sistemas de control de acceso biométrico',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="intrusion">
+        <div class="banda__titulo">
         <h2 id="intrusion">¿Una cámara con inteligencia artificial puede detectar intrusiones en el perímetro industrial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Sí, siempre que el modelo incorpore una función de analítica compatible con detección de intrusión y esté configurado correctamente. Esta función permite definir áreas virtuales o reglas para identificar eventos dentro de zonas protegidas.</p>
         <p>Para obtener resultados confiables deben evaluarse:</p>
         <ul>
@@ -408,19 +475,27 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Configuración de reglas y zonas de exclusión.</li>
         </ul>
         <p>La detección de intrusión no es una característica universal de todas las cámaras IP. Debe verificarse en la ficha técnica del modelo y realizar pruebas en las condiciones reales de operación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="cruce-de-linea">
+        <div class="banda__titulo">
         <h2 id="cruce-de-linea">¿Las cámaras con IA detectan cruce de línea y merodeo?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Sí, determinados modelos y plataformas incorporan analíticas de cruce de línea y merodeo, también conocido como <span lang="en">loitering detection</span>.</p>
         <p><strong>Cruce de línea:</strong> identifica el paso de personas o vehículos a través de una línea virtual definida en la imagen, según las capacidades del equipo.</p>
         <p><strong>Merodeo:</strong> permite generar eventos cuando una persona permanece dentro de una zona durante un periodo configurado, si el equipo soporta esta función.</p>
         <p>Estas herramientas pueden ser útiles para supervisar perímetros, accesos restringidos, almacenes y áreas de operación.</p>
         <p>La precisión depende del modelo, firmware, condiciones de iluminación, posición de montaje, configuración y posibles interferencias visuales. Antes de especificar una función en la cotización debe verificarse que el equipo seleccionado la soporte.</p>
+        </div>
       </section>
 
       <section aria-labelledby="placas">
+        <div class="banda__titulo">
         <h2 id="placas">¿Un sistema CCTV industrial puede leer las placas de camiones en andenes y casetas?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Sí, mediante cámaras y soluciones especializadas de reconocimiento automático de placas, conocidas como LPR o ANPR.</p>
         <p>Para leer placas de camiones en casetas y andenes se necesita seleccionar una cámara adecuada para la distancia, ángulo, velocidad de circulación, iluminación, tipo de placa y condiciones de operación.</p>
         <p>El proyecto debe considerar:</p>
@@ -435,11 +510,16 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Integración con control de acceso, si se requiere.</li>
         </ul>
         <p>Una cámara convencional de videovigilancia no garantiza reconocimiento confiable de placas. Se debe especificar una solución LPR/ANPR compatible y validar su desempeño en las condiciones reales del sitio.</p>
+        </div>
       </section>
 
       <section aria-labelledby="compartir-imagenes">
+        <div class="banda__titulo">
         <h2 id="compartir-imagenes">¿Es posible compartir imágenes de CCTV con clientes o corporativos?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Sí, cuando el sistema, la conectividad y los permisos de acceso lo permiten. Es posible diseñar una solución para que usuarios autorizados consulten información visual en tiempo real o bajo condiciones definidas. Para ello deben considerarse la seguridad de la red, los controles de acceso, la privacidad y las políticas de información de la empresa.</p>
+        </div>
       </section>
 
       <div class="servicio-tipos">
@@ -470,12 +550,19 @@ include __DIR__ . '/../includes/navbar.php';
       </div>
 
       <section aria-labelledby="nave-industrial">
+        <div class="banda__titulo">
         <h2 id="nave-industrial">¿Qué sistema de cámaras de seguridad necesita una nave industrial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Una nave industrial requiere un sistema CCTV definido a partir de sus dimensiones, distribución, iluminación, procesos, accesos, almacenes y zonas de riesgo. La solución puede combinar cámaras fijas, equipos especializados, infraestructura de red, almacenamiento y monitoreo, según el levantamiento técnico y los objetivos de seguridad.</p>
+        </div>
       </section>
 
       <section aria-labelledby="parques-industriales">
+        <div class="banda__titulo">
         <h2 id="parques-industriales">Instalación de cámaras de seguridad en parques industriales de Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p><strong>Base de operaciones: Querétaro, Qro.</strong> Desde Querétaro, ID Industrial cuenta con capacidad para atender proyectos de CCTV empresarial e industrial en un radio aproximado de 100 km, sujeto a la ubicación, alcance y condiciones de cada proyecto.</p>
         <p>La ubicación de los parques industriales representa una oportunidad para atender empresas manufactureras, proveedores de la industria automotriz, electrónica, aeroespacial y otros sectores que requieren infraestructura de videovigilancia profesional.</p>
         <table class="servicio-tabla">
@@ -504,27 +591,43 @@ include __DIR__ . '/../includes/navbar.php';
           <li><strong>San Miguel de Allende (SMA), Guanajuato:</strong> instalaciones empresariales e industriales de la región.</li>
           <li><strong>Salamanca, Guanajuato:</strong> zonas industriales y manufactureras.</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="cableadas">
+        <div class="banda__titulo">
         <h2 id="cableadas">Instalación de cámaras de seguridad cableadas para empresas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los sistemas CCTV cableados son una alternativa para instalaciones que requieren infraestructura física de comunicaciones, alimentación y transmisión de datos conforme a la arquitectura del proyecto. Su diseño debe considerar rutas de canalización, distancias, condiciones ambientales, disponibilidad de red y posibilidades de crecimiento.</p>
+        </div>
       </section>
 
       <section aria-labelledby="inalambricas">
+        <div class="banda__titulo">
         <h2 id="inalambricas">Cámaras de seguridad inalámbricas en Querétaro para empresas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Las cámaras inalámbricas pueden ser adecuadas para determinados escenarios, siempre que las condiciones de conectividad, alimentación, cobertura y seguridad de red sean compatibles con el proyecto. No todos los entornos industriales son adecuados para una solución inalámbrica. Por eso, antes de seleccionar equipos es importante realizar una evaluación técnica.</p>
         <h3>Cables para cámaras de seguridad y canalización profesional</h3>
         <p>La infraestructura física es un componente esencial de la instalación. De acuerdo con el alcance del proyecto, se pueden contemplar cables para cámaras de seguridad, canalización, soportes, rutas de instalación, cableado estructurado y elementos complementarios.</p>
+        </div>
       </section>
 
       <section aria-labelledby="inalambricas-nave">
+        <div class="banda__titulo">
         <h2 id="inalambricas-nave">¿Conviene instalar cámaras de seguridad inalámbricas en una nave industrial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Depende de las condiciones de la nave, la cobertura de red, la alimentación eléctrica, las interferencias, las distancias y los requerimientos de continuidad. En muchos proyectos industriales es conveniente evaluar una solución cableada o una arquitectura mixta. La decisión debe tomarse después de un levantamiento técnico.</p>
+        </div>
       </section>
 
       <section aria-labelledby="proveedores">
+        <div class="banda__titulo">
         <h2 id="proveedores">Tecnología y materiales para instalaciones profesionales de CCTV</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Para desarrollar proyectos de videovigilancia e infraestructura tecnológica, ID Industrial presenta una red de proveedores y marcas de referencia para el suministro de equipos y materiales, de acuerdo con los requerimientos de cada proyecto.</p>
         <div class="servicio-proveedores">
           <?php foreach ($proveedores as $grupo => $marcas): ?>
@@ -539,10 +642,14 @@ include __DIR__ . '/../includes/navbar.php';
           <?php endforeach; ?>
         </div>
         <p>La selección de materiales y equipos se realiza de acuerdo con las especificaciones, disponibilidad y alcance de cada proyecto. La inclusión de estas marcas y proveedores no implica que todos los productos estén disponibles para cada instalación; los equipos y materiales específicos se confirman durante la cotización.</p>
+        </div>
       </section>
 
       <section aria-labelledby="experiencia">
+        <div class="banda__titulo">
         <h2 id="experiencia">Experiencia que respalda nuestra capacidad de ejecución</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La experiencia de ID Industrial incluye proyectos de videovigilancia e infraestructura tecnológica para empresas de diferentes sectores. Entre los proyectos realizados se encuentran:</p>
         <ul class="servicio-fichas">
           <?php foreach ($clientes as [$cliente, $mapa, $servicios]): ?>
@@ -560,10 +667,14 @@ include __DIR__ . '/../includes/navbar.php';
           <?php endforeach; ?>
         </ul>
         <p>Esta experiencia permite mostrar la participación de ID Industrial en proyectos que requieren videovigilancia, infraestructura de comunicaciones y equipamiento tecnológico.</p>
+        </div>
       </section>
 
       <section aria-labelledby="multisede">
+        <div class="banda__titulo">
         <h2 id="multisede">¿Puedo monitorear varias plantas industriales desde un solo centro de control?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Sí. Es posible diseñar una arquitectura de videovigilancia multisede para consultar y administrar cámaras de diferentes plantas desde un centro de control, siempre que exista conectividad, compatibilidad y una plataforma adecuada.</p>
         <p>El diseño puede incluir:</p>
         <ul>
@@ -578,10 +689,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>Una arquitectura distribuida puede permitir que cada planta conserve la grabación local mientras el centro de control consulta video y eventos autorizados.</p>
         <p>Para empresas con varias instalaciones es importante dimensionar el ancho de banda entre sedes y evitar que la transmisión continua de todas las cámaras sature los enlaces de comunicación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="nave-nueva">
+        <div class="banda__titulo">
         <h2 id="nave-nueva">¿Qué cámara con inteligencia artificial me conviene para una nave industrial nueva?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La cámara adecuada depende de lo que necesitas supervisar. No se recomienda elegir un modelo únicamente por resolución o precio. Para una nave industrial nueva pueden evaluarse diferentes categorías:</p>
         <ul>
           <li><strong>Cámaras IP fijas:</strong> para accesos, pasillos, áreas de producción y puntos específicos.</li>
@@ -593,10 +708,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>La propuesta debe incluir la selección de lentes, resolución, iluminación, protección ambiental, analítica, conectividad, almacenamiento y compatibilidad con el VMS.</p>
         <p>Para una nave nueva, ID Industrial recomienda realizar el levantamiento y diseño de cobertura antes de cerrar la selección de equipos.</p>
+        </div>
       </section>
 
       <section aria-labelledby="desde-obra">
+        <div class="banda__titulo">
         <h2 id="desde-obra">¿Se puede instalar CCTV con inteligencia artificial desde la etapa de obra?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Sí. Instalar CCTV desde obra es una de las mejores oportunidades para diseñar correctamente la infraestructura de videovigilancia de una nueva planta o corporativo.</p>
         <p>La planeación temprana permite coordinar:</p>
         <ul>
@@ -623,10 +742,14 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce cómo diseñamos y construimos sites y centros de datos',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="precio">
+        <div class="banda__titulo">
         <h2 id="precio">¿Cuánto cuesta instalar cámaras de seguridad en Querétaro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El precio de un proyecto CCTV depende de las características de la instalación y de la tecnología seleccionada. Entre los principales factores que determinan la inversión se encuentran:</p>
         <ul>
           <li>Cantidad de cámaras y características técnicas.</li>
@@ -640,10 +763,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Requerimientos de acceso remoto o consulta de información.</li>
         </ul>
         <p>En proyectos industriales, la inversión debe evaluarse considerando la cobertura, confiabilidad, escalabilidad y utilidad operativa del sistema, no únicamente el precio unitario de las cámaras.</p>
+        </div>
       </section>
 
       <section aria-labelledby="cotizacion-cctv" class="servicio-cotiza">
+        <div class="banda__titulo">
         <h2 id="cotizacion-cctv">Cotización de cámaras de seguridad para empresas en Querétaro y parques industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En ID Industrial podemos evaluar los requerimientos de tu instalación para desarrollar una propuesta de acuerdo con el alcance del proyecto. Solicita una cotización para:</p>
         <ul>
           <li>Instalación de cámaras de seguridad en Querétaro.</li>
@@ -657,10 +784,14 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Cómo solicitar una cotización de cámaras de seguridad para una empresa?</h3>
         <p>Para cotizar un sistema CCTV empresarial se recomienda proporcionar la ubicación del inmueble, tipo de instalación, planos disponibles, áreas que requieren vigilancia, cantidad aproximada de cámaras y necesidades de almacenamiento o acceso remoto. Con esta información se puede programar una evaluación y definir el alcance técnico y económico.</p>
         <p><a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicitar cotización de CCTV</a></p>
+        </div>
       </section>
 
       <section aria-labelledby="manufactura">
+        <div class="banda__titulo">
         <h2 id="manufactura">Sistema de videovigilancia empresa manufactura</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un sistema de videovigilancia profesional puede contribuir a mejorar la supervisión y protección de instalaciones empresariales.</p>
         <ul>
           <li><strong>Protección de activos:</strong> permite supervisar materias primas, maquinaria, inventarios y producto terminado.</li>
@@ -702,18 +833,14 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Qué retención de video conviene para una planta industrial?</h3>
         <p>Un periodo de 15 a 30 días puede utilizarse como referencia inicial de dimensionamiento, pero el plazo debe definirse con Seguridad Industrial, TIC, auditoría y las políticas internas de la empresa.</p>
         <p>La retención depende de la finalidad de la videovigilancia, los requerimientos del cliente, las condiciones contractuales y la capacidad de almacenamiento. No debe establecerse un periodo universal sin revisar las obligaciones y necesidades de cada organización.</p>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

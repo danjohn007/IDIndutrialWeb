@@ -17,7 +17,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -144,10 +143,6 @@ include __DIR__ . '/../includes/navbar.php';
       <?php idindustrial_migas($migas, $basePath); ?>
       <h1>Sistemas contra incendios en Querétaro</h1>
       <p>En ID Industrial desarrollamos proyectos de ingeniería e instalación de sistemas de protección y mitigación contra incendios para instalaciones industriales, parques industriales, hospitales, data centers, oficinas corporativas, edificios, universidades, centros de investigación, almacenes y bodegas.</p>
-      <p>Nuestra participación comprende la evaluación de los requerimientos del inmueble, selección de soluciones, instalación mediante cuadrillas experimentadas y documentación técnica de los trabajos realizados.</p>
-      <p>Atendemos proyectos desde Querétaro, Qro., con capacidad para evaluar solicitudes en zonas industriales del Bajío ubicadas aproximadamente a 100 km de nuestra base, sujeto a las condiciones y alcance de cada proyecto.</p>
-      <p>Trabajamos con responsables de Seguridad Industrial, EHS, mantenimiento, ingeniería, compras y project managers que necesitan coordinar instalaciones técnicas, contratistas y entregables para la recepción de sus proyectos.</p>
-      <p><strong>¿Estás desarrollando o ampliando una instalación industrial?</strong> Solicita una propuesta técnica y económica para evaluar los requerimientos de protección contra incendios de tu inmueble.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Cotizar proyecto industrial</a>
         <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema contra incendios'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -156,9 +151,25 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
   </section>
 
+  <div class="servicio-presentacion">
+    <div class="container servicio-presentacion__rejilla">
+      <div class="servicio-presentacion__texto">
+        <p>Nuestra participación comprende la evaluación de los requerimientos del inmueble, selección de soluciones, instalación mediante cuadrillas experimentadas y documentación técnica de los trabajos realizados.</p>
+      </div>
+      <div class="servicio-presentacion__lado">
+        <p>Atendemos proyectos desde Querétaro, Qro., con capacidad para evaluar solicitudes en zonas industriales del Bajío ubicadas aproximadamente a 100 km de nuestra base, sujeto a las condiciones y alcance de cada proyecto.</p>
+        <p>Trabajamos con responsables de Seguridad Industrial, EHS, mantenimiento, ingeniería, compras y project managers que necesitan coordinar instalaciones técnicas, contratistas y entregables para la recepción de sus proyectos.</p>
+        <p><strong>¿Estás desarrollando o ampliando una instalación industrial?</strong> Solicita una propuesta técnica y económica para evaluar los requerimientos de protección contra incendios de tu inmueble.</p>
+      </div>
+    </div>
+  </div>
+
 <?php ob_start(); ?>
       <section aria-labelledby="ingenieria">
+        <div class="banda__titulo">
         <h2 id="ingenieria">Ingeniería e instalación de sistemas de protección contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un sistema contra incendios debe responder a las características constructivas del inmueble, su actividad, los materiales presentes, la ocupación y los riesgos que necesitan controlarse.</p>
         <p>Por ello, antes de definir equipos y cantidades es necesario conocer la configuración de la instalación y los criterios técnicos que debe cumplir el proyecto.</p>
         <p>En ID Industrial podemos participar en proyectos que contemplen:</p>
@@ -203,10 +214,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La selección de normas debe documentarse en la ingeniería del proyecto. La referencia a NFPA o FM Global no implica por sí misma una certificación del instalador por esas organizaciones.</p>
         <p><strong>Solicita una revisión de ingeniería y normativa para tu instalación.</strong></p>
         <?php $cta('Agendar evaluación técnica'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="rociadores">
+        <div class="banda__titulo">
         <h2 id="rociadores">Sistemas de rociadores contra incendio para naves industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los rociadores automáticos son componentes de protección que deben seleccionarse conforme a las condiciones de riesgo y al diseño hidráulico de la instalación.</p>
         <p>En una nave industrial, la selección debe considerar la actividad productiva, mercancías, altura de almacenamiento, racks, geometría del inmueble y condiciones de abastecimiento de agua.</p>
         <p>ID Industrial evalúa los requerimientos de cada proyecto para definir la solución de rociadores que corresponda a sus especificaciones.</p>
@@ -231,30 +246,42 @@ include __DIR__ . '/../includes/navbar.php';
         <p>También deben revisarse las características de la red y los resultados de las pruebas correspondientes. Una inspección visual aislada no sustituye la revisión técnica de la instalación.</p>
         <p><strong>Cotiza el diseño o instalación de rociadores para tu nave industrial.</strong></p>
         <?php $cta('Solicitar cotización de rociadores'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="hidrantes">
+        <div class="banda__titulo">
         <h2 id="hidrantes">Instalación de hidrantes contra incendio y redes hidráulicas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los sistemas de hidrantes permiten disponer de puntos de conexión para la respuesta ante incendios, de acuerdo con el diseño y las condiciones de operación del inmueble.</p>
         <p>La ingeniería debe contemplar la ubicación de los puntos de conexión, características de mangueras y gabinetes cuando correspondan, diámetros de tubería, presión, caudal y abastecimiento.</p>
         <p>Desarrollamos propuestas para proyectos industriales y corporativos que requieren infraestructura hidráulica de protección contra incendios.</p>
         <h3>Empresa de instalación de rociadores e hidrantes en Querétaro</h3>
         <p>ID Industrial recibe solicitudes para proyectos de redes de hidrantes y rociadores en plantas productivas, almacenes, edificios corporativos y naves industriales.</p>
         <p>La propuesta se define después de revisar las condiciones de la instalación, los planos disponibles y los requerimientos de ingeniería.</p>
+        </div>
       </section>
 
       <section aria-labelledby="bombas">
+        <div class="banda__titulo">
         <h2 id="bombas">Bombas contra incendio y cuartos de equipos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La bomba contra incendio debe seleccionarse de acuerdo con la demanda hidráulica del sistema y las condiciones del abastecimiento de agua.</p>
         <p>En la ingeniería se revisan el caudal, presión, curva de operación, configuración de equipos, controlador, accesorios y condiciones de instalación.</p>
         <p>La NFPA 20 es una referencia técnica para la instalación de bombas estacionarias destinadas a protección contra incendios.</p>
         <h3>¿Dónde debe instalarse la línea de sensado de presión de una bomba contra incendio?</h3>
         <p>La ubicación y configuración de la línea de sensado deben verificarse contra los planos de ingeniería, las instrucciones del fabricante del controlador y de la bomba, así como los criterios técnicos aplicables.</p>
         <p>No debe determinarse su ubicación mediante una regla genérica para todos los equipos. Es necesario revisar el modelo instalado, la configuración hidráulica y las especificaciones del fabricante.</p>
+        </div>
       </section>
 
       <section aria-labelledby="agentes-gaseosos">
+        <div class="banda__titulo">
         <h2 id="agentes-gaseosos">Sistemas de mitigación de incendios mediante agentes gaseosos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Algunas instalaciones tecnológicas requieren soluciones de supresión especializadas para proteger equipos y áreas críticas.</p>
         <p>Los data centers, sites, cuartos de servidores y determinadas instalaciones eléctricas pueden requerir una estrategia de mitigación distinta a la de un sistema convencional de rociadores.</p>
         <p>ID Industrial cuenta con experiencia en sistemas de mitigación de incendios a base de gases en el proyecto realizado para Samsung EA.</p>
@@ -273,40 +300,60 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce cómo diseñamos y construimos data centers',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="oficinas">
+        <div class="banda__titulo">
         <h2 id="oficinas">Protección contra incendios para oficinas corporativas en Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los edificios corporativos requieren soluciones coordinadas con su distribución arquitectónica, ocupación, instalaciones eléctricas, áreas comunes y cuartos técnicos.</p>
         <p>Una propuesta puede contemplar rociadores, hidrantes, detección, alarma, bombeo y adecuaciones de infraestructura, de acuerdo con el alcance del inmueble.</p>
         <h3>¿Qué incluye la cotización de un sistema contra incendios para oficinas corporativas?</h3>
         <p>La propuesta técnico-económica puede integrar levantamiento, ingeniería, selección de dispositivos, tuberías, rociadores, hidrantes, equipos de bombeo, detección, instalación y documentación.</p>
         <p>El precio depende del número de niveles, superficie, ocupación, distribución, infraestructura existente y requerimientos de protección.</p>
         <?php $cta('Cotizar sistema contra incendios para oficinas'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="hospitales">
+        <div class="banda__titulo">
         <h2 id="hospitales">Sistemas contra incendios para hospitales y centros médicos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los hospitales requieren proyectos que consideren la diversidad de áreas, ocupación, continuidad operativa, pacientes, personal y equipos especializados.</p>
         <p>La solución debe responder a las condiciones de cada zona y a los requerimientos técnicos y regulatorios correspondientes.</p>
         <?php /* CORRECCIÓN (Requisitos): decía «ID Industrial cuenta con experiencia en instalaciones para hospitales y edificios…», sin un proyecto de hospital que la respalde. */ ?>
         <p>ID Industrial desarrolla propuestas para hospitales y edificios, además de proyectos industriales y corporativos.</p>
+        </div>
       </section>
 
       <section aria-labelledby="universidades">
+        <div class="banda__titulo">
         <h2 id="universidades">Protección contra incendios para universidades y centros de investigación</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los edificios académicos y laboratorios pueden presentar riesgos distintos según sus actividades, equipos, materiales y ocupación.</p>
         <p>La ingeniería debe considerar aulas, laboratorios, áreas administrativas, almacenes y espacios técnicos para determinar los sistemas adecuados.</p>
+        </div>
       </section>
 
       <section aria-labelledby="almacenes">
+        <div class="banda__titulo">
         <h2 id="almacenes">Sistemas de protección para almacenes y centros de distribución</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En los almacenes, la altura de almacenamiento, los materiales, los empaques y la configuración de racks influyen en el diseño del sistema.</p>
         <p>La solución puede contemplar rociadores convencionales o ESFR cuando las condiciones técnicas lo permitan, además de redes hidráulicas y sistemas de detección.</p>
+        </div>
       </section>
 
       <section aria-labelledby="costo">
+        <div class="banda__titulo">
         <h2 id="costo">¿Cuánto cuesta un sistema contra incendios para una nave industrial en Querétaro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El costo de un sistema contra incendios depende de las dimensiones y características del inmueble, el riesgo, la mercancía almacenada, la infraestructura disponible y el alcance de ingeniería e instalación.</p>
         <p>Una cotización puede incluir, según las necesidades del proyecto:</p>
         <ul class="servicio-lista-columnas">
@@ -352,10 +399,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Alcance de instalación y documentación solicitada.</li>
         </ul>
         <?php $ctaEnlace('Comparte los planos de tu proyecto y solicita una propuesta técnica y económica'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="nom-002">
+        <div class="banda__titulo">
         <h2 id="nom-002">NOM-002-STPS-2010 y prevención de incendios en centros de trabajo</h2>
+        </div>
+        <div class="banda__cuerpo">
         <?php /* CORRECCIÓN (Requisitos): la norma lleva enlace al DOF. El texto no cambia; los dos simulacros al año en riesgo alto se revisaron contra el numeral 5.7. */ ?>
         <p>La <?php echo $externo($nom002, 'NOM-002-STPS-2010'); ?> establece condiciones de seguridad para la prevención y protección contra incendios en los centros de trabajo.</p>
         <p>Incluye disposiciones relacionadas con clasificación del riesgo, medidas preventivas, equipos de protección, planes de atención a emergencias, capacitación y simulacros.</p>
@@ -385,10 +436,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La capacitación debe considerar los equipos instalados, las conexiones, mangueras, válvulas, presiones, procedimientos internos y riesgos de operación.</p>
         <p>El personal debe conocer cuándo utilizar un hidrante, cómo activar el procedimiento correspondiente y en qué circunstancias debe priorizarse la evacuación y la intervención de servicios especializados.</p>
         <p>La instalación del sistema y la capacitación de brigadas son actividades distintas. Si se requiere capacitación con constancia, deben definirse el proveedor, instructor, contenido y alcance de esa contratación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="mantenimiento">
+        <div class="banda__titulo">
         <h2 id="mantenimiento">Inspección y mantenimiento de sistemas contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La confiabilidad de una instalación requiere actividades de inspección, pruebas y mantenimiento de acuerdo con los componentes instalados, especificaciones del fabricante y normas aplicables.</p>
         <p>En una instalación pueden requerirse revisiones de bombas, controladores, válvulas, tuberías, rociadores, hidrantes, dispositivos de alarma y sistemas de mitigación.</p>
         <p>La NFPA 25 es una referencia para inspección, prueba y mantenimiento de sistemas hidráulicos de protección contra incendios, cuando sea el criterio aplicable al proyecto.</p>
@@ -411,10 +466,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Seguimiento de mantenimiento mediante Bitácora ID, cuando corresponda.</li>
         </ul>
         <?php $ctaEnlace('Solicita una revisión técnica y documental de tu sistema'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="bitacora-id">
+        <div class="banda__titulo">
         <h2 id="bitacora-id">Trazabilidad de incidentes, falsas alarmas y mantenimiento mediante Bitácora ID</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La operación de un sistema contra incendios requiere conocer sus eventos, actividades de mantenimiento y condiciones de funcionamiento.</p>
         <p>Bitácora ID es una aplicación para iOS y Android desarrollada para facilitar el seguimiento de información relacionada con los sistemas instalados y apoyar a responsables de seguridad y brigadas de emergencia.</p>
         <h3>¿Qué información permite consultar Bitácora ID?</h3>
@@ -443,10 +502,14 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce Bitácora ID, la app de seguimiento de incidentes y mantenimiento',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="experiencia">
+        <div class="banda__titulo">
         <h2 id="experiencia">Experiencia técnica en instalaciones para empresas y organizaciones</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La capacidad de ejecución de ID Industrial se refleja en proyectos que abarcan infraestructura tecnológica, sistemas de seguridad, instalaciones especializadas y soluciones de ingeniería.</p>
         <p>Esta experiencia permite comprender la coordinación que requieren las instalaciones industriales y corporativas, donde participan áreas de ingeniería, construcción, mantenimiento, compras, TIC y Seguridad Industrial.</p>
         <div class="servicio-tipos">
@@ -483,10 +546,14 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>Documentación técnica de los trabajos realizados</h3>
         <p>Además de la instalación, ID Industrial contempla la actualización de planos y entrega de memorias técnicas conforme al alcance contratado.</p>
         <p>Esto permite que el cliente cuente con información del sistema ejecutado para su operación, mantenimiento y procesos de revisión.</p>
+        </div>
       </section>
 
       <section aria-labelledby="bajio">
+        <div class="banda__titulo">
         <h2 id="bajio">Instalación de sistemas contra incendios en parques industriales del Bajío</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La base operativa de ID Industrial se encuentra en Querétaro, Qro. Desde esta ubicación se evalúan proyectos industriales y corporativos en un radio aproximado de 100 km, sujeto a la ubicación y condiciones de ejecución.</p>
         <?php /* CORRECCIÓN (Requisitos): seis H3 de una línea cada uno; se juntan en una lista con el mismo texto. */ ?>
         <dl class="servicio-opciones">
@@ -499,26 +566,26 @@ include __DIR__ . '/../includes/navbar.php';
         </dl>
         <p>La atención de cada localidad se confirma según la ubicación precisa, características del inmueble, alcance de ingeniería y condiciones de ejecución.</p>
         <?php $ctaEnlace('Consulta la cobertura para tu proyecto industrial'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="cotizacion" class="servicio-cotiza">
+        <div class="banda__titulo">
         <h2 id="cotizacion">Cotiza tu sistema contra incendios en Querétaro y el Bajío</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>¿Estás construyendo una nave industrial, ampliando una planta productiva o desarrollando un edificio corporativo, hospital o data center?</p>
         <p>En ID Industrial podemos evaluar los requerimientos de protección y mitigación contra incendios de tu instalación y preparar una propuesta técnica y económica conforme al alcance del proyecto.</p>
         <p>Nuestra propuesta integra experiencia en instalaciones industriales y corporativas, cuadrillas con experiencia, documentación técnica y Bitácora ID para el seguimiento operativo de los sistemas compatibles.</p>
         <?php $cta('Cotizar proyecto industrial'); ?>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

@@ -16,7 +16,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -141,12 +140,6 @@ include __DIR__ . '/../includes/navbar.php';
       <h1>Sistemas de detección y alarma contra incendios en Querétaro</h1>
       <?php /* CORRECCIÓN (Requisitos): el H2 que sigue al H1 es un subtítulo; va como párrafo. */ ?>
       <p class="servicio-intro__lema">Ingeniería, instalación y monitoreo inteligente para naves industriales, hospitales y corporativos.</p>
-      <p>En ID Industrial desarrollamos proyectos de ingeniería e instalación de sistemas de detección y alarma contra incendios para plantas productivas, naves industriales, parques industriales, oficinas corporativas, hospitales, universidades, centros de investigación y desarrollos comerciales.</p>
-      <p>Integramos paneles de alarma, detectores de humo y temperatura, dispositivos de notificación y soluciones de detección por haz proyectado —PhotoBeams— de acuerdo con las características del inmueble y las especificaciones técnicas del proyecto.</p>
-      <?php /* CORRECCIÓN (Requisitos): «Trabajamos y estamos certificados con marcas…»: la certificación no está respaldada. */ ?>
-      <p>Trabajamos con marcas como Fire-Lite de Honeywell, HikFire de Hikvision y Hochiki, además de alternativas de equipos disponibles a través de nuestros principales proveedores: Syscom y ADISES.</p>
-      <p>Nuestra propuesta integra ingeniería, instalación mediante cuadrillas con experiencia, actualización de planos, memorias técnicas y Bitácora ID para el seguimiento operativo de los sistemas instalados.</p>
-      <p><strong>¿Tu empresa está construyendo, ampliando o adecuando una instalación en Querétaro?</strong> Solicita una propuesta técnica y económica para tu sistema de detección y alarma contra incendios.</p>
       <div class="servicio-intro__acciones">
         <?php /* CORRECCIÓN (Requisitos): el botón decía «Cotizar sistema contra incendios». */ ?>
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Cotizar sistema de detección y alarma contra incendios</a>
@@ -156,16 +149,38 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
   </section>
 
+  <div class="servicio-presentacion">
+    <div class="container servicio-presentacion__rejilla">
+      <div class="servicio-presentacion__texto">
+        <p>En ID Industrial desarrollamos proyectos de ingeniería e instalación de sistemas de detección y alarma contra incendios para plantas productivas, naves industriales, parques industriales, oficinas corporativas, hospitales, universidades, centros de investigación y desarrollos comerciales.</p>
+      </div>
+      <div class="servicio-presentacion__lado">
+        <p>Integramos paneles de alarma, detectores de humo y temperatura, dispositivos de notificación y soluciones de detección por haz proyectado —PhotoBeams— de acuerdo con las características del inmueble y las especificaciones técnicas del proyecto.</p>
+        <?php /* CORRECCIÓN (Requisitos): «Trabajamos y estamos certificados con marcas…»: la certificación no está respaldada. */ ?>
+        <p>Trabajamos con marcas como Fire-Lite de Honeywell, HikFire de Hikvision y Hochiki, además de alternativas de equipos disponibles a través de nuestros principales proveedores: Syscom y ADISES.</p>
+        <p>Nuestra propuesta integra ingeniería, instalación mediante cuadrillas con experiencia, actualización de planos, memorias técnicas y Bitácora ID para el seguimiento operativo de los sistemas instalados.</p>
+        <p><strong>¿Tu empresa está construyendo, ampliando o adecuando una instalación en Querétaro?</strong> Solicita una propuesta técnica y económica para tu sistema de detección y alarma contra incendios.</p>
+      </div>
+    </div>
+  </div>
+
 <?php ob_start(); ?>
       <section aria-labelledby="empresa">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (Requisitos): sin etiqueta en el PDF y decía «sistemas contra incendios». */ ?>
         <h2 id="empresa">Empresa instaladora de sistemas de detección y alarma contra incendios en Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p><strong>¿Qué empresa instala sistemas de detección y alarma contra incendios en Querétaro?</strong> ID Industrial desarrolla proyectos de ingeniería e instalación de sistemas de detección y alarma contra incendios para plantas productivas, naves industriales, hospitales, oficinas corporativas y otros inmuebles. Su propuesta integra equipos especializados, cuadrillas con experiencia, documentación técnica y Bitácora ID para el seguimiento de los sistemas instalados.</p>
         <?php $cta('Solicitar propuesta para mi instalación'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="marcas">
+        <div class="banda__titulo">
         <h2 id="marcas">Equipos y marcas para sistemas de detección de incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La selección de equipos es una decisión técnica y de compras: debe considerar la aplicación, compatibilidad entre componentes, arquitectura del sistema, disponibilidad de suministro, documentación del fabricante y necesidades de mantenimiento.</p>
         <p>En ID Industrial consideramos alternativas de marcas especializadas para desarrollar propuestas de detección y alarma contra incendios.</p>
         <h3>Fire-Lite de Honeywell — Paneles y sistemas de alarma contra incendios</h3>
@@ -190,10 +205,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Hochiki es una marca especializada en tecnología de detección y alarma contra incendios.</p>
         <p>Para cada proyecto se debe verificar la familia de productos, tecnología de detección, compatibilidad con el panel seleccionado y especificaciones de instalación.</p>
         <?php $ctaEnlace('Cotizar equipos Hochiki'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="photobeams">
+        <div class="banda__titulo">
         <h2 id="photobeams">PhotoBeams: Detectores de humo por haz proyectado para plantas industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los PhotoBeams, también conocidos como detectores de humo por haz proyectado, son dispositivos que permiten detectar la presencia de humo mediante la supervisión de un haz óptico entre un transmisor y un receptor, o mediante una unidad reflectora, según la tecnología del fabricante.</p>
         <p>Son una alternativa que debe evaluarse en instalaciones con grandes espacios interiores, techos elevados o condiciones arquitectónicas en las que la selección de detectores puntuales requiere un análisis específico.</p>
         <p>Para empresas transnacionales, gerencias de proyectos, responsables de Seguridad Industrial y áreas de TIC, la selección de estos dispositivos debe considerar tanto la cobertura de detección como la integración con el sistema general de alarma.</p>
@@ -239,11 +258,15 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $ctaEnlace('Cotizar PhotoBeams para planta industrial'); ?>
         <p><strong>¿Dónde cotizar detectores PhotoBeam para plantas industriales en Querétaro?</strong> ID Industrial recibe solicitudes para evaluar e integrar detectores de humo por haz proyectado en proyectos industriales. Para cotizar se requiere conocer la altura del inmueble, distancias de instalación, geometría del espacio, condiciones ambientales, modelo solicitado y compatibilidad con el panel de alarma contra incendios.</p>
         <?php $cta('Solicitar cotización de PhotoBeams'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="proyectos-corporativos">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (Requisitos, §3.3): decía «sistemas contra incendios». */ ?>
         <h2 id="proyectos-corporativos">Ingeniería e instalación de sistemas de detección y alarma contra incendios para proyectos corporativos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un proyecto de detección y alarma contra incendios debe responder a las condiciones reales de la instalación y a los requerimientos definidos por ingeniería, construcción, Seguridad Industrial, mantenimiento y TIC.</p>
         <p>En ID Industrial integramos la selección de equipos, instalación y documentación técnica para proyectos nuevos, ampliaciones y adecuaciones.</p>
         <h3>Servicios de ingeniería e instalación de ID Industrial Querétaro</h3>
@@ -257,20 +280,28 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Documentación de los trabajos realizados.</li>
           <li>Seguimiento de actividades relacionadas con mantenimiento mediante nuestra exclusiva app Bitácora ID (disponible para iOS y Android).</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="bajio">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (Requisitos, §3.3): decía «Instalación de Sistemas Contra Incendios…», con mayúsculas. */ ?>
         <h2 id="bajio">Instalación de sistemas de detección y alarma contra incendios en Querétaro y el Bajío</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Atendemos solicitudes de proyectos para instalaciones industriales, comerciales y corporativas en Querétaro y la región del Bajío.</p>
         <p>La disponibilidad para cada ubicación se confirma de acuerdo con el proyecto, su alcance y las condiciones de ejecución.</p>
         <h3>Empresa de instalación de alarmas contra incendios en el Bajío</h3>
         <p>ID Industrial recibe solicitudes de cotización para sistemas de detección y alarma contra incendios en Querétaro y la región del Bajío. La atención de cada proyecto se confirma según la ubicación, características del inmueble, alcance de instalación y requerimientos técnicos.</p>
+        </div>
       </section>
 
       <section aria-labelledby="tipos-de-inmueble">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (§3.3): en este H2 y en dos H3 decía «sistemas contra incendios». */ ?>
         <h2 id="tipos-de-inmueble">Sistemas de detección y alarma contra incendios para naves industriales, hospitales y corporativos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Desarrollamos propuestas de detección y alarma contra incendios para distintos tipos de inmuebles, considerando sus condiciones constructivas, áreas operativas y requerimientos de protección.</p>
         <div class="servicio-tipos">
           <section>
@@ -332,10 +363,14 @@ include __DIR__ . '/../includes/navbar.php';
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
           'ancla' => 'alarma-incendios',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="proveedores">
+        <div class="banda__titulo">
         <h2 id="proveedores">Nuestros principales proveedores: Syscom y ADISES</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Para el suministro de equipos y componentes de nuestros proyectos trabajamos principalmente con Syscom y ADISES.</p>
         <p>Estos proveedores complementan las alternativas de marcas y soluciones que podemos considerar para proyectos de detección y alarma contra incendios.</p>
         <h3>SYSCOM</h3>
@@ -355,11 +390,15 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Otras alternativas sujetas a especificación, compatibilidad y disponibilidad.</li>
         </ul>
         <p>La selección final debe considerar la arquitectura del sistema, compatibilidad entre dispositivos, documentación del fabricante y condiciones de suministro.</p>
+        </div>
       </section>
 
       <section aria-labelledby="bitacora-id">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (§3.3): decía «…de sistemas contra incendios». */ ?>
         <h2 id="bitacora-id">Bitácora ID para el seguimiento operativo de sistemas de detección y alarma contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La operación de un sistema de detección y alarma requiere visibilidad de sus eventos, incidentes y actividades de mantenimiento.</p>
         <p>Bitácora ID es nuestra aplicación para iOS y Android, desarrollada para proporcionar trazabilidad y seguimiento de información relacionada con los sistemas instalados.</p>
         <h3>Funcionalidades de Bitácora ID</h3>
@@ -383,11 +422,15 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce Bitácora ID, la app de seguimiento de incidentes y mantenimiento',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="documentacion">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (Requisitos): el H2 del PDF viene con mayúscula en cada palabra. */ ?>
         <h2 id="documentacion">Planos, memorias técnicas y documentación de instalaciones contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Para los responsables de compras, ingeniería, Seguridad Industrial y TIC, la documentación de cierre es parte importante de la evaluación y recepción de un proyecto.</p>
         <p>En ID Industrial contemplamos, de acuerdo con el alcance contratado:</p>
         <ul>
@@ -398,10 +441,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p><strong>¿Cuál es la documentación que debe entregar un proveedor al terminar de instalar un sistema de detección de incendios?</strong> Actualización de planos y la entrega de memorias técnicas de acuerdo con el alcance contratado. También debe de proporcionar documentación de los trabajos realizados y registros de mantenimiento mediante Bitácora ID, según las actividades y funcionalidades implementadas en el proyecto.</p>
         <p><strong>¿Qué proveedor tiene experiencia comprobable en la instalación de alarmas contra incendios para empresas en Querétaro?</strong> ID Industrial cuenta con experiencia en proyectos de sistemas de alarma contra incendios para Samsung EA, Daechang y Hansol Technics. En Samsung EA, el proyecto también contempló un sistema de mitigación de incendios a base de gases e instalación de photobeams. Esta experiencia forma parte de las capacidades que ID Industrial presenta a empresas que evalúan proveedores para nuevas instalaciones o adecuaciones.</p>
+        </div>
       </section>
 
       <section aria-labelledby="precio">
+        <div class="banda__titulo">
         <h2 id="precio">Cotización de detectores de humo, photobeams y sistemas de alarma contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El precio de un sistema depende de la tecnología, marca, modelo, cantidad de dispositivos, dimensiones del inmueble, condiciones de instalación y documentación requerida.</p>
         <p>Para preparar una propuesta técnica y económica solicitamos, de preferencia:</p>
         <ul>
@@ -432,24 +479,24 @@ include __DIR__ . '/../includes/navbar.php';
           <li><strong>Documentación técnica:</strong> actualización de planos y entrega de memorias técnicas.</li>
           <li><strong>Trazabilidad operativa:</strong> Bitácora ID para seguimiento de eventos y mantenimiento.</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="cotizacion" class="servicio-cotiza">
+        <div class="banda__titulo">
         <h2 id="cotizacion">Cotiza tu sistema de detección y alarma contra incendios en Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En ID Industrial podemos revisar los requerimientos de tu proyecto, evaluar alternativas de equipos y preparar una propuesta técnica y económica para la instalación de tu sistema de detección y alarma contra incendios.</p>
         <?php $cta('Cotizar sistema de detección y alarma contra incendios'); ?>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

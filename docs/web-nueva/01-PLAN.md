@@ -220,6 +220,30 @@ cada página.
   (necesita el hosting), Rich Results Test y PageSpeed (en línea), contraste y prueba en
   celular real, y las 301 y la 404 de Apache, que solo se prueban en el servidor.
 
+**Avance (22-dic-2026): el estilo del sitio anterior.** El cliente pidió que lo visual sea igual
+a lo publicado (puede cambiar el contenido, no cómo se presenta). Referencia: el respaldo del
+servidor (`respaldo_antes_SEO_GEO.zip`: inicio, cableado y aire acondicionado del 19-oct-2026) y
+la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
+
+- **Portada:** el carrusel (o una foto del sitio anterior en las páginas sin slides) a todo lo
+  ancho, con el velo oscuro y encima migas, H1, primer párrafo, botones y fecha. El resto de la
+  intro pasa a una franja clara de presentación a dos columnas.
+- **Cuerpo:** sin índice lateral (se borró `includes/indice.php`). Cada sección es una franja de
+  lado a lado, oscura y clara alternadas, con el H2 a la izquierda (fijo al bajar) y el cuerpo a
+  la derecha; listas en renglones con flecha; banners como tarjetas de servicio oscuras; tipos,
+  etapas y fichas en tarjetas; la cotización en la franja amarilla del cierre. Todo en el bloque
+  «Web nueva con el estilo del sitio anterior» al final de `styles.css` y su `.min`.
+- **Inicio:** las cinco imágenes del carrusel publicado, la etiqueta y el panel «Soluciones llave
+  en mano», la franja de indicadores (sin «20+ años» ni «6 especialidades»: QRO, MPC, 4.0 y DRO,
+  que dice el Word) y las tarjetas de clientes arriba, como estaban.
+- **Aire acondicionado:** vuelve la versión publicada el 19-oct (respaldo), con los mismos ajustes
+  técnicos de antes (migas, cotizar a Contacto, JSON-LD con `#org`, sin BreadcrumbList propio).
+- **`.htaccess`:** base, el del servidor (reglas de ZKTeco y Hikvision de `ID-Industrial/`,
+  destinos absolutos, reglas de `iot/` como están allá y el bloque de cPanel con PHP 7.4) más lo de
+  la web nueva: 404, las 301 con destino absoluto y el bloqueo de respaldos.
+- **PHP 7.4:** el servidor corre 7.4 (bloque de cPanel). Revisado con el tokenizador: ninguna
+  página pública usa sintaxis ni funciones de PHP 8 (`router.php` sí, pero solo es para local).
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.

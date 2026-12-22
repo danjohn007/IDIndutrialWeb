@@ -20,7 +20,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -60,6 +59,10 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
+  <div class="portada portada--foto" aria-hidden="true">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-hero-logicas.jpg" alt="" width="1920" height="500" fetchpriority="high" decoding="async">
+  </div>
+
   <section class="servicio-intro servicio-intro--sin-portada">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
@@ -75,15 +78,22 @@ include __DIR__ . '/../includes/navbar.php';
 
 <?php ob_start(); ?>
       <section aria-labelledby="que-es">
+        <div class="banda__titulo">
         <h2 id="que-es">Qué es Bitácora ID</h2>
+        </div>
+        <div class="banda__cuerpo">
         <?php /* De Inicio: el H2 de hoy («Cada proyecto puede continuar…») pasa a ser el primer párrafo. */ ?>
         <p>Cada proyecto puede continuar con soporte técnico mediante Bitácora ID. Al cierre o entrega de un proyecto, podemos habilitar un acceso de soporte para que tu equipo reporte necesidades técnicas, consulte avances y conserve el historial operativo en un solo lugar.</p>
         <?php /* Del PDF de Detección (Alarmas incendio). */ ?>
         <p>Bitácora ID es nuestra aplicación para iOS y Android, desarrollada para proporcionar trazabilidad y seguimiento de información relacionada con los sistemas instalados.</p>
+        </div>
       </section>
 
       <section aria-labelledby="solicitudes">
+        <div class="banda__titulo">
         <h2 id="solicitudes">Solicitudes, seguimiento e historial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <div class="servicio-tipos">
           <section>
             <h3>Solicitudes y reportes</h3>
@@ -98,10 +108,14 @@ include __DIR__ . '/../includes/navbar.php';
             <p>La bitácora concentra evidencias, cotizaciones, mantenimiento y acuerdos posteriores a la entrega.</p>
           </section>
         </div>
+        </div>
       </section>
 
       <section aria-labelledby="estados">
+        <div class="banda__titulo">
         <h2 id="estados">Cómo se atiende una solicitud</h2>
+        </div>
+        <div class="banda__cuerpo">
         <ol class="servicio-etapas servicio-etapas--rejilla">
           <li>
             <h3>01. Recibida</h3>
@@ -121,10 +135,14 @@ include __DIR__ . '/../includes/navbar.php';
           </li>
         </ol>
         <p>Reportes, evidencias, cotizaciones y mantenimientos posteriores quedan documentados para consulta.</p>
+        </div>
       </section>
 
       <section aria-labelledby="incendios">
+        <div class="banda__titulo">
         <h2 id="incendios">Bitácora ID para sistemas contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <?php /* Del PDF de Mitigación (Sistemas contraincendios). */ ?>
         <p>La operación de un sistema contra incendios requiere conocer sus eventos, actividades de mantenimiento y condiciones de funcionamiento.</p>
         <?php /* CORRECCIÓN: los PDF de Detección y de Mitigación traen casi la misma lista; va una sola. La notificación de emergencias usa la redacción de Mitigación. */ ?>
@@ -160,11 +178,15 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce nuestros sistemas contra incendios y de mitigación',
           'sizes' => $bannerSizes,
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="que-recibes">
+        <div class="banda__titulo">
         <?php /* Del Word de inicio, «Con Bitácora ID recibe:». CORRECCIÓN (Requisitos, punto 7): las promesas sin respaldo van suavizadas; cada una, en el doc de correcciones. */ ?>
         <h2 id="que-recibes">Qué recibes con Bitácora ID</h2>
+        </div>
+        <div class="banda__cuerpo">
         <ul>
           <li>Monitoreo en tiempo real, de acuerdo con los equipos, conectividad e integración de cada proyecto.</li>
           <li>Reportes, gráficas y tendencias de manera mensual.</li>
@@ -174,38 +196,46 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Apoyo para reducir la carga del personal en el monitoreo y mantenimiento preventivo de tu infraestructura en seguridad y TIC.</li>
           <li>Una bitácora digital que te apoya en tus procesos de calidad, certificaciones, gestión, mantenimiento y seguridad.</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="no-sustituye">
+        <div class="banda__titulo">
         <h2 id="no-sustituye">Lo que Bitácora ID no sustituye</h2>
+        </div>
+        <div class="banda__cuerpo">
         <?php /* Del PDF de Mitigación (Sistemas contraincendios). */ ?>
         <p>La organización de registros y actividades puede apoyar la preparación documental para procesos de revisión y gestión ante Protección Civil.</p>
         <p>Bitácora ID no sustituye dictámenes, inspecciones, pruebas, certificaciones ni decisiones de la autoridad competente. Tampoco garantiza por sí sola la obtención de un Vo.Bo.</p>
+        </div>
       </section>
 
       <section aria-labelledby="ya-eres-cliente">
+        <div class="banda__titulo">
         <h2 id="ya-eres-cliente">¿Ya eres cliente?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Si ya recibiste tus credenciales, entra para consultar proyectos, mantenimientos, solicitudes y cotizaciones.</p>
         <p class="servicio-cta"><a class="button button--primary" href="<?php echo htmlspecialchars($enlacePortal); ?>">Entrar al portal de clientes</a></p>
+        </div>
       </section>
 
       <section aria-labelledby="solicita-acceso" class="servicio-cotiza">
+        <div class="banda__titulo">
         <h2 id="solicita-acceso">Solicita acceso al soporte</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p class="servicio-cta"><a class="button button--primary" href="<?php echo htmlspecialchars($enlaceSoporte); ?>">Solicitar acceso al soporte</a></p>
         <?php /* El CTA del PDF de Mitigación. */ ?>
         <p class="servicio-cta-enlace"><a href="<?php echo htmlspecialchars($enlaceSoporte); ?>">Solicita una demostración de Bitácora ID</a></p>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

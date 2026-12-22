@@ -18,7 +18,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../../includes/datos.php';
 require_once __DIR__ . '/../../includes/paginas.php';
 require_once __DIR__ . '/../../includes/banner.php';
-require_once __DIR__ . '/../../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -97,26 +96,16 @@ include __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
+  <div class="portada portada--foto" aria-hidden="true">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-hero-cableado.jpg" alt="" width="1920" height="500" fetchpriority="high" decoding="async">
+  </div>
+
   <section class="servicio-intro servicio-intro--sin-portada">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
       <?php /* CORRECCIÓN (Requisitos): el H1 venía en mayúsculas. */ ?>
       <h1>Cableado estructurado en Querétaro</h1>
       <p>En ID Industrial desarrollamos proyectos de infraestructura tecnológica para empresas que requieren instalaciones profesionales de cableado estructurado, fibra óptica, voz y datos, CCTV, racks, sites y servidores.</p>
-      <p>Nuestra experiencia está orientada a entornos industriales y corporativos donde la conectividad forma parte de la operación: plantas de manufactura, naves industriales, hospitales, clínicas, universidades, centros de investigación, edificios corporativos y oficinas administrativas dentro de plantas industriales.</p>
-      <p>No abordamos el cableado como una instalación aislada de puntos de red. Consideramos su relación con la infraestructura del inmueble, los cuartos de comunicaciones, las rutas de canalización, la conectividad entre áreas, los sistemas de videovigilancia y las necesidades de crecimiento de la organización.</p>
-      <p>Nuestro alcance puede contemplar:</p>
-      <ul class="servicio-intro__lista">
-        <li>Diseño e instalación de cableado estructurado de voz y datos.</li>
-        <li>Instalación de cableado Cat5e, Cat6 y Cat6A, de acuerdo con las especificaciones del proyecto.</li>
-        <li>Instalación de fibra óptica y enlaces entre edificios.</li>
-        <li>Canalización y sistemas de soporte para cableado.</li>
-        <li>Venta e instalación de racks y gabinetes.</li>
-        <li>Diseño, equipamiento e instalación de sites.</li>
-        <li>Infraestructura de red para CCTV.</li>
-        <li>Cableado para puntos de acceso inalámbricos.</li>
-        <li>Infraestructura para servidores y cuartos de comunicaciones.</li>
-      </ul>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicita una cotización para tu proyecto industrial o corporativo</a>
         <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar cableado estructurado'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -125,9 +114,37 @@ include __DIR__ . '/../../includes/navbar.php';
     </div>
   </section>
 
+  <div class="servicio-presentacion">
+    <div class="container servicio-presentacion__rejilla">
+      <div class="servicio-presentacion__texto">
+        <p>Nuestra experiencia está orientada a entornos industriales y corporativos donde la conectividad forma parte de la operación: plantas de manufactura, naves industriales, hospitales, clínicas, universidades, centros de investigación, edificios corporativos y oficinas administrativas dentro de plantas industriales.</p>
+        <p>No abordamos el cableado como una instalación aislada de puntos de red. Consideramos su relación con la infraestructura del inmueble, los cuartos de comunicaciones, las rutas de canalización, la conectividad entre áreas, los sistemas de videovigilancia y las necesidades de crecimiento de la organización.</p>
+      </div>
+      <div class="servicio-presentacion__lado">
+        <div class="servicio-presentacion__tarjeta">
+          <p>Nuestro alcance puede contemplar:</p>
+          <ul class="servicio-intro__lista">
+          <li>Diseño e instalación de cableado estructurado de voz y datos.</li>
+          <li>Instalación de cableado Cat5e, Cat6 y Cat6A, de acuerdo con las especificaciones del proyecto.</li>
+          <li>Instalación de fibra óptica y enlaces entre edificios.</li>
+          <li>Canalización y sistemas de soporte para cableado.</li>
+          <li>Venta e instalación de racks y gabinetes.</li>
+          <li>Diseño, equipamiento e instalación de sites.</li>
+          <li>Infraestructura de red para CCTV.</li>
+          <li>Cableado para puntos de acceso inalámbricos.</li>
+          <li>Infraestructura para servidores y cuartos de comunicaciones.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <?php ob_start(); ?>
       <section aria-labelledby="voz-datos">
+        <div class="banda__titulo">
         <h2 id="voz-datos">Instalación de cableado estructurado de voz y datos para empresas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Desarrollamos instalaciones de cableado estructurado para conectar estaciones de trabajo, equipos de comunicación, impresoras, cámaras IP, puntos de acceso inalámbricos, servidores y dispositivos de red.</p>
         <p>La infraestructura se define de acuerdo con las necesidades operativas y tecnológicas de cada inmueble.</p>
         <p>Alcances que pueden integrarse al proyecto:</p>
@@ -159,10 +176,14 @@ include __DIR__ . '/../../includes/navbar.php';
           'enlace' => 'Conoce nuestros sistemas de CCTV para naves industriales',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="fibra-optica">
+        <div class="banda__titulo">
         <h2 id="fibra-optica">Instalación de fibra óptica para naves industriales y edificios corporativos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Diseñamos y ejecutamos infraestructura de fibra óptica para conectar cuartos de comunicaciones, edificios, plantas, campus y áreas operativas.</p>
         <p>La fibra óptica es un componente estratégico del backbone de red, particularmente cuando se requieren enlaces de mayor capacidad, distancias superiores a las admitidas por el cableado de cobre o separación de segmentos de infraestructura.</p>
         <p>Los proyectos pueden contemplar:</p>
@@ -180,10 +201,14 @@ include __DIR__ . '/../../includes/navbar.php';
         <p>La selección entre fibra monomodo y multimodo depende de distancia, velocidad, transceptores, presupuesto óptico, arquitectura de red y condiciones de instalación.</p>
         <p>Para enlaces entre edificios y recorridos exteriores se suele evaluar fibra monomodo con construcción apropiada para instalación exterior y canalización subterránea. Para enlaces internos de menor distancia puede evaluarse fibra multimodo, según los equipos y velocidades requeridas.</p>
         <?php $ctaEnlace('Solicita un levantamiento para tus enlaces de fibra óptica', $enlaceFibra); ?>
+        </div>
       </section>
 
       <section aria-labelledby="racks-sites">
+        <div class="banda__titulo">
         <h2 id="racks-sites">Venta e instalación de racks, sites y servidores</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La infraestructura de un site requiere una planeación que considere distribución de equipos, conectividad, cableado, energía, ventilación, accesibilidad y crecimiento.</p>
         <p>ID Industrial participa en proyectos de diseño, equipamiento e instalación de sites, además de infraestructura de cableado estructurado y servidores conforme al alcance contratado.</p>
         <p>Componentes que pueden integrarse:</p>
@@ -209,10 +234,14 @@ include __DIR__ . '/../../includes/navbar.php';
           'texto' => 'Sites, cuartos de servidores, energía y climatización.',
           'enlace' => 'Conoce cómo diseñamos y construimos data centers',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="naves-industriales">
+        <div class="banda__titulo">
         <h2 id="naves-industriales">Cableado estructurado para naves industriales y plantas de manufactura</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La infraestructura de comunicaciones de una planta industrial debe responder a las condiciones físicas y operativas del inmueble.</p>
         <p>Los proyectos pueden integrar cableado de voz y datos para:</p>
         <ul class="servicio-lista-columnas">
@@ -239,19 +268,27 @@ include __DIR__ . '/../../includes/navbar.php';
           'enlace' => 'Conoce nuestros sistemas de control de acceso empresarial',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="almacenes">
+        <div class="banda__titulo">
         <h2 id="almacenes">Infraestructura de red para almacenes industriales y operación logística</h2>
+        </div>
+        <div class="banda__cuerpo">
         <h3>¿Cómo tener WiFi continuo para los escáneres de los montacargas en una bodega?</h3>
         <p>Se requiere un diseño inalámbrico basado en las rutas reales de operación, cobertura, roaming y densidad de dispositivos.</p>
         <p>El levantamiento debe considerar altura de racks, materiales, interferencias, estructura metálica, ubicación de mercancía, velocidad de desplazamiento, cantidad de escáneres y aplicaciones utilizadas.</p>
         <p>La selección y ubicación de puntos de acceso debe validarse mediante un estudio de cobertura y pruebas de recorrido con los dispositivos reales de operación.</p>
         <?php $ctaEnlace('Solicita una evaluación de conectividad WiFi para tu almacén'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="hospitales">
+        <div class="banda__titulo">
         <h2 id="hospitales">Cableado estructurado para hospitales y clínicas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La infraestructura de red de un hospital requiere coordinación con las áreas de TI, ingeniería hospitalaria, instalaciones y operación.</p>
         <p>Los proyectos pueden contemplar:</p>
         <ul class="servicio-lista-columnas">
@@ -267,18 +304,26 @@ include __DIR__ . '/../../includes/navbar.php';
           <li>Racks y sites.</li>
         </ul>
         <p>La distribución debe responder a los requerimientos de conectividad, seguridad, disponibilidad y operación definidos por el área responsable de TI.</p>
+        </div>
       </section>
 
       <section aria-labelledby="hospitales-nuevos">
+        <div class="banda__titulo">
         <h2 id="hospitales-nuevos">Infraestructura de red para hospitales nuevos y proyectos de construcción</h2>
+        </div>
+        <div class="banda__cuerpo">
         <h3>¿Qué debe solicitarse al consultor de TI para un hospital nuevo?</h3>
         <p>El alcance de infraestructura debe definir planos de puntos de red, backbone de fibra óptica, racks, sites, cuartos de comunicaciones, cobertura WiFi, distribución de servicios, conectividad de sistemas y capacidad de crecimiento.</p>
         <p>También debe establecer categorías de cable, cantidades, rutas, canalizaciones, pruebas, identificación y documentación de entrega. La coordinación con ingeniería hospitalaria y las áreas de TI debe realizarse desde la etapa de proyecto ejecutivo.</p>
         <?php $ctaEnlace('Solicita un levantamiento de infraestructura para tu hospital o clínica'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="universidades">
+        <div class="banda__titulo">
         <h2 id="universidades">Cableado estructurado para universidades y centros de investigación</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los campus universitarios y centros de investigación requieren infraestructura capaz de conectar edificios, laboratorios, aulas, bibliotecas, oficinas y centros de cómputo.</p>
         <p>El alcance puede incluir:</p>
         <ul class="servicio-lista-columnas">
@@ -292,18 +337,26 @@ include __DIR__ . '/../../includes/navbar.php';
           <li>Cableado para CCTV.</li>
         </ul>
         <p>La arquitectura debe considerar la densidad de usuarios, distribución de edificios, aplicaciones y crecimiento de la institución.</p>
+        </div>
       </section>
 
       <section aria-labelledby="edificios-escolares">
+        <div class="banda__titulo">
         <h2 id="edificios-escolares">Cableado estructurado para edificios escolares y campus universitarios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <h3>¿Cat6, Cat6A o Cat7 para un edificio escolar nuevo?</h3>
         <p>La selección debe responder a las velocidades objetivo, distancias, equipos, aplicaciones, presupuesto y vida útil de la infraestructura.</p>
         <p>Cat6 puede cubrir numerosas aplicaciones de conectividad empresarial. Cat6A permite diseñar enlaces de cobre para 10 Gigabit Ethernet hasta 100 metros, bajo las condiciones y componentes correspondientes.</p>
         <p>Cat7 pertenece a una clasificación definida en normas ISO/IEC y no debe especificarse automáticamente como sustituto de Cat6A. Es necesario validar compatibilidad de conectores, componentes, equipos y estándar de diseño antes de incorporarlo a un proyecto.</p>
+        </div>
       </section>
 
       <section aria-labelledby="enlaces-fibra">
+        <div class="banda__titulo">
         <h2 id="enlaces-fibra">Canalización y enlaces de fibra óptica entre edificios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <h3>¿Qué fibra óptica se utiliza enterrada entre dos edificios de un campus?</h3>
         <p>Para un enlace exterior entre edificios se evalúa habitualmente fibra monomodo con construcción apropiada para instalación exterior y canalización subterránea.</p>
         <p>La especificación debe considerar cantidad de fibras, distancia, velocidad, transceptores, protección contra humedad, ductos, registros, radio de curvatura y condiciones del terreno.</p>
@@ -323,46 +376,70 @@ include __DIR__ . '/../../includes/navbar.php';
         <h3>¿Qué tamaño de tubería conduit se necesita para un enlace de fibra entre edificios?</h3>
         <p>El diámetro debe calcularse de acuerdo con el número de cables, diámetro exterior, porcentaje de ocupación, longitud, curvas, tensión máxima de jalado y radio de curvatura permitido por el fabricante.</p>
         <p>También deben considerarse registros, accesibilidad para mantenimiento y capacidad de crecimiento. No existe un diámetro universal aplicable a todos los enlaces.</p>
+        </div>
       </section>
 
       <section aria-labelledby="componentes">
+        <div class="banda__titulo">
         <h2 id="componentes">Componentes de canalización, cableado estructurado y conectividad empresarial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Para una instalación de cableado estructurado, la selección de materiales debe responder al diseño, las condiciones del inmueble, la categoría requerida, la capacidad de crecimiento y los estándares establecidos para el proyecto.</p>
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): decía «En la información de proveeduría compartida por ID Industrial destacan SYSCOM (https://www.syscom.mx), CHAROFIL y Panduit…»: es redacción interna. */ ?>
         <p>Trabajamos con <?php echo $externo($syscom, 'SYSCOM'); ?>, <?php echo $externo($charofil, 'CHAROFIL'); ?> y <?php echo $externo($panduit, 'Panduit'); ?>, además de <?php echo $externo($linkedpro, 'LinkedPRO'); ?> y otros proveedores de infraestructura.</p>
+        </div>
       </section>
 
       <section aria-labelledby="oficinas-corporativas">
+        <div class="banda__titulo">
         <h2 id="oficinas-corporativas">Cableado estructurado para edificios y oficinas corporativas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Instalamos infraestructura de voz y datos para edificios corporativos, oficinas administrativas y espacios empresariales.</p>
         <p>Los trabajos pueden contemplar puntos de red por estación, cableado para telefonía IP, racks de distribución, patch panels, fibra óptica entre pisos, cuartos de comunicaciones, infraestructura WiFi y cableado para CCTV.</p>
         <?php $ctaEnlace('Cotiza la infraestructura de red de tu nuevo edificio corporativo'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="oficinas-plantas">
+        <div class="banda__titulo">
         <h2 id="oficinas-plantas">Infraestructura de red para oficinas administrativas en plantas industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Las oficinas administrativas dentro de una planta necesitan conectividad para estaciones de trabajo, telefonía, impresoras, videoconferencias, servidores y dispositivos de red.</p>
         <p>La infraestructura debe coordinarse con el site principal y las áreas operativas, considerando distribución física, segmentación de red y necesidades de expansión.</p>
+        </div>
       </section>
 
       <section aria-labelledby="centros-comerciales">
+        <div class="banda__titulo">
         <h2 id="centros-comerciales">Cableado estructurado para centros comerciales y plazas en construcción</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los centros comerciales requieren infraestructura de comunicaciones para locales, oficinas administrativas, CCTV, puntos de venta, servicios, cuartos de comunicaciones y enlaces entre áreas.</p>
         <p>La ejecución desde la etapa de obra permite coordinar canalizaciones, rutas de cableado, distribución de racks, puntos de red y backbone de fibra óptica. También realizamos la migración de infraestructura tecnológica, mantenimiento a cuartos de servidores, minisplits, racks.</p>
+        </div>
       </section>
 
       <section aria-labelledby="arquitectura">
+        <div class="banda__titulo">
         <h2 id="arquitectura">Diseño de arquitectura de red para edificios nuevos y plantas industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <h3>¿Qué se necesita para mover el cuarto de servidores dentro del mismo edificio?</h3>
         <p>Una migración requiere inventario de equipos, identificación de conexiones, dependencias de red, energía, climatización, racks, enlaces de fibra y cobre, respaldos y ventanas de mantenimiento.</p>
         <p>Antes de ejecutar el movimiento deben documentarse los servicios críticos, los tiempos de interrupción aceptables, las rutas de conexión y las pruebas necesarias para validar la operación posterior.</p>
         <p>La reubicación debe planearse como un proyecto de infraestructura, no como un simple traslado de gabinetes y servidores.</p>
+        </div>
       </section>
 
       <section aria-labelledby="ingenieria-redes">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): las dos líneas venían en mayúsculas y sin etiqueta; la primera es antetítulo y la segunda, H2. */ ?>
         <p class="eyebrow">Soluciones técnicas para proyectos de alta complejidad</p>
         <h2 id="ingenieria-redes">Ingeniería de redes, fibra óptica y conectividad industrial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Una red empresarial no debe dimensionarse únicamente por la cantidad de salidas de datos. La arquitectura debe responder a la distribución del inmueble, las aplicaciones, el número de usuarios, los equipos conectados, la topología y el crecimiento esperado.</p>
         <p>En función del proyecto, se evalúan:</p>
         <ul class="servicio-lista-columnas">
@@ -383,10 +460,14 @@ include __DIR__ . '/../../includes/navbar.php';
         <h3>¿Todos los puntos de red deben llegar al cuarto de servidores o conviene instalar un switch por zona con fibra?</h3>
         <p>Depende de las dimensiones del inmueble, distancias, cantidad de puntos y arquitectura de red. En edificios industriales y corporativos puede utilizarse una arquitectura jerárquica con cuartos de telecomunicaciones por zona o nivel, conectados mediante fibra óptica al cuarto principal.</p>
         <p>Esta distribución permite organizar el cableado horizontal, controlar las distancias de cobre y facilitar la administración de la infraestructura. La ubicación de los cuartos debe considerar energía, climatización, seguridad y mantenimiento.</p>
+        </div>
       </section>
 
       <section aria-labelledby="diseno-sites">
+        <div class="banda__titulo">
         <h2 id="diseno-sites">Diseño de sites para edificios corporativos y plantas industriales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <h3>¿Cómo diseñar el site y la red para 110 puestos de trabajo?</h3>
         <p>El dimensionamiento debe partir del número de usuarios y dispositivos, servicios de red, impresoras, telefonía, WiFi, CCTV, servidores y crecimiento esperado.</p>
         <p>La ingeniería debe establecer cantidad de puntos, racks, patch panels, switches, puertos PoE cuando se requieran, enlaces de fibra, backbone, energía, climatización, espacio de crecimiento y segmentación de red.</p>
@@ -413,11 +494,15 @@ include __DIR__ . '/../../includes/navbar.php';
         </ul>
         <?php /* CORRECCIÓN: la dirección suelta al final del párrafo («…de cada proyecto. https://www.syscom.mx/») pasa a ser el enlace del nombre, arriba. */ ?>
         <p>La selección de marcas, modelos y referencias se establece en la propuesta técnica de cada proyecto.</p>
+        </div>
       </section>
 
       <section aria-labelledby="costo">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN: el H2 decía «…fibra óptica, sites, data centers Querétaro», sin «y» ni «en». */ ?>
         <h2 id="costo">Cotización de cableado estructurado, fibra óptica, sites y data centers en Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El costo de una instalación depende de las dimensiones del inmueble, cantidad de puntos, categoría de cable, longitud de recorridos, fibra óptica, canalización, racks, equipos y condiciones de ejecución.</p>
         <p>Para integrar una propuesta técnica y económica se requiere conocer:</p>
         <ul class="servicio-lista-columnas">
@@ -450,11 +535,15 @@ include __DIR__ . '/../../includes/navbar.php';
           <li>Garantías, exclusiones y condiciones comerciales.</li>
         </ol>
         <?php $cta('Solicita una cotización formal de cableado estructurado para tu proyecto'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="experiencia">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): venía sin etiqueta. */ ?>
         <h2 id="experiencia">Experiencia demostrable en infraestructura tecnológica para empresas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>ID Industrial cuenta con experiencia en proyectos donde el cableado estructurado forma parte de una infraestructura tecnológica más amplia.</p>
         <p>Nuestra participación en instalaciones empresariales contempla trabajos de cableado, CCTV, servidores, sites y sistemas complementarios, de acuerdo con el alcance de cada proyecto.</p>
         <h3>Empresas donde ID Industrial ha instalado cableado estructurado</h3>
@@ -485,10 +574,14 @@ include __DIR__ . '/../../includes/navbar.php';
         <p>De acuerdo con el alcance contratado, contemplamos actualización de planos y entrega de memorias técnicas del proyecto ejecutado.</p>
         <p>Estos documentos permiten identificar la infraestructura instalada y proporcionan información para futuras ampliaciones, mantenimiento y administración de las instalaciones.</p>
         <?php $ctaEnlace('Solicita referencias de proyectos y una propuesta técnica para tu empresa'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="cotizacion" class="servicio-cotiza">
+        <div class="banda__titulo">
         <h2 id="cotizacion">¿Estás construyendo una planta industrial, un hospital o un edificio corporativo?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La infraestructura de comunicaciones debe coordinarse desde la etapa de diseño y construcción para evitar modificaciones posteriores, recorridos improvisados y limitaciones de crecimiento.</p>
         <p>En ID Industrial desarrollamos proyectos de:</p>
         <ul class="servicio-lista-columnas">
@@ -503,18 +596,14 @@ include __DIR__ . '/../../includes/navbar.php';
           <li>Cableado para hospitales, universidades y corporativos.</li>
         </ul>
         <?php $cta('Solicita una cotización para tu proyecto industrial o corporativo'); ?>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

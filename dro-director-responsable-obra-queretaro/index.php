@@ -17,7 +17,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -91,6 +90,10 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
+  <div class="portada portada--foto" aria-hidden="true">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-industrial.jpg" alt="" width="1920" height="800" fetchpriority="high" decoding="async">
+  </div>
+
   <section class="servicio-intro servicio-intro--sin-portada">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
@@ -105,14 +108,21 @@ include __DIR__ . '/../includes/navbar.php';
 
 <?php ob_start(); ?>
       <section aria-labelledby="dro">
+        <div class="banda__titulo">
         <h2 id="dro">DRO Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Un director responsable de obra (DRO) es un profesional cuya intervención se relaciona con las responsabilidades técnicas y administrativas que establecen las disposiciones aplicables para una obra.</p>
         <p>Para seleccionar un DRO en Querétaro es importante verificar su registro, vigencia, atribuciones, experiencia y disponibilidad para asumir el alcance de responsabilidad correspondiente.</p>
+        </div>
       </section>
 
       <section aria-labelledby="quienes-somos">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): el bloque «Quiénes Somos — ID Industrial» venía sin etiqueta. */ ?>
         <h2 id="quienes-somos">Quiénes somos: ingeniería con solvencia técnica</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p><strong>Proyectos terminados y comprobables.</strong></p>
         <p>En ID Industrial diseñamos, ejecutamos y documentamos infraestructura industrial en Querétaro y el Bajío: cableado estructurado, fibra óptica, CCTV, control de accesos, detección de incendios, sistemas SCADA e IIoT industrial. Un solo proveedor, un solo responsable.</p>
         <?php /* CORRECCIÓN (CLAUDE.md y Requisitos): decía «20+ años de experiencia |6 especialidades | Cobertura Querétaro y Bajío»; «20+ años» no tiene respaldo. */ ?>
@@ -151,10 +161,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Documentación, capacitación y soporte.</li>
         </ol>
         <p>Después de la entrega, el proyecto continúa con soporte técnico vía Bitácora ID y app móvil exclusiva.</p>
+        </div>
       </section>
 
       <section aria-labelledby="ingenieria-civil">
+        <div class="banda__titulo">
         <h2 id="ingenieria-civil">Además contamos con servicios de ingeniería civil para proyectos industriales, comerciales y corporativos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Una construcción industrial requiere estudios previos, criterios estructurales, conocimiento del terreno y coordinación entre especialidades. Antes de iniciar una obra, es indispensable evaluar las condiciones del sitio, los requerimientos de diseño y las responsabilidades técnicas y administrativas del proyecto.</p>
         <p>ID Industrial integra servicios de ingeniería y construcción para empresas que desarrollan infraestructura en México.</p>
         <p>Nuestro alcance puede comprender:</p>
@@ -186,10 +200,14 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Solicitas recomendaciones de Directores Responsables de Obra (DRO)?</h3>
         <?php /* CORRECCIÓN: al párrafo le faltaba el punto final. */ ?>
         <p>Para contratar un Director Responsable de Obra se recomienda verificar su registro en el padrón correspondiente, vigencia, experiencia, atribuciones y antecedentes en proyectos similares. También conviene confirmar si el servicio incluye revisión de planos, visitas, supervisión, documentación y acompañamiento en trámites. En Querétaro, ID Industrial presenta como responsable técnico a Henoch Raso Ríos, registro R19-004 del padrón del Colegio de Ingenieros Civiles del Estado de Querétaro (CICQ).</p>
+        </div>
       </section>
 
       <section aria-labelledby="topografia">
+        <div class="banda__titulo">
         <h2 id="topografia">Levantamiento topográfico para proyectos de construcción</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El levantamiento topográfico permite conocer las características físicas y geométricas de un terreno antes de desarrollar un proyecto de construcción.</p>
         <p>Es una etapa importante para definir niveles, pendientes, superficies, colindancias y condiciones existentes que pueden influir en el diseño arquitectónico, estructural y de infraestructura.</p>
         <p>Para una nave industrial, centro comercial, universidad u oficinas corporativas, la información topográfica sirve como base para desarrollar planos, evaluar movimientos de tierra y coordinar el proyecto ejecutivo.</p>
@@ -206,10 +224,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <h3>¿Cuánto cuesta un levantamiento topográfico y un estudio de mecánica de suelo?</h3>
         <p>El costo de un levantamiento topográfico y un estudio de mecánica de suelos depende de la superficie del terreno, ubicación, accesibilidad, características físicas, número de sondeos, profundidad de exploración, pruebas de laboratorio y entregables solicitados. Son servicios distintos y deben cotizarse de acuerdo con sus respectivos alcances. Para obtener un precio confiable se requiere conocer la ubicación del predio, superficie, tipo de construcción proyectada y estudios disponibles. ID Industrial puede revisar el requerimiento y coordinar una cotización técnica.</p>
+        </div>
       </section>
 
       <section aria-labelledby="mecanica-suelos">
+        <div class="banda__titulo">
         <h2 id="mecanica-suelos">Mecánica de suelos en Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La mecánica de suelos permite conocer las propiedades y el comportamiento del terreno sobre el que se proyecta una construcción.</p>
         <p>Es un estudio fundamental para definir criterios de cimentación, evaluar la capacidad de soporte y anticipar condiciones que puedan afectar el comportamiento de la estructura.</p>
         <p>En proyectos industriales y comerciales, los resultados deben ser considerados por los responsables de diseño estructural y cimentaciones.</p>
@@ -228,10 +250,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <h3>¿Quién hace mecánica de suelos?</h3>
         <p>La mecánica de suelos la realizan profesionales y empresas especializadas en ingeniería geotécnica, mediante exploración del terreno, muestreo y pruebas de laboratorio. El estudio debe ser elaborado por personal competente y presentar resultados y recomendaciones aplicables al tipo de construcción proyectada. Para una nave industrial, centro comercial u oficinas, el estudio debe coordinarse con el ingeniero estructurista responsable del diseño de cimentación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="calculo-estructural">
+        <div class="banda__titulo">
         <h2 id="calculo-estructural">Cálculo estructural para naves industriales y edificios comerciales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El cálculo estructural permite determinar las dimensiones, características y capacidad de los elementos que conforman una construcción para responder a las cargas y condiciones de diseño.</p>
         <p>En una nave industrial, el análisis debe considerar el sistema estructural, claros, alturas, cargas permanentes, cargas de operación, equipos, viento, sismo y condiciones particulares del proyecto.</p>
         <p>Para centros comerciales, oficinas y edificios corporativos, el análisis estructural debe considerar la configuración arquitectónica, ocupación, uso, sistemas constructivos y normativa aplicable.</p>
@@ -261,10 +287,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>El costo de un estudio de mecánica de suelos y una memoria de cálculo estructural depende de dos alcances técnicos diferentes. La mecánica de suelos considera exploración, muestreo, pruebas y recomendaciones geotécnicas; la memoria estructural requiere información arquitectónica, cargas, sistema constructivo, materiales y criterios de diseño. Para cotizarlos se debe conocer el tipo de inmueble, superficie, ubicación, niveles, uso y documentación disponible. Ambos servicios deben coordinarse para que las recomendaciones geotécnicas sean compatibles con el diseño de cimentación.</p>
         <h3>¿Cuánto me costará hacer un estudio estructural?</h3>
         <p>El costo de un estudio estructural depende del tipo de inmueble, superficie, sistema constructivo, número de niveles, antigüedad, daños observados y alcance de la revisión. Una evaluación visual, una revisión de planos, un análisis estructural y un dictamen técnico no son necesariamente el mismo servicio. Para cotizar se requiere conocer el inmueble, su ubicación, uso, antecedentes y objetivo del estudio. Cuando se trata de una estructura existente, también puede requerirse levantamiento, inspección y revisión de documentación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="corresponsable">
+        <div class="banda__titulo">
         <h2 id="corresponsable">Corresponsable en seguridad estructural en Querétaro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El corresponsable en seguridad estructural participa en los asuntos técnicos que establecen las disposiciones aplicables para el tipo de obra y su ubicación.</p>
         <p>Su intervención puede ser necesaria en proyectos que requieren revisión especializada de seguridad estructural, de acuerdo con las características del inmueble y los requisitos de la autoridad competente.</p>
         <h3>Corresponsable seguridad estructural QRO</h3>
@@ -278,10 +308,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Responsabilidades profesionales y administrativas.</li>
         </ul>
         <p>La contratación debe realizarse de acuerdo con la regulación aplicable al municipio y al proyecto.</p>
+        </div>
       </section>
 
       <section aria-labelledby="constructora">
+        <div class="banda__titulo">
         <h2 id="constructora">Constructora industrial para proyectos empresariales en México</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La construcción industrial requiere experiencia en ejecución de obra civil, coordinación de especialidades y control de las condiciones del sitio.</p>
         <p>ID Industrial integra servicios para empresas que necesitan desarrollar infraestructura nueva, ampliar instalaciones o adecuar inmuebles para sus operaciones.</p>
         <p>Como empresa constructora industrial, el alcance de cada proyecto se define de acuerdo con las características del terreno, ingeniería disponible, programa de obra, especificaciones y requerimientos del cliente.</p>
@@ -314,10 +348,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>El precio de la estructura metálica de una nave industrial depende del peso total de acero, claros, altura, geometría, perfiles, conexiones, placas, fabricación, protección anticorrosiva, protección contra fuego, transporte y montaje. También influyen las cargas de diseño y las condiciones del sitio. Para obtener un presupuesto se necesita el proyecto estructural o, en su defecto, dimensiones, ubicación, uso y requerimientos de diseño. Cotizar únicamente por metro cuadrado sin definir el sistema estructural puede generar diferencias importantes entre propuestas.</p>
         <h3>¿Cuánto costaría una bodega para almacenamiento de 600 m²?</h3>
         <p>El costo de una bodega de almacenamiento de 600 m² depende de la ubicación, preparación del terreno, cimentación, estructura, altura libre, cubierta, piso, accesos, iluminación, instalaciones y condiciones de operación. También debe definirse si requiere andenes, rampas, oficinas, servicios o sistemas especiales. Para preparar una cotización se requiere conocer el terreno, dimensiones, uso, altura y nivel de equipamiento. El presupuesto debe desglosar los principales conceptos de obra y sus especificaciones.</p>
+        </div>
       </section>
 
       <section aria-labelledby="comercial-corporativo">
+        <div class="banda__titulo">
         <h2 id="comercial-corporativo">Construcción centro comercial y edificios corporativos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Los proyectos comerciales, educativos y corporativos requieren coordinación entre arquitectura, estructura, obra civil e instalaciones.</p>
         <p>Una empresa constructora industrial con experiencia en infraestructura debe evaluar las condiciones del inmueble, el uso previsto, los requerimientos de seguridad y las necesidades de operación.</p>
         <h3>Construcción de centros comerciales</h3>
@@ -341,10 +379,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La <span lang="en">industrial warehouse construction</span> requiere una planificación integral de terreno, cimentación, estructura, pisos, cubierta, accesos y servicios.</p>
         <p>En proyectos industriales, los requerimientos operativos pueden incluir circulación de vehículos, almacenamiento, maquinaria, cargas concentradas, áreas de producción y futuras ampliaciones.</p>
         <p>El diseño y la construcción deben responder a las especificaciones de operación y a las condiciones reales del predio.</p>
+        </div>
       </section>
 
       <section aria-labelledby="obra-civil-tecnologia">
+        <div class="banda__titulo">
         <h2 id="obra-civil-tecnologia">Obra civil e infraestructura tecnológica: una solución coordinada</h2>
+        </div>
+        <div class="banda__cuerpo">
         <?php /* CORRECCIÓN: decía «Los servicios de ingeniería civil y construcción, robustecen…», con coma entre sujeto y verbo y sin punto final. */ ?>
         <p>Los servicios de ingeniería civil y construcción robustecen las soluciones de ingeniería que ID Industrial ofrece a sus clientes.</p>
         <p>La coordinación de obra civil e instalaciones tecnológicas desde las etapas de planeación ayuda a definir canalizaciones, espacios, rutas, acometidas y necesidades de infraestructura antes de ejecutar los trabajos, abatiendo costos y optimizando tiempos de entrega con memorias estructurales, técnicas y arquitectónicas actualizadas o completas.</p>
@@ -405,10 +447,14 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce nuestros sistemas CCTV para plantas industriales',
           'sizes' => $bannerSizes,
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="expansion" class="servicio-cotiza">
+        <div class="banda__titulo">
         <h2 id="expansion">Ingeniería, construcción e integración para proyectos de expansión empresarial</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Cuando una empresa trasnacional amplía sus operaciones en México, necesita proveedores capaces de comprender los requerimientos técnicos y coordinar diferentes especialidades.</p>
         <p>ID Industrial integra servicios de ingeniería, obra civil e infraestructura tecnológica para proyectos empresariales (<span lang="en">Design &amp; Build</span>).</p>
         <p>Ventajas de una coordinación multidisciplinaria:</p>
@@ -424,18 +470,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>El objetivo es que el cliente tenga claridad sobre los servicios requeridos, las responsabilidades profesionales y los entregables antes de iniciar la ejecución.</p>
         <?php $cta($ctaTexto); ?>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 

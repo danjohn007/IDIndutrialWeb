@@ -14,7 +14,6 @@ $actualizado = ['2026-12-15', '15 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
-require_once __DIR__ . '/../includes/indice.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -142,25 +141,6 @@ include __DIR__ . '/../includes/navbar.php';
       <?php /* CORRECCIÓN (Requisitos): el H1 del PDF viene en mayúsculas sostenidas. */ ?>
       <h1>Instalación de sistemas de control de acceso biométrico en Querétaro</h1>
       <p>En ID Industrial diseñamos e instalamos soluciones de control de acceso para naves industriales, plantas de manufactura, edificios corporativos, hospitales, universidades, centros de investigación, oficinas y desarrollos comerciales.</p>
-      <p>Implementamos infraestructura de seguridad para empresas que necesitan administrar el ingreso de colaboradores, visitantes y proveedores, restringir áreas críticas y mejorar la trazabilidad de sus operaciones.</p>
-      <p>Nuestros proyectos pueden contemplar:</p>
-      <ul class="servicio-intro__lista">
-        <li>Lectores de reconocimiento facial.</li>
-        <li>Biometría y detección de vida, según el modelo.</li>
-        <li>Lectores de huella digital y otras tecnologías biométricas.</li>
-        <li>Credenciales RFID.</li>
-        <li>Credenciales móviles BLE o NFC, cuando la plataforma sea compatible.</li>
-        <li>Torniquetes peatonales.</li>
-        <li>Puertas y cerraduras electromagnéticas.</li>
-        <li>Controladoras y software de administración.</li>
-        <li>Integración con CCTV.</li>
-        <li>Cableado estructurado y canalización.</li>
-        <li>Infraestructura de red y servidores.</li>
-        <li>Integración con sistemas de RH, nómina y directorios corporativos, previa validación técnica.</li>
-      </ul>
-      <p>Nuestro objetivo es que el control de acceso forme parte de la infraestructura tecnológica de tu empresa y no sea un conjunto de dispositivos aislados.</p>
-      <p>ID Industrial tiene su base en Querétaro, Qro., y puede evaluar proyectos en el Bajío de acuerdo con la ubicación, alcance y condiciones de instalación.</p>
-      <p><strong>¿Qué empresa instala sistemas de control de acceso para naves industriales en Querétaro?</strong> Diseñamos e instalamos sistemas de control de acceso empresarial para naves industriales, plantas de manufactura, edificios corporativos, hospitales y oficinas. Sus proyectos pueden integrar biometría, reconocimiento facial, tarjetas RFID, torniquetes, CCTV, cableado estructurado e infraestructura tecnológica, de acuerdo con los requerimientos del cliente.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicita una evaluación técnica de tu proyecto</a>
         <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema de control de acceso'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -169,9 +149,42 @@ include __DIR__ . '/../includes/navbar.php';
     </div>
   </section>
 
+  <div class="servicio-presentacion">
+    <div class="container servicio-presentacion__rejilla">
+      <div class="servicio-presentacion__texto">
+        <p>Implementamos infraestructura de seguridad para empresas que necesitan administrar el ingreso de colaboradores, visitantes y proveedores, restringir áreas críticas y mejorar la trazabilidad de sus operaciones.</p>
+      </div>
+      <div class="servicio-presentacion__lado">
+        <div class="servicio-presentacion__tarjeta">
+          <p>Nuestros proyectos pueden contemplar:</p>
+          <ul class="servicio-intro__lista">
+          <li>Lectores de reconocimiento facial.</li>
+          <li>Biometría y detección de vida, según el modelo.</li>
+          <li>Lectores de huella digital y otras tecnologías biométricas.</li>
+          <li>Credenciales RFID.</li>
+          <li>Credenciales móviles BLE o NFC, cuando la plataforma sea compatible.</li>
+          <li>Torniquetes peatonales.</li>
+          <li>Puertas y cerraduras electromagnéticas.</li>
+          <li>Controladoras y software de administración.</li>
+          <li>Integración con CCTV.</li>
+          <li>Cableado estructurado y canalización.</li>
+          <li>Infraestructura de red y servidores.</li>
+          <li>Integración con sistemas de RH, nómina y directorios corporativos, previa validación técnica.</li>
+          </ul>
+        </div>
+        <p>Nuestro objetivo es que el control de acceso forme parte de la infraestructura tecnológica de tu empresa y no sea un conjunto de dispositivos aislados.</p>
+        <p>ID Industrial tiene su base en Querétaro, Qro., y puede evaluar proyectos en el Bajío de acuerdo con la ubicación, alcance y condiciones de instalación.</p>
+        <p><strong>¿Qué empresa instala sistemas de control de acceso para naves industriales en Querétaro?</strong> Diseñamos e instalamos sistemas de control de acceso empresarial para naves industriales, plantas de manufactura, edificios corporativos, hospitales y oficinas. Sus proyectos pueden integrar biometría, reconocimiento facial, tarjetas RFID, torniquetes, CCTV, cableado estructurado e infraestructura tecnológica, de acuerdo con los requerimientos del cliente.</p>
+      </div>
+    </div>
+  </div>
+
 <?php ob_start(); ?>
       <section aria-labelledby="tecnologia">
+        <div class="banda__titulo">
         <h2 id="tecnologia">¿Qué tecnología de control de acceso necesita una empresa industrial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La selección depende del número de colaboradores, puertas, turnos, visitantes, áreas restringidas, políticas de seguridad y requerimientos de integración.</p>
         <?php /* CORRECCIÓN (Requisitos): «En el documento de referencia se contemplan las siguientes marcas…» es texto interno. */ ?>
         <p>Trabajamos con estas marcas y familias tecnológicas:</p>
@@ -204,10 +217,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Podemos considerar en un mismo proyecto control de acceso, CCTV, cableado estructurado, fibra óptica, registro electrónico de nómina, canalización, servidores y sistemas complementarios, según el alcance contratado.</li>
           <li>Conocemos la importancia de coordinar instalaciones con responsables de seguridad, mantenimiento, TIC, RH, compras y Project Managers.</li>
         </ol>
+        </div>
       </section>
 
       <section aria-labelledby="naves-industriales">
+        <div class="banda__titulo">
         <h2 id="naves-industriales">Control de acceso para naves industriales y plantas de manufactura</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Las plantas industriales necesitan administrar el acceso de colaboradores, contratistas, visitantes, proveedores y personal externo.</p>
         <p>Una solución puede contemplar:</p>
         <ul>
@@ -223,10 +240,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Accesos de proveedores y contratistas.</li>
         </ul>
         <p>El diseño debe considerar los flujos de personas, cambios de turno, cantidad de puertas, horarios y políticas internas.</p>
+        </div>
       </section>
 
       <section aria-labelledby="tier">
+        <div class="banda__titulo">
         <h2 id="tier">Control de acceso para empresas Tier 1, Tier 2 y cadenas de suministro</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Las empresas proveedoras de la industria automotriz, electrónica, aeroespacial y manufacturera deben administrar el ingreso de personal y terceros con trazabilidad.</p>
         <p>El control de acceso puede contribuir a:</p>
         <ul>
@@ -242,10 +263,14 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Cómo evitar que un colaborador registre la entrada por otro?</h3>
         <p>Se puede reducir el riesgo mediante reconocimiento facial, biometría con detección de vida, credenciales personales y políticas de validación. Para evitar que una persona permita el ingreso de otra detrás de ella, se requieren controles físicos y lógicos adicionales, como torniquetes, anti-passback o sistemas de esclusa.</p>
         <p>La efectividad depende del diseño, la configuración y los procedimientos de operación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="corporativos-en-construccion">
+        <div class="banda__titulo">
         <h2 id="corporativos-en-construccion">Control de acceso para corporativos en construcción</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Integrar el control de acceso desde la etapa de obra permite planear canalizaciones, cableado, alimentación, ubicación de lectores, puertas, torniquetes, controladoras, cuartos de comunicaciones y conectividad.</p>
         <p>Esta planeación facilita la coordinación con arquitectura, instalaciones eléctricas, seguridad, CCTV y sistemas contra incendios.</p>
         <?php $cta('Agenda un levantamiento técnico para tu corporativo en construcción'); ?>
@@ -254,12 +279,17 @@ include __DIR__ . '/../includes/navbar.php';
           'titulo' => 'Cableado estructurado en Querétaro',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado y fibra óptica',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="oficinas-corporativas">
+        <div class="banda__titulo">
         <h2 id="oficinas-corporativas">Control de acceso para oficinas corporativas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Diseñamos soluciones para recepciones, accesos de colaboradores, salas de juntas, áreas administrativas, estacionamientos, archivos y espacios restringidos.</p>
         <p>La arquitectura puede incluir credenciales, biometría, puertas electrónicas, gestión de visitantes y reportes administrativos.</p>
+        </div>
       </section>
 
       <div class="servicio-tipos">
@@ -280,7 +310,10 @@ include __DIR__ . '/../includes/navbar.php';
       </div>
 
       <section aria-labelledby="tailgating">
+        <div class="banda__titulo">
         <h2 id="tailgating">¿Cómo evitar el tailgating en una nave industrial con alta rotación de personal?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El tailgating ocurre cuando una persona aprovecha la apertura de una puerta o torniquete para ingresar detrás de otra persona autorizada sin realizar su propia validación.</p>
         <p>Para reducir este riesgo se pueden combinar:</p>
         <ul>
@@ -308,10 +341,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La detección de vida puede ayudar a identificar intentos de suplantación mediante fotografías, videos u otros medios de presentación, según la tecnología del dispositivo.</p>
         <p>No debe asumirse que todos los lectores faciales incluyen esta función ni que todos ofrecen el mismo nivel de protección. Se debe solicitar evidencia de la capacidad del modelo y realizar pruebas en las condiciones reales del sitio.</p>
         <p><strong>¿Qué sistema evita que una persona registre por otra en el cambio de turno?</strong> Una combinación de reconocimiento facial con detección de vida, credenciales individuales, torniquetes de control individual y anti-passback puede reducir la suplantación y el ingreso no autorizado. Para instalaciones de alta seguridad también pueden evaluarse esclusas o mantraps. El diseño debe dimensionarse para evitar filas y mantener la continuidad de los turnos.</p>
+        </div>
       </section>
 
       <section aria-labelledby="cctv">
+        <div class="banda__titulo">
         <h2 id="cctv">Control de acceso integrado con CCTV para empresas</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La integración entre control de acceso y videovigilancia permite relacionar eventos de entrada y salida con evidencia visual.</p>
         <p>Una arquitectura correctamente diseñada puede facilitar:</p>
         <ul>
@@ -351,10 +388,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p><strong>ONVIF</strong> es un conjunto de perfiles y especificaciones de interoperabilidad para productos de seguridad física basados en IP. Su compatibilidad debe verificarse para el uso concreto; no garantiza por sí sola la integración completa de eventos de control de acceso con video.</p>
         <p><strong>OSDP</strong> es un protocolo de comunicación entre lectores y controladoras de acceso. Puede aportar comunicación supervisada y cifrada cuando los dispositivos y la configuración admiten las funciones correspondientes.</p>
         <p><strong>API</strong> permite que plataformas intercambien información. Se deben documentar endpoints, autenticación, permisos, eventos, límites, manejo de errores y soporte.</p>
+        </div>
       </section>
 
       <section aria-labelledby="alarma-incendios">
+        <div class="banda__titulo">
         <h2 id="alarma-incendios">Integración de control de acceso con sistemas de alarma contra incendios</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El diseño debe contemplar qué sucede con las puertas cuando se activa una alarma de incendio.</p>
         <p>La respuesta depende del tipo de puerta, cerradura, sistema de alarma, estrategia de evacuación, normativa aplicable y diseño de seguridad humana.</p>
         <p>En determinados escenarios, las puertas deben liberar el paso para permitir la evacuación. No todas las puertas deben configurarse igual: algunas pueden requerir liberación automática, desbloqueo por señal supervisada o mecanismos específicos de salida.</p>
@@ -372,10 +413,14 @@ include __DIR__ . '/../includes/navbar.php';
           'enlace' => 'Conoce nuestros sistemas de detección y alarma contra incendios',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
+        </div>
       </section>
 
       <section aria-labelledby="recursos-humanos">
+        <div class="banda__titulo">
         <h2 id="recursos-humanos">Control de acceso conectado con recursos humanos y nómina</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>En empresas con alta rotación, múltiples turnos y crecimiento de plantilla, el control de acceso debe considerar los procesos de alta, modificación y baja de colaboradores.</p>
         <p>La integración con plataformas de RH puede ayudar a reducir tareas manuales y mantener consistentes los permisos.</p>
         <p>Dependiendo de la plataforma y el alcance, se pueden evaluar:</p>
@@ -422,10 +467,14 @@ include __DIR__ . '/../includes/navbar.php';
         </ol>
         <p><strong>¿Cómo evitar que un exempleado conserve acceso después de su baja?</strong> El proceso debe conectar la baja del colaborador en RH con la revocación de sus credenciales y permisos de acceso. El proyecto debe definir un identificador único, evento de baja, tiempo máximo de revocación, registro de auditoría y pruebas de sincronización. La revocación debe validarse tanto en el sistema de acceso como en las credenciales físicas o móviles aplicables.</p>
         <?php $cta('Solicita una evaluación de integración con RH y sistemas corporativos'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="multisede">
+        <div class="banda__titulo">
         <h2 id="multisede">Sistemas de control de acceso para empresas con varias plantas y sucursales</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Las empresas en expansión necesitan administrar diferentes ubicaciones sin perder visibilidad sobre los accesos.</p>
         <p>Una arquitectura multisede puede considerar:</p>
         <ul>
@@ -460,10 +509,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Depende de la operación, conectividad, políticas de ciberseguridad y necesidades de administración.</p>
         <p>Una arquitectura local puede ofrecer control dentro de la red del cliente. Una solución en nube puede facilitar la administración de varias ubicaciones, siempre que se evalúen conectividad, disponibilidad, privacidad y costos recurrentes.</p>
         <p>También existen arquitecturas híbridas.</p>
+        </div>
       </section>
 
       <section aria-labelledby="sin-internet">
+        <div class="banda__titulo">
         <h2 id="sin-internet">¿El control de acceso sigue funcionando si se cae internet o el servidor?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Depende de la arquitectura. Algunas controladoras pueden almacenar credenciales y reglas localmente, por lo que continúan validando accesos durante una interrupción de comunicación con el servidor.</p>
         <p>Sin embargo, las funciones centralizadas, sincronización, reportes y administración remota pueden verse afectadas.</p>
         <p>Antes de contratar, solicita una prueba de funcionamiento sin internet y sin conexión con el servidor central.</p>
@@ -486,10 +539,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Políticas de usuarios y credenciales.</li>
         </ul>
         <p>La arquitectura debe revisarse con el área de TIC y ciberseguridad del cliente.</p>
+        </div>
       </section>
 
       <section aria-labelledby="credenciales">
+        <div class="banda__titulo">
         <h2 id="credenciales">¿Qué conviene más: tarjeta RFID, credencial móvil BLE/NFC o reconocimiento facial?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>No existe una única tecnología adecuada para todos los accesos.</p>
         <dl class="servicio-opciones">
           <div>
@@ -529,10 +586,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Integraciones.</li>
           <li>Historial de auditoría.</li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="costo">
+        <div class="banda__titulo">
         <h2 id="costo">¿Cuánto cuesta instalar un sistema de control de acceso empresarial en Querétaro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>El costo depende del número de puertas, lectores, torniquetes, controladoras, tipo de credencial, software, licencias, cableado, canalización, infraestructura eléctrica, configuración e integración.</p>
         <p>Un proyecto con reconocimiento facial, detección de vida, torniquetes anti seguimiento, integración con CCTV y conexión con RH tiene requerimientos distintos a una instalación básica con tarjetas.</p>
         <p>Por ello, ID Industrial debe preparar la propuesta a partir de un levantamiento y alcance técnico.</p>
@@ -569,10 +630,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Debe incluir marcas, modelos, cantidades, licencias, actividades, instalación, configuración, enrolamiento, capacitación, pruebas, documentación, garantías, mantenimiento, tiempos, exclusiones y referencias de proyectos comparables.</p>
         <p>También debe especificar las condiciones de facturación con CFDI y los términos de soporte aplicables.</p>
         <?php $cta('Solicita una cotización formal para tu proyecto de control de acceso'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="soporte">
+        <div class="banda__titulo">
         <h2 id="soporte">¿Qué soporte debe ofrecer una empresa de control de acceso en Querétaro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>Para una empresa industrial, una falla en un lector o controladora puede afectar los cambios de turno, accesos de proveedores y operación cotidiana.</p>
         <p>Antes de contratar, conviene solicitar:</p>
         <ul>
@@ -590,11 +655,15 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>No es recomendable aceptar una promesa genérica de soporte inmediato. Los tiempos deben quedar por escrito y relacionarse con el tipo de incidencia y cobertura contratada.</p>
         <p><strong>¿Qué debe garantizar un proveedor de control de acceso cuando falla un lector?</strong> La propuesta debe especificar el canal de atención, tiempo de respuesta, procedimiento de diagnóstico, disponibilidad de repuestos, posibilidad de equipo sustituto y condiciones de garantía. También debe establecer un procedimiento temporal para mantener el acceso seguro durante la reparación.</p>
+        </div>
       </section>
 
       <section aria-labelledby="experiencia">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN: la lista de clientes no tiene encabezado en el PDF (00-QUE-PIDEN §3.2). */ ?>
         <h2 id="experiencia">Empresas donde hemos instalado control de accesos</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>ID Industrial ha participado en la instalación de controles de acceso en las siguientes empresas:</p>
         <ul class="servicio-fichas">
           <?php foreach ($clientes as [$cliente, $servicios]): ?>
@@ -611,16 +680,24 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Estos proyectos muestran experiencia en distintos componentes de infraestructura y seguridad empresarial. Los alcances deben presentarse individualmente, sin atribuir a cada empresa servicios que no se realizaron en sus instalaciones.</p>
         <p>Para evaluar un proyecto nuevo se recomienda solicitar referencias de alcance comparable, documentación disponible y descripción de los trabajos realizados.</p>
         <?php $cta('Solicita una evaluación para ampliar tus instalaciones o abrir una nueva sucursal'); ?>
+        </div>
       </section>
 
       <section aria-labelledby="llave-en-mano">
+        <div class="banda__titulo">
         <h2 id="llave-en-mano">¿Qué proveedor entrega control de acceso llave en mano para oficinas corporativas en Querétaro?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>ID Industrial puede evaluar proyectos integrales de control de acceso e infraestructura tecnológica para oficinas y corporativos. El alcance llave en mano debe especificar ingeniería, suministro, instalación, configuración, pruebas, capacitación y documentación, con un responsable definido.</p>
+        </div>
       </section>
 
       <section aria-labelledby="cotizacion" class="servicio-cotiza">
+        <div class="banda__titulo">
         <?php /* CORRECCIÓN (Requisitos): el H2 del PDF viene en mayúsculas sostenidas. */ ?>
         <h2 id="cotizacion">¿Estás construyendo una planta, ampliando una sucursal o modernizando tus accesos?</h2>
+        </div>
+        <div class="banda__cuerpo">
         <p>La seguridad de una empresa requiere más que lectores y tarjetas. Necesita una infraestructura que permita administrar identidades, restringir áreas, coordinar turnos, documentar eventos y mantener la continuidad operativa.</p>
         <p>En ID Industrial evaluamos proyectos de control de acceso empresarial para:</p>
         <ul class="servicio-lista-columnas">
@@ -648,18 +725,14 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Fecha estimada de puesta en marcha.</li>
         </ul>
         <p class="servicio-firma"><strong>ID Industrial</strong><br>Ingeniería, instalación e infraestructura tecnológica para empresas.<br>Querétaro, Qro.</p>
+        </div>
       </section>
 <?php $articulo = ob_get_clean(); ?>
 
   <div class="servicio-cuerpo">
-    <div class="container servicio-cuerpo__rejilla">
-      <aside class="servicio-cuerpo__lado">
-        <?php idindustrial_indice($articulo); ?>
-      </aside>
-      <article class="servicio-articulo">
+    <article class="servicio-articulo servicio-bandas">
 <?php echo $articulo; ?>
-      </article>
-    </div>
+    </article>
   </div>
 </main>
 
