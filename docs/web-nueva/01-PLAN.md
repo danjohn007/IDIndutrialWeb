@@ -183,6 +183,14 @@ cada página.
   los campos del PDF de Contacto.
 - Al confirmar el envío se dispara `generate_lead` en el `dataLayer`.
 - GTM se prende cuando el cliente dé las cuentas.
+- Avance (22-dic-2026): hecho. Contenedor `GTM-TPCSHB7Z` en `includes/datos.php`; dentro de GTM
+  (versión 2, «GA4 y conversiones») la etiqueta de Google de la propiedad GA4 `G-T3Z9T30JQR`,
+  `generate_lead` con el parámetro `servicio` y `click_phone`, `click_whatsapp` y `click_email`.
+  En GA4: `generate_lead` como evento clave, retención de 14 meses, dimensión `Servicio` y vínculo
+  con Search Console. Probado en vivo. Search Console: dominio verificado por TXT, sitemap enviado
+  e indexación pedida para las 14 páginas (Términos, un día después por la cuota). Bing queda en
+  espera de que el cliente lo pida. Las URL `.php` viejas responden 409 a Google por la protección
+  de HostGator (no se arregla con código): se pidió a los dueños del hosting que lo vean con soporte.
 
 ### Paso 5. Cierre
 
