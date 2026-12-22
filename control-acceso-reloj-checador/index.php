@@ -76,8 +76,8 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <div class="portada portada--foto" aria-hidden="true">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/service-control-acceso.jpg" alt="" width="1920" height="800" fetchpriority="high" decoding="async">
+  <div class="portada portada--foto">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/service-control-acceso.jpg" alt="Control de accesos: colaborador registra su huella en un lector biométrico" width="1920" height="800" fetchpriority="high" decoding="async">
   </div>
 
   <section class="servicio-intro servicio-intro--sin-portada">

@@ -60,8 +60,8 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <div class="portada portada--foto" aria-hidden="true">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-hero-cctv.jpg" alt="" width="1920" height="500" fetchpriority="high" decoding="async">
+  <div class="portada portada--foto">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-hero-cctv.jpg" alt="Sistemas CCTV: cámara de seguridad industrial sobre un fondo de circuitos" width="1920" height="500" fetchpriority="high" decoding="async">
   </div>
 
   <section class="servicio-intro servicio-intro--sin-portada">

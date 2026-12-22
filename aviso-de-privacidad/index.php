@@ -21,10 +21,10 @@ include __DIR__ . '/../includes/navbar.php';
 
 <main class="service-page legal-page" id="inicio">
   <section class="service-hero service-hero--compact section-dark">
-    <div class="service-hero__media" aria-hidden="true">
+    <div class="service-hero__media">
       <picture>
         <source srcset="<?php echo htmlspecialchars($basePath . $heroDesktopImage); ?>" media="(min-width: 900px)">
-        <img src="<?php echo htmlspecialchars($basePath . $heroMobileImage); ?>" alt="" width="820" height="342" fetchpriority="high" decoding="async">
+        <img src="<?php echo htmlspecialchars($basePath . $heroMobileImage); ?>" alt="Infraestructura industrial de ID Industrial en Querétaro" width="820" height="342" fetchpriority="high" decoding="async">
       </picture>
     </div>
     <div class="service-hero__overlay" aria-hidden="true"></div>

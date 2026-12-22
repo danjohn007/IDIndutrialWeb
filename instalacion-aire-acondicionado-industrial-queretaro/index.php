@@ -161,10 +161,10 @@ include __DIR__ . '/../includes/navbar.php';
 
 <main class="service-page hvac-premium-page" id="inicio">
   <section class="service-hero section-dark">
-    <div class="service-hero__media" aria-hidden="true">
+    <div class="service-hero__media">
       <picture>
         <source srcset="<?php echo htmlspecialchars($basePath . $heroDesktopImage); ?>" media="(min-width: 900px)">
-        <img src="<?php echo htmlspecialchars($basePath . $heroMobileImage); ?>" alt="" width="1920" height="500" fetchpriority="high" decoding="async">
+        <img src="<?php echo htmlspecialchars($basePath . $heroMobileImage); ?>" alt="Técnico con casco revisa una unidad de aire acondicionado industrial en una azotea" width="1920" height="500" fetchpriority="high" decoding="async">
       </picture>
     </div>
     <div class="service-hero__overlay" aria-hidden="true"></div>

@@ -68,8 +68,8 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <div class="portada portada--foto" aria-hidden="true">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-servidores.jpg" alt="" width="1920" height="800" fetchpriority="high" decoding="async">
+  <div class="portada portada--foto">
+    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-servidores.jpg" alt="Pasillo de racks de servidores en una nave industrial, con técnicos recorriéndolo" width="1920" height="800" fetchpriority="high" decoding="async">
   </div>
 
   <section class="servicio-intro servicio-intro--sin-portada">
