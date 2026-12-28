@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/datos.php';
 require_once __DIR__ . '/paginas.php';
-$datos = idindustrial_datos();
+$contacto = idindustrial_contacto($paginaActual ?? null);
 $assetBase = $basePath ?? '';
 $currentPath = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '', '/');
 $clientPortalHref = $assetBase . 'crm/portal';
@@ -61,7 +61,7 @@ function idindustrial_menu_enlace(string $clave, string $base, string $currentPa
 
       <div class="nav-menu__contact">
         <span>Atención directa</span>
-        <strong><?php echo htmlspecialchars($datos['telefonos'][0]['texto']); ?></strong>
+        <strong><?php echo htmlspecialchars($contacto['telefonos'][0]['texto']); ?></strong>
       </div>
     </div>
     <a class="nav-cta nav-client-login" href="<?php echo htmlspecialchars($clientPortalHref); ?>" aria-label="Iniciar sesión en el portal de clientes">

@@ -6754,3 +6754,275 @@ main.servicio > .portada--titulos::after {
     text-align: left;
   }
 }
+
+/* Página de servicio con una sola imagen de portada (includes/portada.php): sin controles, el
+   título baja a su lugar. */
+.portada--titulos.portada--fija::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 12, 0.9) 0%, rgba(7, 9, 12, 0.6) 46%, rgba(7, 9, 12, 0.14) 88%),
+    linear-gradient(0deg, rgba(7, 9, 12, 0.92), rgba(7, 9, 12, 0) 58%);
+}
+
+.portada--fija .portada__titulo {
+  bottom: clamp(24px, 4vw, 48px);
+  z-index: 2;
+  margin: 0;
+}
+
+/* Con imagen, el título no se queda fijo: al bajar se asomaba detrás de ella. */
+.servicio-bandas > section:has(> .banda__foto) > .banda__titulo {
+  position: static;
+}
+
+/* Imagen propia dentro de una sección: ocupa las dos columnas, con una esquina cortada y una
+   escuadra amarilla. La segunda de la página va al revés. */
+.servicio-bandas .banda__foto {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 0 18px 18px;
+}
+
+.servicio-bandas .banda__foto::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  height: 46%;
+  border: solid var(--acento);
+  border-width: 0 0 4px 4px;
+}
+
+.servicio-bandas .banda__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  /* 10 px menos a la derecha: varias fotos del cliente traen una orilla negra. */
+  clip-path: polygon(0 0, calc(100% - 100px) 0, calc(100% - 10px) 90px, calc(100% - 10px) 100%, 0 100%);
+}
+
+.servicio-bandas .banda__foto figcaption {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  max-width: min(460px, 80%);
+  padding: 16px 24px 16px 20px;
+  border-left: 4px solid var(--acento);
+  background: rgba(11, 15, 19, 0.9);
+  color: #fff;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto {
+  padding: 0 18px 18px 0;
+}
+
+.servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto::before {
+  right: 0;
+  left: auto;
+  border-width: 0 4px 4px 0;
+}
+
+.servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto img {
+  clip-path: polygon(90px 0, calc(100% - 10px) 0, calc(100% - 10px) 100%, 0 100%, 0 90px);
+}
+
+.servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto figcaption {
+  left: 0;
+}
+
+/* Banner grande hacia otra página (includes/enlaces.php). Todo el banner lleva al enlace. */
+.servicio-bandas > .enlace-franja {
+  margin: 0;
+  overflow: hidden;
+}
+
+.enlace-franja__marco {
+  position: relative;
+  container-type: inline-size;
+}
+
+.enlace-franja picture {
+  display: block;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: #0b0f13;
+}
+
+.enlace-franja img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s ease;
+}
+
+.enlace-franja--derecha,
+.enlace-franja--izquierda {
+  padding: clamp(44px, 5vw, 84px) 0;
+}
+
+.enlace-franja--derecha .enlace-franja__marco {
+  margin-left: max(24px, calc((100% - 1200px) / 2));
+}
+
+.enlace-franja--izquierda .enlace-franja__marco {
+  margin-right: max(24px, calc((100% - 1200px) / 2));
+}
+
+.enlace-franja--derecha picture {
+  border-radius: 34px 0 0 0;
+}
+
+.enlace-franja--izquierda picture {
+  border-radius: 0 0 34px 0;
+}
+
+.enlace-franja--derecha .enlace-franja__marco::before,
+.enlace-franja--izquierda .enlace-franja__marco::before {
+  content: "";
+  position: absolute;
+  width: 42%;
+  height: 60%;
+  background: var(--acento);
+}
+
+.enlace-franja--derecha .enlace-franja__marco::before {
+  bottom: -14px;
+  left: -14px;
+}
+
+.enlace-franja--izquierda .enlace-franja__marco::before {
+  top: -14px;
+  right: -14px;
+}
+
+.enlace-franja__boton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: #141414;
+  font-size: clamp(13px, 1.3cqi, 17px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.enlace-franja__boton span {
+  position: absolute;
+  bottom: 9%;
+  left: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 20px;
+  background: var(--acento);
+  transition: background 0.25s ease;
+}
+
+.enlace-franja--texto-der .enlace-franja__boton span {
+  left: 67.2%;
+}
+
+.enlace-franja__boton span::after {
+  content: "→";
+  font-size: 1.2em;
+  transition: transform 0.25s ease;
+}
+
+.enlace-franja__boton:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: -8px;
+}
+
+.enlace-franja__marco:hover img {
+  transform: scale(1.025);
+}
+
+.enlace-franja__marco:hover .enlace-franja__boton span {
+  background: #fff;
+}
+
+.enlace-franja__marco:hover .enlace-franja__boton span::after {
+  transform: translateX(5px);
+}
+
+@media (max-width: 900px) {
+  .enlace-franja__marco {
+    padding-bottom: 58px;
+  }
+
+  .enlace-franja__boton {
+    font-size: 16px;
+  }
+
+  .enlace-franja__boton span,
+  .enlace-franja--texto-der .enlace-franja__boton span {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 14px 20px;
+  }
+
+  .enlace-franja--derecha picture,
+  .enlace-franja--izquierda picture {
+    border-radius: 0;
+  }
+
+  .servicio-bandas .banda__foto,
+  .servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto {
+    padding: 0;
+  }
+
+  .servicio-bandas .banda__foto::before {
+    display: none;
+  }
+
+  .servicio-bandas .banda__foto img,
+  .servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto img {
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+  }
+
+  .servicio-bandas .banda__foto--quemado img {
+    aspect-ratio: 4 / 3;
+    object-position: 82% center;
+  }
+
+  .servicio-bandas .banda__foto figcaption,
+  .servicio-bandas section:has(> .banda__foto) ~ section > .banda__foto figcaption {
+    position: static;
+    max-width: none;
+    padding: 14px 16px;
+  }
+}
+
+/* En estas el texto ya viene en la imagen: el pie solo se ve en celular. */
+@media (min-width: 900.02px) {
+  .banda__foto--quemado figcaption {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enlace-franja img,
+  .enlace-franja__boton span,
+  .enlace-franja__boton span::after {
+    transition: none;
+  }
+
+  .enlace-franja__marco:hover img {
+    transform: none;
+  }
+}

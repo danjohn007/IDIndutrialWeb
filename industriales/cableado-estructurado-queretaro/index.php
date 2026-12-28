@@ -6,6 +6,7 @@
 $basePath = '../../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/industriales/cableado-estructurado-queretaro/';
+$paginaActual = 'cableado'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN (00-QUE-PIDEN §3.2): el title del PDF no trae la marca y dice «IDF's». A la
 // description le faltaba la «y» antes del último elemento.
@@ -16,9 +17,10 @@ $actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 require_once __DIR__ . '/../../includes/datos.php';
 require_once __DIR__ . '/../../includes/paginas.php';
 require_once __DIR__ . '/../../includes/banner.php';
+require_once __DIR__ . '/../../includes/enlaces.php';
 require_once __DIR__ . '/../../includes/portada.php';
 
-// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// Imágenes propias (la primera es la portada): los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
 // industrial.docx». CORRECCIÓN: los títulos en mayúsculas van en minúsculas.
 $slides = [
   ['imagen' => 'assets/img/instalacion-cableado-voz-datos-empresas.webp', 'titulo' => 'Infraestructura de voz y datos', 'alt' => 'Técnico con guantes conecta cables de red en un panel de parcheo'],
@@ -103,7 +105,7 @@ include __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <?php idindustrial_portada($slides, 'Imágenes de cableado estructurado y sites', $basePath); ?>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -113,7 +115,7 @@ include __DIR__ . '/../../includes/navbar.php';
       <p>En ID Industrial desarrollamos proyectos de infraestructura tecnológica para empresas que requieren instalaciones profesionales de cableado estructurado, fibra óptica, voz y datos, CCTV, racks, sites y servidores.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicita una cotización para tu proyecto industrial o corporativo</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar cableado estructurado'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar cableado estructurado'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -171,6 +173,7 @@ include __DIR__ . '/../../includes/navbar.php';
         <p>El diseño debe considerar cantidad de cámaras, resolución, tasa de cuadros, bitrate, distancias, topología, capacidad de los enlaces y crecimiento previsto.</p>
         <?php $ctaEnlace('Solicita una propuesta de cableado estructurado y CCTV para tu instalación'); ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'cctv',
           'imagen' => 'assets/img/sistema-cctv-naves-industriales-queretaro.webp',
           'ancho' => 1920,
@@ -234,6 +237,7 @@ include __DIR__ . '/../../includes/navbar.php';
         <?php $ctaEnlace('Cotiza el diseño, equipamiento e instalación de tu site'); ?>
         <?php /* Sale solo cuando exista la página de Data Center (paginas.php no le da 'mientras'). */ ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'data-center',
           'imagen' => 'assets/img/data-center-racks-servidores-queretaro.webp',
           'ancho' => 1552,
@@ -245,7 +249,10 @@ include __DIR__ . '/../../includes/navbar.php';
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
 
       <section aria-labelledby="naves-industriales">
         <div class="banda__titulo">
@@ -268,6 +275,7 @@ include __DIR__ . '/../../includes/navbar.php';
         </ul>
         <p>La ingeniería debe considerar distancias, canalizaciones, interferencia electromagnética, condiciones ambientales, rutas de cableado, separación de servicios y crecimiento de la operación.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'control-accesos',
           'imagen' => 'assets/img/control-acceso-tarjeta-rfid-nave-industrial.webp',
           'ancho' => 1920,
@@ -328,6 +336,8 @@ include __DIR__ . '/../../includes/navbar.php';
         <?php $ctaEnlace('Solicita un levantamiento de infraestructura para tu hospital o clínica'); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
 
       <section aria-labelledby="universidades">
         <div class="banda__titulo">
@@ -400,6 +410,8 @@ include __DIR__ . '/../../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
+
       <section aria-labelledby="oficinas-corporativas">
         <div class="banda__titulo">
         <h2 id="oficinas-corporativas">Cableado estructurado para edificios y oficinas corporativas</h2>
@@ -442,6 +454,8 @@ include __DIR__ . '/../../includes/navbar.php';
         <p>La reubicación debe planearse como un proyecto de infraestructura, no como un simple traslado de gabinetes y servidores.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="ingenieria-redes">
         <div class="banda__titulo">
@@ -505,6 +519,7 @@ include __DIR__ . '/../../includes/navbar.php';
         <?php /* CORRECCIÓN: la dirección suelta al final del párrafo («…de cada proyecto. https://www.syscom.mx/») pasa a ser el enlace del nombre, arriba. */ ?>
         <p>La selección de marcas, modelos y referencias se establece en la propuesta técnica de cada proyecto.</p>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
 
       <section aria-labelledby="costo">

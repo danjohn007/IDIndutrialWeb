@@ -8,6 +8,7 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/design-build-data-center-queretaro/';
+$paginaActual = 'contacto'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN (Requisitos): el title del PDF no trae la marca; va la alternativa de 00-QUE-PIDEN §3.2.
 $title = 'Design & Build de data centers en Querétaro | ID Industrial';
@@ -17,6 +18,7 @@ $actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 require_once __DIR__ . '/../includes/cotizacion.php';
 
@@ -26,7 +28,7 @@ $valor = $formulario['datos'];
 $errores = $formulario['errores'];
 $estado = $formulario['estado'];
 
-// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// Imágenes propias (la primera es la portada): los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
 // industrial.docx».
 $slides = [
   ['imagen' => 'assets/img/design-build-data-centers-queretaro.webp', 'titulo' => 'Ingeniería y cuadrillas para integración tecnológica', 'alt' => 'Cuadrilla con casco en una nave industrial: dos ingenieros revisan una tableta mientras otros instalan canalización y equipo en un rack'],
@@ -93,7 +95,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <?php idindustrial_portada($slides, 'Imágenes de ingeniería para data centers', $basePath); ?>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -102,7 +104,7 @@ include __DIR__ . '/../includes/navbar.php';
       <h1>Design build data centers Querétaro</h1>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Cotizar proyecto Data Center</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero información sobre un proyecto de data center'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero información sobre un proyecto de data center'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -144,6 +146,8 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $cta('Solicita una evaluación del alcance de tu proyecto'); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
 
       <section aria-labelledby="diseno">
         <div class="banda__titulo">
@@ -251,6 +255,7 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Actualización de planos conforme a obra.</li>
         </ul>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
 
       <section aria-labelledby="costo-cableado">
@@ -266,6 +271,8 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $ctaEnlace('Solicita un levantamiento y cotización de cableado estructurado', idindustrial_enlace_cotizar($basePath, 'cableado')); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
 
       <section aria-labelledby="enfriamiento">
         <div class="banda__titulo">
@@ -361,6 +368,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p>ID Industrial puede revisar los requerimientos de infraestructura y el alcance de integración del proyecto. Cualquier declaración de certificación Tier III debe sustentarse en la evaluación y certificación correspondiente, no únicamente en la instalación de equipos redundantes.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
 
       <section aria-labelledby="epc">
         <div class="banda__titulo">
@@ -535,6 +544,7 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
         <?php $ctaEnlace('Solicita una reunión para revisar el commissioning o la migración de tu infraestructura'); ?>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
 
       <section aria-labelledby="mantenimiento">
@@ -559,6 +569,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Los trabajos sobre sistemas eléctricos, UPS, generadores, enfriamiento y supresión deben ser ejecutados por personal competente y conforme a los procedimientos de seguridad y mantenimiento correspondientes.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="costo">
         <div class="banda__titulo">
@@ -602,10 +614,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Diseño de alcance, instalación e infraestructura de conectividad para redes empresariales, racks y cuartos de servidores, de acuerdo con el proyecto.</p>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
-          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
-          'ancho' => 1552,
-          'alto' => 404,
-          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
+          'imagen' => 'assets/img/banner-cableado-panel-de-parcheo-queretaro.webp',
+          'ancho' => 1920,
+          'alto' => 640,
+          'alt' => 'Cableado estructurado: cables de red conectados a un panel de parcheo',
           'titulo' => 'Cableado estructurado',
           'texto' => 'Voz y datos, fibra óptica, racks, sites y servidores.',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado',
@@ -616,10 +628,10 @@ include __DIR__ . '/../includes/navbar.php';
         <?php idindustrial_banner([
           'pagina' => 'contraincendios',
           'ancla' => 'agentes-gaseosos',
-          'imagen' => 'assets/img/sistema-mitigacion-incendios-gases-subestacion-electrica.webp',
+          'imagen' => 'assets/img/banner-mitigacion-de-incendios-queretaro.webp',
           'ancho' => 1920,
-          'alto' => 500,
-          'alt' => 'Mitigación de incendios por gases para data centers y subestaciones eléctricas: transformadores de una subestación',
+          'alto' => 640,
+          'alt' => 'Mitigación de incendios: cilindros de agente limpio con sus válvulas y manómetros',
           'titulo' => 'Mitigación de incendios por agentes gaseosos',
           'enlace' => 'Conoce nuestros sistemas contra incendios y de mitigación',
           'sizes' => $bannerSizes,
@@ -628,10 +640,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Instalación e integración de sistemas de detección y alarma contra incendios.</p>
         <?php idindustrial_banner([
           'pagina' => 'alarmas',
-          'imagen' => 'assets/img/detector-humo-deteccion-incendios-nave-industrial.webp',
+          'imagen' => 'assets/img/banner-panel-alarma-contra-incendios-queretaro.webp',
           'ancho' => 1920,
-          'alto' => 500,
-          'alt' => 'Que la alarma suene antes de que sea tarde: detector de humo en el techo de una nave industrial',
+          'alto' => 640,
+          'alt' => 'Alarma contra incendios: panel de control montado en muro, con dos zonas señaladas',
           'titulo' => 'Detección de incendios',
           'enlace' => 'Conoce nuestros sistemas de detección y alarma contra incendios',
           'sizes' => $bannerSizes,
@@ -640,10 +652,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Instalación, revisión y reparación de sistemas de control de accesos para administrar el ingreso a instalaciones y áreas restringidas.</p>
         <?php idindustrial_banner([
           'pagina' => 'control-accesos',
-          'imagen' => 'assets/img/control-acceso-reconocimiento-facial-empresas.webp',
+          'imagen' => 'assets/img/banner-control-de-accesos-torniquetes-queretaro.webp',
           'ancho' => 1920,
-          'alto' => 500,
-          'alt' => 'El acceso de tu empresa bajo control: recepción con torniquetes y terminal de reconocimiento facial',
+          'alto' => 640,
+          'alt' => 'Control de accesos: fila de torniquetes con lector en la entrada de una empresa',
           'titulo' => 'Control de acceso empresarial',
           'enlace' => 'Conoce nuestros sistemas de control de acceso biométrico',
           'sizes' => $bannerSizes,
@@ -652,10 +664,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Instalación e integración de videovigilancia para supervisión y seguridad de instalaciones.</p>
         <?php idindustrial_banner([
           'pagina' => 'cctv',
-          'imagen' => 'assets/img/cctv-ia-parques-industriales-queretaro.webp',
+          'imagen' => 'assets/img/banner-cctv-industrial-queretaro.webp',
           'ancho' => 1920,
-          'alto' => 500,
-          'alt' => 'Ingeniería CCTV e IA para parques y plantas industriales: cámara con analítica vigila el acceso de una planta',
+          'alto' => 640,
+          'alt' => 'CCTV industrial: tres cámaras domo instaladas en la estructura de una nave',
           'titulo' => 'Ingeniería CCTV e IA',
           'enlace' => 'Conoce nuestros sistemas CCTV para plantas industriales',
           'sizes' => $bannerSizes,
@@ -700,14 +712,14 @@ include __DIR__ . '/../includes/navbar.php';
             <div>
               <dt>Teléfono</dt>
               <dd>
-                <?php foreach ($datos['telefonos'] as $i => $telefono): ?>
+                <?php foreach (idindustrial_contacto($paginaActual)['telefonos'] as $i => $telefono): ?>
                   <?php echo $i ? '<br>' : ''; ?><a href="tel:<?php echo htmlspecialchars($telefono['tel']); ?>"><?php echo htmlspecialchars($telefono['texto']); ?></a>
                 <?php endforeach; ?>
               </dd>
             </div>
             <div>
               <dt>WhatsApp</dt>
-              <dd><a href="https://wa.me/<?php echo htmlspecialchars($datos['whatsapp']); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($datos['telefonos'][0]['texto']); ?></a></dd>
+              <dd><a href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['telefonos'][0]['texto']); ?></a></dd>
             </div>
             <div>
               <dt>Correo</dt>

@@ -8,7 +8,8 @@ function idindustrial_datos(): array
     'nombre' => 'ID Industrial',
     'url' => 'https://idindustrial.com.mx/',
 
-    // Los dos se usan (00-QUE-PIDEN §0). El primero es el principal y también es el WhatsApp.
+    // Los generales: Inicio, los avisos legales y las páginas sin asesor. Las demás páginas usan
+    // idindustrial_contacto(). El primero es el principal y también es el WhatsApp.
     'telefonos' => [
       ['texto' => '+52 442 598 6318', 'tel' => '+524425986318'],
       ['texto' => '+52 442 219 8567', 'tel' => '+524422198567'],
@@ -47,6 +48,48 @@ function idindustrial_datos(): array
     // cliente dé las cuentas (01-PLAN, paso 4). En el sitio de prueba va uno de pruebas.
     'gtm' => 'GTM-TPCSHB7Z',
   ];
+}
+
+// Quién atiende cada número. Las claves son de uso interno: nunca se imprimen en el sitio.
+// Un asesor en null es un número que falta: su página usa los generales mientras llega.
+function idindustrial_asesores(): array
+{
+  return [
+    'dan' => ['texto' => '+52 442 598 6318', 'tel' => '+524425986318'],
+    'andres' => ['texto' => '+52 442 219 8567', 'tel' => '+524422198567'],
+    'elias' => null, // PENDIENTE: el cliente no ha dado su número.
+  ];
+}
+
+// Teléfonos y WhatsApp de una página (lista del cliente, 28-dic-2026). $pagina es una clave de
+// paginas.php; sin clave, o sin asesor, salen los generales. El WhatsApp es el del primero.
+function idindustrial_contacto(?string $pagina = null): array
+{
+  $asignados = [
+    'quienes-somos' => ['dan'], // PROVISIONAL: «alguien más o Dan».
+    'cableado' => ['elias'],
+    'control-accesos' => ['elias'],
+    'reloj-checador' => ['andres'],
+    'alarmas' => ['dan', 'andres'],
+    'contraincendios' => ['dan', 'andres'],
+    'cctv' => ['dan', 'andres'],
+    'bitacora' => ['dan', 'andres'],
+    'contacto' => ['dan', 'andres'],
+  ];
+
+  $asesores = idindustrial_asesores();
+  $telefonos = [];
+  foreach ($asignados[$pagina] ?? [] as $clave) {
+    if ($asesores[$clave] !== null) {
+      $telefonos[] = $asesores[$clave];
+    }
+  }
+  if (!$telefonos) {
+    $datos = idindustrial_datos();
+    return ['telefonos' => $datos['telefonos'], 'whatsapp' => $datos['whatsapp']];
+  }
+
+  return ['telefonos' => $telefonos, 'whatsapp' => ltrim($telefonos[0]['tel'], '+')];
 }
 
 // Los @id fijos a los que las demás páginas hacen referencia (00-QUE-PIDEN §4.1).

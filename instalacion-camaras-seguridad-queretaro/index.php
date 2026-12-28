@@ -6,26 +6,29 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/instalacion-camaras-seguridad-queretaro/';
+$paginaActual = 'cctv'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 $title = 'Instalación de cámaras de seguridad en Querétaro | CCTV Industrial';
 $description = 'Instalación de cámaras de seguridad y sistemas CCTV para naves industriales, corporativos y parques industriales en Querétaro.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
+require_once __DIR__ . '/../includes/portada.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
   ['nombre' => 'CCTV industrial'],
 ];
 
-// Portada: los 3 slides del PDF. El texto va quemado en la imagen: mientras Rodrigo manda
+// Imágenes propias (la primera es la portada): los 3 slides del PDF. El texto va quemado en la imagen: mientras Rodrigo manda
 // versiones sin texto, el alt lo repite (00-QUE-PIDEN §5).
 $slides = [
-  ['imagen' => 'assets/img/instalacion-cctv-industrial-queretaro.webp', 'alt' => 'Ingeniería e instalación de CCTV industrial: cámara domo con IA vigilando una zona industrial de noche'],
-  ['imagen' => 'assets/img/camaras-seguridad-con-ia.webp', 'alt' => 'Videovigilancia inteligente e industria 4.0: técnico revisa en tableta la analítica de las cámaras de una planta'],
-  ['imagen' => 'assets/img/instalacion-camaras-seguridad-parque-industrial-queretaro.webp', 'alt' => 'Seguridad y trazabilidad para cadenas de suministro: centro de monitoreo CCTV de una planta industrial'],
+  ['imagen' => 'assets/img/instalacion-cctv-industrial-queretaro.webp', 'quemado' => true, 'alt' => 'Ingeniería e instalación de CCTV industrial: cámara domo con IA vigilando una zona industrial de noche'],
+  ['imagen' => 'assets/img/camaras-seguridad-con-ia.webp', 'quemado' => true, 'titulo' => 'Videovigilancia inteligente e industria 4.0', 'alt' => 'Videovigilancia inteligente e industria 4.0: técnico revisa en tableta la analítica de las cámaras de una planta'],
+  ['imagen' => 'assets/img/instalacion-camaras-seguridad-parque-industrial-queretaro.webp', 'quemado' => true, 'titulo' => 'Seguridad y trazabilidad para cadenas de suministro', 'alt' => 'Seguridad y trazabilidad para cadenas de suministro: centro de monitoreo CCTV de una planta industrial'],
 ];
 
 // CORRECCIÓN (Requisitos): los 16 H3 de parques, con casi el mismo párrafo, van en una tabla.
@@ -131,39 +134,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <section class="portada" aria-label="Imágenes de CCTV industrial">
-    <div class="container">
-      <div class="portada__carrusel" data-carousel tabindex="0" aria-roledescription="carrusel" aria-label="Imágenes de CCTV industrial; usa las flechas del teclado para cambiar">
-        <div class="portada__visor">
-          <?php foreach ($slides as $i => $slide): ?>
-            <?php
-              $info = pathinfo($slide['imagen']);
-              $srcset = [];
-              foreach ([640, 1024, 1440] as $ancho) {
-                $srcset[] = $basePath . $info['dirname'] . '/' . $info['filename'] . '-' . $ancho . '.webp ' . $ancho . 'w';
-              }
-              $srcset[] = $basePath . $slide['imagen'] . ' 1920w';
-              $sizes = '(max-width: 1280px) calc(100vw - 40px), 1240px';
-            ?>
-            <figure class="portada__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-carousel-slide aria-roledescription="imagen" aria-label="<?php echo ($i + 1) . ' de ' . count($slides); ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
-              <?php if ($i === 0): ?>
-                <img src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" fetchpriority="high" decoding="async">
-              <?php else: ?>
-                <img data-src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" data-srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" decoding="async">
-              <?php endif; ?>
-            </figure>
-          <?php endforeach; ?>
-        </div>
-        <div class="portada__controles">
-          <button class="portada__flecha" type="button" data-carousel-prev aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>
-          <?php foreach ($slides as $i => $slide): ?>
-            <button class="portada__punto<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-dot="<?php echo $i; ?>" aria-label="Ver imagen <?php echo $i + 1; ?>" aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>"></button>
-          <?php endforeach; ?>
-          <button class="portada__flecha" type="button" data-carousel-next aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -173,7 +144,7 @@ include __DIR__ . '/../includes/navbar.php';
       <p>En ID Industrial diseñamos, suministramos e instalamos sistemas de cámaras de seguridad y videovigilancia CCTV para empresas, plantas productivas, naves industriales, edificios, hospitales, oficinas corporativas y parques industriales.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicitar cotización de CCTV</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema CCTV'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema CCTV'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -244,6 +215,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
+
       <section aria-labelledby="evaluar">
         <div class="banda__titulo">
         <h2 id="evaluar">¿Qué debe evaluar una empresa antes de contratar un sistema CCTV industrial?</h2>
@@ -277,6 +250,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Una consideración importante: las cámaras con IA y las arquitecturas de integración avanzada representan una inversión financiera considerable. Su selección debe responder a un caso de uso, un objetivo operativo y una estrategia de crecimiento; no solamente a la incorporación de tecnología por tendencia.</p>
         <p>La integración con SCADA, IIoT u otros sistemas depende de la compatibilidad de equipos, protocolos, software, arquitectura de red y alcance de ingeniería contratado.</p>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
 
       <section aria-labelledby="costo-ia">
@@ -331,6 +305,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
+
       <section aria-labelledby="integrador-queretaro">
         <div class="banda__titulo">
         <h2 id="integrador-queretaro">Empresas de cámaras de seguridad en Querétaro con experiencia en infraestructura industrial</h2>
@@ -344,6 +320,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>Integración de infraestructura tecnológica</h3>
         <p>Nuestra experiencia no se limita a las cámaras. Participamos en proyectos que involucran cableado estructurado, servidores, infraestructura de comunicaciones, sistemas de seguridad y equipamiento de sites, de acuerdo con el alcance contratado.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'cableado',
           'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
           'ancho' => 1552,
@@ -424,6 +401,7 @@ include __DIR__ . '/../includes/navbar.php';
         <div class="banda__cuerpo">
         <p>Porque permite supervisar áreas críticas como recepción de materias primas, producción, almacenes y embarques. Además, cuando la infraestructura lo permite, puede compartir información visual con clientes y corporativos autorizados. Esto contribuye a la visibilidad operativa, la protección de activos y la confianza entre los participantes de la cadena de suministro.</p>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
 
       <section aria-labelledby="corporativo-en-construccion">
@@ -451,6 +429,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p><strong>¿Por qué instalar CCTV desde obra?</strong> Porque permite coordinar canalizaciones, cableado, cuartos de comunicaciones, alimentación, ubicación de cámaras y puntos de acceso antes de concluir la construcción. Esto puede reducir modificaciones posteriores y facilitar la integración con otros sistemas.</p>
         <p>ID Industrial puede participar en el diseño e instalación de la infraestructura CCTV y de comunicaciones conforme al alcance contratado.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'control-accesos',
           'imagen' => 'assets/img/control-acceso-tarjeta-rfid-nave-industrial.webp',
           'ancho' => 1920,
@@ -495,6 +474,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La precisión depende del modelo, firmware, condiciones de iluminación, posición de montaje, configuración y posibles interferencias visuales. Antes de especificar una función en la cotización debe verificarse que el equipo seleccionado la soporte.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
 
       <section aria-labelledby="placas">
         <div class="banda__titulo">
@@ -628,6 +609,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
+
       <section aria-labelledby="proveedores">
         <div class="banda__titulo">
         <h2 id="proveedores">Tecnología y materiales para instalaciones profesionales de CCTV</h2>
@@ -738,11 +721,12 @@ include __DIR__ . '/../includes/navbar.php';
         <p>En proyectos de <span lang="en">nearshoring</span> y <span lang="en">softlanding</span>, esta coordinación ayuda a incorporar la infraestructura CCTV dentro de la planeación general de la obra.</p>
         <p>ID Industrial puede participar en proyectos de instalación y adecuación de infraestructura tecnológica conforme al alcance contratado.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'data-center',
-          'imagen' => 'assets/img/data-center-racks-servidores-queretaro.webp',
-          'ancho' => 1552,
-          'alto' => 404,
-          'alt' => 'Técnico con tableta en un pasillo de racks de un centro de datos',
+          'imagen' => 'assets/img/banner-data-centers-sites-queretaro.webp',
+          'ancho' => 1920,
+          'alto' => 640,
+          'alt' => 'Data centers y sites: pasillo entre dos filas de racks',
           'titulo' => 'Design & Build de data centers en Querétaro',
           'enlace' => 'Conoce cómo diseñamos y construimos sites y centros de datos',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',

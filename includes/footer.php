@@ -3,6 +3,7 @@
     require_once __DIR__ . '/datos.php';
     require_once __DIR__ . '/paginas.php';
     $datos = idindustrial_datos();
+    $contacto = idindustrial_contacto($paginaActual ?? null);
     $assetBase = $basePath ?? '';
     $scriptFile = is_file(__DIR__ . '/../assets/js/main.min.js') ? 'main.min.js' : 'main.js';
     $scriptVersion = @filemtime(__DIR__ . '/../assets/js/' . $scriptFile) ?: '1';
@@ -38,7 +39,7 @@
         <li>El Marqués &amp; Colón</li>
         <li>Apaseo el Grande &amp; Celaya</li>
       </ul>
-      <?php foreach ($datos['telefonos'] as $telefono): ?>
+      <?php foreach ($contacto['telefonos'] as $telefono): ?>
         <a class="footer__phone" href="tel:<?php echo htmlspecialchars($telefono['tel']); ?>">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.78a15.3 15.3 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.56.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .56 3.56 1 1 0 0 1-.24 1.02l-2.2 2.2Z"/></svg>
           <strong><?php echo htmlspecialchars($telefono['texto']); ?></strong>
@@ -71,12 +72,12 @@
 </footer>
 
 <aside class="social-dock" aria-label="Canales de contacto">
-  <a class="social-dock__link social-dock__link--whatsapp" href="https://wa.me/<?php echo htmlspecialchars($datos['whatsapp']); ?>?text=Hola%20ID%20Industrial,%20quiero%20solicitar%20una%20evaluaci%C3%B3n%20t%C3%A9cnica" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+  <a class="social-dock__link social-dock__link--whatsapp" href="https://wa.me/<?php echo htmlspecialchars($contacto['whatsapp']); ?>?text=Hola%20ID%20Industrial,%20quiero%20solicitar%20una%20evaluaci%C3%B3n%20t%C3%A9cnica" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M16.04 3.2A12.72 12.72 0 0 0 5.2 22.6L4 29l6.56-1.72A12.72 12.72 0 1 0 16.04 3.2Zm0 22.84a10.1 10.1 0 0 1-5.14-1.4l-.36-.22-3.9 1.02 1.04-3.78-.24-.4A10.08 10.08 0 1 1 16.04 26.04Zm5.52-7.54c-.3-.16-1.8-.9-2.08-1-.28-.1-.48-.16-.68.16-.2.3-.78 1-.96 1.2-.18.2-.36.22-.66.08-.3-.16-1.28-.48-2.44-1.52-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.14-.62.14-.14.3-.36.46-.54.16-.18.2-.3.3-.5.1-.2.06-.38-.02-.54-.08-.16-.68-1.64-.94-2.24-.24-.58-.5-.5-.68-.5h-.58c-.2 0-.52.08-.8.38-.28.3-1.06 1.04-1.06 2.54s1.1 2.94 1.24 3.14c.16.2 2.16 3.3 5.24 4.62.74.32 1.3.5 1.74.64.74.24 1.4.2 1.94.12.6-.1 1.8-.74 2.06-1.46.26-.72.26-1.34.18-1.46-.08-.14-.28-.22-.58-.38Z"/>
     </svg>
   </a>
-  <a class="social-dock__link" href="tel:<?php echo htmlspecialchars($datos['telefonos'][0]['tel']); ?>" aria-label="Llamar a ID Industrial">
+  <a class="social-dock__link" href="tel:<?php echo htmlspecialchars($contacto['telefonos'][0]['tel']); ?>" aria-label="Llamar a ID Industrial">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.78a15.3 15.3 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.56.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .56 3.56 1 1 0 0 1-.24 1.02l-2.2 2.2Z"/></svg>
   </a>
   <a class="social-dock__link" href="mailto:<?php echo htmlspecialchars($datos['correo']); ?>?subject=Solicitud%20de%20informaci%C3%B3n%20-%20ID%20Industrial" data-mail-link data-webmail-href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=<?php echo htmlspecialchars($datos['correo']); ?>&amp;su=Solicitud%20de%20informaci%C3%B3n%20-%20ID%20Industrial" aria-label="Enviar correo a ID Industrial">

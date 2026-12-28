@@ -6,6 +6,7 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/control-acceso-reloj-checador/';
+$paginaActual = 'reloj-checador'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN: el title del PDF tiene 85 caracteres; va el que propone 00-QUE-PIDEN §3.2.
 $title = 'Control de acceso y reloj checador | ID Industrial';
@@ -17,9 +18,10 @@ $actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 
-// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// Imágenes propias (la primera es la portada): los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
 // industrial.docx». CORRECCIÓN: los títulos en mayúsculas van en minúsculas.
 $slides = [
   ['imagen' => 'assets/img/instalacion-control-acceso-empresarial.webp', 'titulo' => 'Instalación y servicio a controles de acceso', 'alt' => 'Técnico con guantes y lentes de seguridad instala un lector de huella en un muro'],
@@ -83,7 +85,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <?php idindustrial_portada($slides, 'Imágenes de control de acceso y reloj checador', $basePath); ?>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -92,7 +94,7 @@ include __DIR__ . '/../includes/navbar.php';
       <p>En ID Industrial somos especialistas en instalación, revisión y reparación de controles de acceso y relojes checadores para empresas en Querétaro.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicita una revisión de tus controles de acceso y relojes checadores</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero revisar mi control de acceso o reloj checador'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero revisar mi control de acceso o reloj checador'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -145,6 +147,7 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Evaluación de posibilidades de integración con otros sistemas.</li>
         </ul>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'control-accesos',
           'imagen' => 'assets/img/control-acceso-reconocimiento-facial-empresas.webp',
           'ancho' => 1920,
@@ -178,6 +181,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
+
       <section aria-labelledby="ya-instalado">
         <div class="banda__titulo">
         <h2 id="ya-instalado">¿Ya tienes un control de acceso o reloj checador instalado?</h2>
@@ -209,6 +214,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La entrada en vigor indicada en el decreto es el 1 de enero de 2027. Las empresas deben revisar el texto oficial, sus artículos transitorios y las disposiciones aplicables de la autoridad laboral para determinar cómo implementar la obligación en sus condiciones de trabajo.</p>
         <p>Consulta el decreto publicado en el Diario Oficial de la Federación: <a href="<?php echo htmlspecialchars($decretoDof); ?>" target="_blank" rel="noopener">Decreto por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal del Trabajo, en materia de reducción de la jornada laboral (DOF, 1 de mayo de 2026)</a>.</p>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
 
       <section aria-labelledby="infraestructura">
@@ -295,6 +301,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
+
       <section aria-labelledby="fuera-de-oficina">
         <div class="banda__titulo">
         <p class="eyebrow">Registro de asistencia en diferentes ubicaciones</p>
@@ -328,6 +336,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Con esta información se determina qué parte de la operación requiere hardware y qué parte puede atenderse mediante la plataforma y la aplicación.</p>
         <p><strong>Tengo 100 empleados de limpieza y cada uno trabaja en un servicio diferente, con un cliente diferente. ¿Cómo resuelvo el registro electrónico de asistencia?</strong> Una empresa con 100 colaboradores de limpieza distribuidos en distintos servicios puede evaluar un esquema de registro mediante aplicación móvil, complementado con controles de identificación y reglas por colaborador o servicio. La plataforma debe permitir consultar los registros por persona y ubicación, identificar incidencias y conservar la información para su revisión. La modalidad debe validarse según las condiciones de cada servicio y los requisitos legales aplicables.</p>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
 
       <section aria-labelledby="autoridad">
@@ -385,6 +394,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
+
       <section aria-labelledby="software-rh">
         <div class="banda__titulo">
         <p class="eyebrow">Software RH, sistema de nómina y gestión de personal</p>
@@ -438,6 +449,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La inversión se dimensiona por rangos de colaboradores y componentes requeridos.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="ingenieria">
         <div class="banda__titulo">

@@ -1,49 +1,51 @@
 <?php
-// Portada con carrusel y título por imagen, para los slides sin texto en la foto (los 12 que mandó
-// el cliente el 28-dic-2026, «Slides II Web ID industrial.docx»). Las portadas de CCTV, Control de
-// accesos, Alarmas y Sistemas contraincendios siguen con su propio carrusel: su texto ya viene en
-// la imagen.
+// Imágenes propias de cada página de servicio: la primera es la portada y las demás van repartidas
+// en el texto (pedido del cliente, 28-dic-2026: ya no van juntas en un carrusel). Solo Inicio
+// conserva su carrusel, con su propio código.
 //
-//   idindustrial_portada([
+//   $slides = [
 //     ['imagen' => 'assets/img/….webp', 'titulo' => 'Infraestructura de voz y datos', 'alt' => 'Técnico…'],
-//   ], 'Imágenes de cableado estructurado', $basePath);
+//   ];
+//   idindustrial_portada($slides[0], $basePath);
+//   idindustrial_foto($slides[1], $basePath);     // dentro de una <section>, después de .banda__cuerpo
 //
-// El título va en HTML y no es encabezado; el alt describe la foto, sin repetir el título.
-// Cada imagen mide 1552 × 872 y tiene sus versiones -640, -1024 y -1440.
+// 'titulo' va en HTML y no es encabezado. Las que traen su texto en la imagen llevan 'quemado' =>
+// true: miden 1920 × 800 y el título solo se escribe en celular, donde el de la imagen no se lee.
+// Las demás miden 1552 × 872. Todas tienen sus versiones -640, -1024 y -1440.
 
-function idindustrial_portada(array $slides, string $etiqueta, string $base): void
+function idindustrial_imagen_propia(array $slide, string $base, string $sizes, string $carga): void
 {
-  $total = count($slides);
+  [$ancho, $alto] = empty($slide['quemado']) ? [1552, 872] : [1920, 800];
+  $srcset = [];
+  foreach ([640, 1024, 1440] as $medida) {
+    $srcset[] = $base . str_replace('.webp', '-' . $medida . '.webp', $slide['imagen']) . ' ' . $medida . 'w';
+  }
+  $srcset[] = $base . $slide['imagen'] . ' ' . $ancho . 'w';
+
+  echo '<img src="' . htmlspecialchars($base . $slide['imagen']) . '" srcset="' . htmlspecialchars(implode(', ', $srcset))
+    . '" sizes="' . $sizes . '" alt="' . htmlspecialchars($slide['alt']) . '" width="' . $ancho . '" height="' . $alto
+    . '" ' . $carga . ' decoding="async">';
+}
+
+function idindustrial_portada(array $slide, string $base): void
+{
+  $conTitulo = empty($slide['quemado']) && !empty($slide['titulo']);
   ?>
-  <section class="portada portada--titulos" aria-label="<?php echo htmlspecialchars($etiqueta); ?>">
-    <div class="container">
-      <div class="portada__carrusel" data-carousel tabindex="0" aria-roledescription="carrusel" aria-label="<?php echo htmlspecialchars($etiqueta); ?>; usa las flechas del teclado para cambiar">
-        <div class="portada__visor">
-          <?php foreach ($slides as $i => $slide): ?>
-            <?php
-              $srcset = [];
-              foreach ([640, 1024, 1440] as $ancho) {
-                $srcset[] = $base . str_replace('.webp', '-' . $ancho . '.webp', $slide['imagen']) . ' ' . $ancho . 'w';
-              }
-              $srcset[] = $base . $slide['imagen'] . ' 1552w';
-              // Solo se carga la primera; las demás, al llegar a ellas (main.js).
-              $data = $i === 0 ? '' : 'data-';
-            ?>
-            <figure class="portada__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-carousel-slide aria-roledescription="imagen" aria-label="<?php echo ($i + 1) . ' de ' . $total; ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
-              <img <?php echo $data; ?>src="<?php echo htmlspecialchars($base . $slide['imagen']); ?>" <?php echo $data; ?>srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="100vw" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1552" height="872"<?php echo $i === 0 ? ' fetchpriority="high"' : ''; ?> decoding="async">
-              <figcaption class="portada__titulo"><?php echo htmlspecialchars($slide['titulo']); ?></figcaption>
-            </figure>
-          <?php endforeach; ?>
-        </div>
-        <div class="portada__controles">
-          <button class="portada__flecha" type="button" data-carousel-prev aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>
-          <?php for ($i = 0; $i < $total; $i++): ?>
-            <button class="portada__punto<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-dot="<?php echo $i; ?>" aria-label="Ver imagen <?php echo $i + 1; ?>" aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>"></button>
-          <?php endfor; ?>
-          <button class="portada__flecha" type="button" data-carousel-next aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="portada portada--foto portada--fija<?php echo $conTitulo ? ' portada--titulos' : ''; ?>">
+    <?php idindustrial_imagen_propia($slide, $base, '100vw', 'fetchpriority="high"'); ?>
+    <?php if ($conTitulo): ?>
+      <p class="portada__titulo"><?php echo htmlspecialchars($slide['titulo']); ?></p>
+    <?php endif; ?>
+  </div>
+  <?php
+}
+
+function idindustrial_foto(array $slide, string $base): void
+{
+  ?>
+        <figure class="banda__foto<?php echo empty($slide['quemado']) ? '' : ' banda__foto--quemado'; ?>">
+          <?php idindustrial_imagen_propia($slide, $base, '(max-width: 1248px) calc(100vw - 48px), 1200px', 'loading="lazy"'); ?>
+          <figcaption><?php echo htmlspecialchars($slide['titulo']); ?></figcaption>
+        </figure>
   <?php
 }

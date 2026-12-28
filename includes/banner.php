@@ -11,6 +11,8 @@
 //     'texto'  => 'Biometría, tarjetas RFID y torniquetes integrados con CCTV.',   // opcional
 //     'enlace' => 'Conoce nuestros sistemas de control de acceso biométrico',      // nunca «clic aquí»
 //     'sizes'  => '(max-width: 860px) calc(100vw - 28px), 760px',                  // opcional
+//     'en'     => $paginaActual,        // opcional: no sale si esa página ya lleva al mismo destino
+//                                       // con un banner grande (includes/enlaces.php)
 //     'ancla'  => 'alarma-incendios',   // opcional: id de una sección de la página de destino
 //   ], $basePath);
 //
@@ -24,11 +26,12 @@
 // El título no es encabezado: un banner no cambia la jerarquía de H2 y H3 de la página.
 
 require_once __DIR__ . '/paginas.php';
+require_once __DIR__ . '/enlaces.php';
 
 function idindustrial_banner(array $b, string $base): void
 {
   $ruta = idindustrial_ruta($b['pagina']);
-  if ($ruta === null) {
+  if ($ruta === null || (isset($b['en']) && idindustrial_enlaza($b['en'], $b['pagina']))) {
     return;
   }
 

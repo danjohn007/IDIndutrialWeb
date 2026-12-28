@@ -11,15 +11,17 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/bitacora-id/';
+$paginaActual = 'bitacora'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // Sin documento, no hay title ni description del cliente: van propuestos, para aprobar.
 $title = 'Bitácora ID: soporte técnico y mantenimiento | ID Industrial';
 $description = 'Bitácora ID: soporte técnico después de la entrega. Reportes técnicos, seguimiento de solicitudes e historial de mantenimiento de tus sistemas en un solo lugar.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -60,7 +62,8 @@ include __DIR__ . '/../includes/navbar.php';
 
 <main id="inicio" class="servicio">
   <div class="portada portada--foto">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-hero-logicas.jpg" alt="Lógicas industriales: circuito electrónico de un sistema de monitoreo" width="1920" height="500" fetchpriority="high" decoding="async">
+    <?php $foto = $basePath . 'assets/img/bitacora-id-soporte-mantenimiento-industrial'; ?>
+    <img src="<?php echo htmlspecialchars($foto); ?>.webp" srcset="<?php echo htmlspecialchars("$foto-640.webp 640w, $foto-1024.webp 1024w, $foto-1440.webp 1440w, $foto.webp 1920w"); ?>" sizes="100vw" alt="Supervisor con casco y chaleco consulta una tableta dentro de una nave industrial" width="1920" height="800" fetchpriority="high" decoding="async">
   </div>
 
   <section class="servicio-intro servicio-intro--sin-portada">
@@ -111,6 +114,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
+
       <section aria-labelledby="estados">
         <div class="banda__titulo">
         <h2 id="estados">Cómo se atiende una solicitud</h2>
@@ -159,6 +164,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>Bitácora ID como apoyo para responsables de Seguridad Industrial</h3>
         <p>La aplicación está orientada a responsables de Seguridad e Higiene, EHS, brigadas de emergencia, brigadas de evacuación y personal de mantenimiento que necesita dar seguimiento a los eventos relacionados con los sistemas contra incendios.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'alarmas',
           'imagen' => 'assets/img/detector-humo-deteccion-incendios-nave-industrial.webp',
           'ancho' => 1920,
@@ -169,6 +175,7 @@ include __DIR__ . '/../includes/navbar.php';
           'sizes' => $bannerSizes,
         ], $basePath); ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'contraincendios',
           'imagen' => 'assets/img/ingenieria-proteccion-contra-incendios-queretaro.webp',
           'ancho' => 1920,
@@ -180,6 +187,8 @@ include __DIR__ . '/../includes/navbar.php';
         ], $basePath); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
 
       <section aria-labelledby="que-recibes">
         <div class="banda__titulo">
@@ -210,6 +219,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
+
       <section aria-labelledby="ya-eres-cliente">
         <div class="banda__titulo">
         <h2 id="ya-eres-cliente">¿Ya eres cliente?</h2>
@@ -219,6 +230,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p class="servicio-cta"><a class="button button--primary" href="<?php echo htmlspecialchars($enlacePortal); ?>">Entrar al portal de clientes</a></p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="solicita-acceso" class="servicio-cotiza">
         <div class="banda__titulo">

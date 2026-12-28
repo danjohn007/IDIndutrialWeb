@@ -6,6 +6,7 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/dro-director-responsable-obra-queretaro/';
+$paginaActual = 'quienes-somos'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN (Requisitos): el title del PDF no trae la marca; va la alternativa de 00-QUE-PIDEN §3.2.
 $title = 'DRO y obra civil industrial en Querétaro | ID Industrial';
@@ -15,9 +16,10 @@ $actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 
-// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// Imágenes propias (la primera es la portada): los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
 // industrial.docx».
 $slides = [
   ['imagen' => 'assets/img/dro-queretaro-id-industrial.webp', 'titulo' => 'Ingenieros hablando con ingenieros', 'alt' => 'Dos ingenieros con casco platican frente a una tableta en una nave industrial'],
@@ -97,7 +99,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <?php idindustrial_portada($slides, 'Imágenes de ingeniería y obra de ID Industrial', $basePath); ?>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -105,7 +107,7 @@ include __DIR__ . '/../includes/navbar.php';
       <h1>DRO y director responsable de obra en Querétaro</h1>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>"><?php echo htmlspecialchars($ctaTexto); ?></a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero información sobre servicios de DRO'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero información sobre servicios de DRO'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -169,6 +171,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
+
       <section aria-labelledby="ingenieria-civil">
         <div class="banda__titulo">
         <h2 id="ingenieria-civil">Además contamos con servicios de ingeniería civil para proyectos industriales, comerciales y corporativos</h2>
@@ -230,6 +234,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Cuánto cuesta un levantamiento topográfico y un estudio de mecánica de suelo?</h3>
         <p>El costo de un levantamiento topográfico y un estudio de mecánica de suelos depende de la superficie del terreno, ubicación, accesibilidad, características físicas, número de sondeos, profundidad de exploración, pruebas de laboratorio y entregables solicitados. Son servicios distintos y deben cotizarse de acuerdo con sus respectivos alcances. Para obtener un precio confiable se requiere conocer la ubicación del predio, superficie, tipo de construcción proyectada y estudios disponibles. ID Industrial puede revisar el requerimiento y coordinar una cotización técnica.</p>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
 
       <section aria-labelledby="mecanica-suelos">
@@ -257,6 +262,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p>La mecánica de suelos la realizan profesionales y empresas especializadas en ingeniería geotécnica, mediante exploración del terreno, muestreo y pruebas de laboratorio. El estudio debe ser elaborado por personal competente y presentar resultados y recomendaciones aplicables al tipo de construcción proyectada. Para una nave industrial, centro comercial u oficinas, el estudio debe coordinarse con el ingeniero estructurista responsable del diseño de cimentación.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
 
       <section aria-labelledby="calculo-estructural">
         <div class="banda__titulo">
@@ -354,7 +361,10 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Cuánto costaría una bodega para almacenamiento de 600 m²?</h3>
         <p>El costo de una bodega de almacenamiento de 600 m² depende de la ubicación, preparación del terreno, cimentación, estructura, altura libre, cubierta, piso, accesos, iluminación, instalaciones y condiciones de operación. También debe definirse si requiere andenes, rampas, oficinas, servicios o sistemas especiales. Para preparar una cotización se requiere conocer el terreno, dimensiones, uso, altura y nivel de equipamiento. El presupuesto debe desglosar los principales conceptos de obra y sus especificaciones.</p>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
 
       <section aria-labelledby="comercial-corporativo">
         <div class="banda__titulo">
@@ -387,6 +397,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
+
       <section aria-labelledby="obra-civil-tecnologia">
         <div class="banda__titulo">
         <h2 id="obra-civil-tecnologia">Obra civil e infraestructura tecnológica: una solución coordinada</h2>
@@ -400,10 +412,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Infraestructura de conectividad para oficinas, plantas industriales, centros comerciales, universidades y espacios corporativos.</p>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
-          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
-          'ancho' => 1552,
-          'alto' => 404,
-          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
+          'imagen' => 'assets/img/banner-cableado-estructurado-queretaro.webp',
+          'ancho' => 1920,
+          'alto' => 640,
+          'alt' => 'Cableado estructurado: fila de racks con los cables amarillos peinados',
           'titulo' => 'Cableado estructurado',
           'texto' => 'Voz y datos, fibra óptica, racks, sites y servidores.',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado',

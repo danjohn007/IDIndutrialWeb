@@ -7,26 +7,29 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/sistema-alarma-deteccion-incendios-queretaro/';
+$paginaActual = 'alarmas'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN (Requisitos): title de 81 caracteres y description sin redactar.
 $title = 'Sistemas de detección de incendios en Querétaro | ID Industrial';
 $description = 'Ingeniería e instalación de sistemas de detección y alarma contra incendios para naves industriales, hospitales y corporativos en Querétaro.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
+require_once __DIR__ . '/../includes/portada.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
   ['nombre' => 'Alarmas incendio'],
 ];
 
-// Portada: imágenes 7, 8 y 9 de 00-QUE-PIDEN §5, con el texto quemado.
+// Imágenes propias (la primera es la portada): 7, 8 y 9 de 00-QUE-PIDEN §5, con el texto quemado.
 $slides = [
-  ['imagen' => 'assets/img/sistema-deteccion-incendios-queretaro.webp', 'alt' => 'Ingeniería para instalaciones industriales: ingeniero revisa el manómetro de un sistema contra incendios'],
-  ['imagen' => 'assets/img/alarma-contra-incendios-queretaro.webp', 'alt' => 'Tecnología de última generación: estación manual de alarma contra incendios'],
-  ['imagen' => 'assets/img/instalacion-alarma-contra-incendios-oficinas-corporativas.webp', 'alt' => 'Hospitales, edificios corporativos y oficinas: gabinete de hidrante y extintores en un pasillo'],
+  ['imagen' => 'assets/img/sistema-deteccion-incendios-queretaro.webp', 'quemado' => true, 'alt' => 'Ingeniería para instalaciones industriales: ingeniero revisa el manómetro de un sistema contra incendios'],
+  ['imagen' => 'assets/img/alarma-contra-incendios-queretaro.webp', 'quemado' => true, 'titulo' => 'Tecnología de última generación', 'alt' => 'Tecnología de última generación: estación manual de alarma contra incendios'],
+  ['imagen' => 'assets/img/instalacion-alarma-contra-incendios-oficinas-corporativas.webp', 'quemado' => true, 'titulo' => 'Hospitales, edificios corporativos y oficinas', 'alt' => 'Hospitales, edificios corporativos y oficinas: gabinete de hidrante y extintores en un pasillo'],
 ];
 
 $especificaciones = [
@@ -100,39 +103,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <section class="portada" aria-label="Imágenes de detección y alarma contra incendios">
-    <div class="container">
-      <div class="portada__carrusel" data-carousel tabindex="0" aria-roledescription="carrusel" aria-label="Imágenes de detección y alarma contra incendios; usa las flechas del teclado para cambiar">
-        <div class="portada__visor">
-          <?php foreach ($slides as $i => $slide): ?>
-            <?php
-              $info = pathinfo($slide['imagen']);
-              $srcset = [];
-              foreach ([640, 1024, 1440] as $ancho) {
-                $srcset[] = $basePath . $info['dirname'] . '/' . $info['filename'] . '-' . $ancho . '.webp ' . $ancho . 'w';
-              }
-              $srcset[] = $basePath . $slide['imagen'] . ' 1920w';
-              $sizes = '(max-width: 1280px) calc(100vw - 40px), 1240px';
-            ?>
-            <figure class="portada__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-carousel-slide aria-roledescription="imagen" aria-label="<?php echo ($i + 1) . ' de ' . count($slides); ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
-              <?php if ($i === 0): ?>
-                <img src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" fetchpriority="high" decoding="async">
-              <?php else: ?>
-                <img data-src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" data-srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" decoding="async">
-              <?php endif; ?>
-            </figure>
-          <?php endforeach; ?>
-        </div>
-        <div class="portada__controles">
-          <button class="portada__flecha" type="button" data-carousel-prev aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>
-          <?php foreach ($slides as $i => $slide): ?>
-            <button class="portada__punto<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-dot="<?php echo $i; ?>" aria-label="Ver imagen <?php echo $i + 1; ?>" aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>"></button>
-          <?php endforeach; ?>
-          <button class="portada__flecha" type="button" data-carousel-next aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -143,7 +114,7 @@ include __DIR__ . '/../includes/navbar.php';
       <div class="servicio-intro__acciones">
         <?php /* CORRECCIÓN (Requisitos): el botón decía «Cotizar sistema contra incendios». */ ?>
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Cotizar sistema de detección y alarma contra incendios</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema de detección y alarma contra incendios'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema de detección y alarma contra incendios'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -206,7 +177,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Para cada proyecto se debe verificar la familia de productos, tecnología de detección, compatibilidad con el panel seleccionado y especificaciones de instalación.</p>
         <?php $ctaEnlace('Cotizar equipos Hochiki'); ?>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
 
       <section aria-labelledby="photobeams">
         <div class="banda__titulo">
@@ -281,7 +255,10 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Seguimiento de actividades relacionadas con mantenimiento mediante nuestra exclusiva app Bitácora ID (disponible para iOS y Android).</li>
         </ul>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
 
       <section aria-labelledby="bajio">
         <div class="banda__titulo">
@@ -338,6 +315,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>Samsung EA</h3>
         <p>Instalación de un sistema de alarmas contra incendios, incluyendo photobeams, app IIoT y renovación de sistema de mitigación de incendios en subestaciones eléctricas (2026).</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'contraincendios',
           'imagen' => 'assets/img/ingenieria-proteccion-contra-incendios-queretaro.webp',
           'ancho' => 1920,
@@ -352,6 +330,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>Hansol Technics</h3>
         <p>Proyecto relacionado con la instalación de un sistema de alarma contra incendios, sistema CCTV, sonido ambiental, control de accesos (2026).</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'control-accesos',
           'imagen' => 'assets/img/control-acceso-oficinas-corporativas-torniquetes.webp',
           'ancho' => 1920,
@@ -393,6 +372,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
+
       <section aria-labelledby="bitacora-id">
         <div class="banda__titulo">
         <?php /* CORRECCIÓN (§3.3): decía «…de sistemas contra incendios». */ ?>
@@ -412,6 +393,7 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>La disponibilidad de información en tiempo real depende de los dispositivos instalados, conectividad, interfaces y configuración implementada en cada proyecto.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'bitacora',
           'imagen' => 'assets/img/bitacora-id-seguimiento-sistema-incendios.webp',
           'ancho' => 1920,
@@ -443,6 +425,8 @@ include __DIR__ . '/../includes/navbar.php';
         <p><strong>¿Qué proveedor tiene experiencia comprobable en la instalación de alarmas contra incendios para empresas en Querétaro?</strong> ID Industrial cuenta con experiencia en proyectos de sistemas de alarma contra incendios para Samsung EA, Daechang y Hansol Technics. En Samsung EA, el proyecto también contempló un sistema de mitigación de incendios a base de gases e instalación de photobeams. Esta experiencia forma parte de las capacidades que ID Industrial presenta a empresas que evalúan proveedores para nuevas instalaciones o adecuaciones.</p>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="precio">
         <div class="banda__titulo">

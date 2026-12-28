@@ -8,27 +8,30 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/sistemas-contra-incendios-queretaro/';
+$paginaActual = 'contraincendios'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN (Requisitos): title con la marca y description con punto final.
 $title = 'Sistemas contra incendios en Querétaro | ID Industrial';
 $description = 'Ingeniería e instalación de sistemas contra incendios para naves industriales, hospitales, data centers y corporativos en Querétaro.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
+require_once __DIR__ . '/../includes/portada.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
   ['nombre' => 'Sistemas contra incendios'],
 ];
 
-// Portada: imágenes 10, 11 y 12 de 00-QUE-PIDEN §5, con el texto quemado. La 3 es de oficina, no
+// Imágenes propias (la primera es la portada): 11, 10 y 12 de 00-QUE-PIDEN §5, con el texto quemado. La 3 es de oficina, no
 // de data center como pedía el PDF (§5).
 $slides = [
-  ['imagen' => 'assets/img/sistema-contra-incendios-nave-industrial-queretaro.webp', 'alt' => 'Ingeniería e instalación de sistemas contra incendios: ingeniero revisa tuberías y válvulas en una nave industrial'],
-  ['imagen' => 'assets/img/bomba-hidrantes-rociadores-contra-incendio-industrial.webp', 'alt' => 'Ingeniería hidráulica, rociadores, hidrantes y sistemas de bombeo: rociador contra incendio en descarga'],
-  ['imagen' => 'assets/img/sistema-contra-incendios-oficinas-corporativas-queretaro.webp', 'alt' => 'Protección especializada para oficinas corporativas: gabinete de hidrante y extintor junto a salas de juntas'],
+  ['imagen' => 'assets/img/bomba-hidrantes-rociadores-contra-incendio-industrial.webp', 'quemado' => true, 'titulo' => 'Ingeniería hidráulica, rociadores, hidrantes y sistemas de bombeo', 'alt' => 'Ingeniería hidráulica, rociadores, hidrantes y sistemas de bombeo: rociador contra incendio en descarga'],
+  ['imagen' => 'assets/img/sistema-contra-incendios-nave-industrial-queretaro.webp', 'quemado' => true, 'titulo' => 'Ingeniería e instalación de sistemas contra incendios', 'alt' => 'Ingeniería e instalación de sistemas contra incendios: ingeniero revisa tuberías y válvulas en una nave industrial'],
+  ['imagen' => 'assets/img/sistema-contra-incendios-oficinas-corporativas-queretaro.webp', 'quemado' => true, 'titulo' => 'Protección especializada para oficinas corporativas', 'alt' => 'Protección especializada para oficinas corporativas: gabinete de hidrante y extintor junto a salas de juntas'],
 ];
 
 // Fuentes oficiales de las normas que cita el PDF (Requisitos: enlazarlas). Revisadas el
@@ -104,39 +107,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <section class="portada" aria-label="Imágenes de sistemas contra incendios">
-    <div class="container">
-      <div class="portada__carrusel" data-carousel tabindex="0" aria-roledescription="carrusel" aria-label="Imágenes de sistemas contra incendios; usa las flechas del teclado para cambiar">
-        <div class="portada__visor">
-          <?php foreach ($slides as $i => $slide): ?>
-            <?php
-              $info = pathinfo($slide['imagen']);
-              $srcset = [];
-              foreach ([640, 1024, 1440] as $ancho) {
-                $srcset[] = $basePath . $info['dirname'] . '/' . $info['filename'] . '-' . $ancho . '.webp ' . $ancho . 'w';
-              }
-              $srcset[] = $basePath . $slide['imagen'] . ' 1920w';
-              $sizes = '(max-width: 1280px) calc(100vw - 40px), 1240px';
-            ?>
-            <figure class="portada__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-carousel-slide aria-roledescription="imagen" aria-label="<?php echo ($i + 1) . ' de ' . count($slides); ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
-              <?php if ($i === 0): ?>
-                <img src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" fetchpriority="high" decoding="async">
-              <?php else: ?>
-                <img data-src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" data-srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" decoding="async">
-              <?php endif; ?>
-            </figure>
-          <?php endforeach; ?>
-        </div>
-        <div class="portada__controles">
-          <button class="portada__flecha" type="button" data-carousel-prev aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>
-          <?php foreach ($slides as $i => $slide): ?>
-            <button class="portada__punto<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-dot="<?php echo $i; ?>" aria-label="Ver imagen <?php echo $i + 1; ?>" aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>"></button>
-          <?php endforeach; ?>
-          <button class="portada__flecha" type="button" data-carousel-next aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -145,7 +116,7 @@ include __DIR__ . '/../includes/navbar.php';
       <p>En ID Industrial desarrollamos proyectos de ingeniería e instalación de sistemas de protección y mitigación contra incendios para instalaciones industriales, parques industriales, hospitales, data centers, oficinas corporativas, edificios, universidades, centros de investigación, almacenes y bodegas.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Cotizar proyecto industrial</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema contra incendios'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema contra incendios'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -185,6 +156,7 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Actualización de planos y memorias técnicas.</li>
         </ul>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'alarmas',
           'imagen' => 'assets/img/sistema-alarma-contra-incendios-planta-industrial.webp',
           'ancho' => 1920,
@@ -247,7 +219,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p><strong>Cotiza el diseño o instalación de rociadores para tu nave industrial.</strong></p>
         <?php $cta('Solicitar cotización de rociadores'); ?>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
 
       <section aria-labelledby="hidrantes">
         <div class="banda__titulo">
@@ -290,6 +265,7 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $cta('Solicitar cotización para sistema de mitigación por gases'); ?>
         <?php /* Sale solo cuando exista la página de Data Center (paginas.php no le da 'mientras'). */ ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'data-center',
           'imagen' => 'assets/img/sistema-mitigacion-incendios-gases-subestacion-electrica.webp',
           'ancho' => 1920,
@@ -302,6 +278,8 @@ include __DIR__ . '/../includes/navbar.php';
         ], $basePath); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
 
       <section aria-labelledby="oficinas">
         <div class="banda__titulo">
@@ -327,6 +305,7 @@ include __DIR__ . '/../includes/navbar.php';
         <?php /* CORRECCIÓN (Requisitos): decía «ID Industrial cuenta con experiencia en instalaciones para hospitales y edificios…», sin un proyecto de hospital que la respalde. */ ?>
         <p>ID Industrial desarrolla propuestas para hospitales y edificios, además de proyectos industriales y corporativos.</p>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
 
       <section aria-labelledby="universidades">
@@ -401,6 +380,8 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $ctaEnlace('Comparte los planos de tu proyecto y solicita una propuesta técnica y económica'); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
 
       <section aria-labelledby="nom-002">
         <div class="banda__titulo">
@@ -492,6 +473,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Bitácora ID no sustituye dictámenes, inspecciones, pruebas, certificaciones ni decisiones de la autoridad competente. Tampoco garantiza por sí sola la obtención de un Vo.Bo.</p>
         <?php $ctaEnlace('Solicita una demostración de Bitácora ID', idindustrial_enlace_cotizar($basePath, 'bitacora')); ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'bitacora',
           'imagen' => 'assets/img/bitacora-id-app-mantenimiento-industrial.webp',
           'ancho' => 1920,
@@ -504,6 +486,8 @@ include __DIR__ . '/../includes/navbar.php';
         ], $basePath); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="experiencia">
         <div class="banda__titulo">

@@ -5,26 +5,29 @@
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/control-de-acceso-empresarial-queretaro/';
+$paginaActual = 'control-accesos'; // clave de paginas.php: con ella salen sus teléfonos y sus banners
 
 // CORRECCIÓN: el title del PDF con la marca tendría 70 caracteres; va el corto de Requisitos.
 $title = 'Control de acceso biométrico en Querétaro | ID Industrial';
 $description = 'Instalación de control de acceso biométrico, facial, RFID y torniquetes para naves industriales y corporativos en Querétaro.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/enlaces.php';
+require_once __DIR__ . '/../includes/portada.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
   ['nombre' => 'Control de accesos'],
 ];
 
-// Portada: los 3 slides del PDF, con el texto quemado en la imagen (00-QUE-PIDEN §5).
+// Imágenes propias (la primera es la portada): los 3 slides del PDF, con el texto quemado en la imagen (00-QUE-PIDEN §5).
 $slides = [
-  ['imagen' => 'assets/img/control-acceso-biometrico-queretaro.webp', 'alt' => 'Control de acceso para personal con lector biométrico de huella digital'],
-  ['imagen' => 'assets/img/control-acceso-naves-industriales.webp', 'alt' => 'Técnicos instalan CCTV y control de accesos para personal en una nave industrial'],
-  ['imagen' => 'assets/img/sistemas-control-acceso-personal.webp', 'alt' => 'Ingeniería desde la obra hasta la puesta en marcha: colaborador presenta tarjeta en lector de control de acceso'],
+  ['imagen' => 'assets/img/control-acceso-biometrico-queretaro.webp', 'quemado' => true, 'alt' => 'Control de acceso para personal con lector biométrico de huella digital'],
+  ['imagen' => 'assets/img/control-acceso-naves-industriales.webp', 'quemado' => true, 'titulo' => 'CCTV y control de accesos para personal', 'alt' => 'Técnicos instalan CCTV y control de accesos para personal en una nave industrial'],
+  ['imagen' => 'assets/img/sistemas-control-acceso-personal.webp', 'quemado' => true, 'titulo' => 'Ingeniería desde la obra hasta la puesta en marcha', 'alt' => 'Ingeniería desde la obra hasta la puesta en marcha: colaborador presenta tarjeta en lector de control de acceso'],
 ];
 
 $marcas = [
@@ -101,39 +104,7 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <section class="portada" aria-label="Imágenes de control de acceso">
-    <div class="container">
-      <div class="portada__carrusel" data-carousel tabindex="0" aria-roledescription="carrusel" aria-label="Imágenes de control de acceso; usa las flechas del teclado para cambiar">
-        <div class="portada__visor">
-          <?php foreach ($slides as $i => $slide): ?>
-            <?php
-              $info = pathinfo($slide['imagen']);
-              $srcset = [];
-              foreach ([640, 1024, 1440] as $ancho) {
-                $srcset[] = $basePath . $info['dirname'] . '/' . $info['filename'] . '-' . $ancho . '.webp ' . $ancho . 'w';
-              }
-              $srcset[] = $basePath . $slide['imagen'] . ' 1920w';
-              $sizes = '(max-width: 1280px) calc(100vw - 40px), 1240px';
-            ?>
-            <figure class="portada__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-carousel-slide aria-roledescription="imagen" aria-label="<?php echo ($i + 1) . ' de ' . count($slides); ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
-              <?php if ($i === 0): ?>
-                <img src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" fetchpriority="high" decoding="async">
-              <?php else: ?>
-                <img data-src="<?php echo htmlspecialchars($basePath . $slide['imagen']); ?>" data-srcset="<?php echo htmlspecialchars(implode(', ', $srcset)); ?>" sizes="<?php echo $sizes; ?>" alt="<?php echo htmlspecialchars($slide['alt']); ?>" width="1920" height="800" decoding="async">
-              <?php endif; ?>
-            </figure>
-          <?php endforeach; ?>
-        </div>
-        <div class="portada__controles">
-          <button class="portada__flecha" type="button" data-carousel-prev aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>
-          <?php foreach ($slides as $i => $slide): ?>
-            <button class="portada__punto<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-dot="<?php echo $i; ?>" aria-label="Ver imagen <?php echo $i + 1; ?>" aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>"></button>
-          <?php endforeach; ?>
-          <button class="portada__flecha" type="button" data-carousel-next aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <?php idindustrial_portada($slides[0], $basePath); ?>
 
   <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
@@ -143,7 +114,7 @@ include __DIR__ . '/../includes/navbar.php';
       <p>En ID Industrial diseñamos e instalamos soluciones de control de acceso para naves industriales, plantas de manufactura, edificios corporativos, hospitales, universidades, centros de investigación, oficinas y desarrollos comerciales.</p>
       <div class="servicio-intro__acciones">
         <a class="button button--primary" href="<?php echo htmlspecialchars($enlaceCotizar); ?>">Solicita una evaluación técnica de tu proyecto</a>
-        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_datos()['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema de control de acceso'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href="https://wa.me/<?php echo htmlspecialchars(idindustrial_contacto($paginaActual)['whatsapp']); ?>?text=<?php echo rawurlencode('Hola ID Industrial, quiero cotizar un sistema de control de acceso'); ?>" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <p class="servicio-fecha">Actualizado el <time datetime="<?php echo $actualizado[0]; ?>"><?php echo $actualizado[1]; ?></time></p>
     </div>
@@ -243,6 +214,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 1, $basePath); ?>
+
       <section aria-labelledby="tier">
         <div class="banda__titulo">
         <h2 id="tier">Control de acceso para empresas Tier 1, Tier 2 y cadenas de suministro</h2>
@@ -275,16 +248,18 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Esta planeación facilita la coordinación con arquitectura, instalaciones eléctricas, seguridad, CCTV y sistemas contra incendios.</p>
         <?php $cta('Agenda un levantamiento técnico para tu corporativo en construcción'); ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'cableado',
-          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
-          'ancho' => 1552,
-          'alto' => 404,
-          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
+          'imagen' => 'assets/img/banner-cableado-panel-de-parcheo-queretaro.webp',
+          'ancho' => 1920,
+          'alto' => 640,
+          'alt' => 'Cableado estructurado: cables de red conectados a un panel de parcheo',
           'titulo' => 'Cableado estructurado en Querétaro',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado y fibra óptica',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
         </div>
+        <?php idindustrial_foto($slides[1], $basePath); ?>
       </section>
 
       <section aria-labelledby="oficinas-corporativas">
@@ -349,6 +324,8 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
       </section>
 
+      <?php idindustrial_enlace($paginaActual, 2, $basePath); ?>
+
       <section aria-labelledby="cctv">
         <div class="banda__titulo">
         <h2 id="cctv">Control de acceso integrado con CCTV para empresas</h2>
@@ -368,6 +345,7 @@ include __DIR__ . '/../includes/navbar.php';
         <?php /* CORRECCIÓN (Requisitos): pregunta repetida al final del PDF; se fusiona aquí. */ ?>
         <p><strong>¿Qué proveedor integra acceso y video en una sola plataforma?</strong> El proveedor debe demostrar compatibilidad entre controladoras, lectores, cámaras y VMS. Solicita una matriz de integración, protocolos soportados, API, licencias, eventos asociados a video y evidencia de pruebas. La integración puede ser nativa o realizarse mediante interfaces compatibles.</p>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'cctv',
           'imagen' => 'assets/img/sistema-cctv-naves-industriales-queretaro.webp',
           'ancho' => 1920,
@@ -409,6 +387,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>No debe dejarse esta función a una configuración genérica del software.</p>
         <?php $cta('Solicita una evaluación de integración de acceso, CCTV y alarmas contra incendios'); ?>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'alarmas',
           'imagen' => 'assets/img/sistema-alarma-contra-incendios-planta-industrial.webp',
           'ancho' => 1920,
@@ -441,6 +420,7 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Historial de eventos.</li>
         </ul>
         <?php idindustrial_banner([
+          'en' => $paginaActual,
           'pagina' => 'reloj-checador',
           'imagen' => 'assets/img/reloj-checador-acceso-personal-queretaro.webp',
           'ancho' => 1552,
@@ -479,6 +459,8 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $cta('Solicita una evaluación de integración con RH y sistemas corporativos'); ?>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 3, $basePath); ?>
 
       <section aria-labelledby="multisede">
         <div class="banda__titulo">
@@ -550,6 +532,7 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <p>La arquitectura debe revisarse con el área de TIC y ciberseguridad del cliente.</p>
         </div>
+        <?php idindustrial_foto($slides[2], $basePath); ?>
       </section>
 
       <section aria-labelledby="credenciales">
@@ -598,6 +581,8 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         </div>
       </section>
+
+      <?php idindustrial_enlace($paginaActual, 4, $basePath); ?>
 
       <section aria-labelledby="costo">
         <div class="banda__titulo">

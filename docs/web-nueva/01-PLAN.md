@@ -265,6 +265,43 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
   Bitácora ID, el paquete para cPanel (incluye borrar `contacto/` del servidor), la 301 en vivo, y
   en Search Console volver a enviar el sitemap y pedir la indexación de Términos.
 
+**Avance (28-dic-2026, segunda parte): banners entre páginas, teléfonos por página e imágenes nuevas.**
+
+- Inicio se queda igual. En las otras nueve páginas ya no hay carrusel: la primera imagen es la
+  portada y las demás van repartidas en el texto (`includes/portada.php`).
+- **Banners entre páginas** (`includes/enlaces.php`): tres por página, repartidos, y cada uno lleva a
+  otro servicio. **Para acomodar el orden que mande el cliente solo se edita
+  `idindustrial_enlaces_orden()`**; caben hasta cuatro por página.
+
+  | Página | Lleva a | Estado |
+  |---|---|---|
+  | Alarmas | Mitigación, CCTV, Cableado | Ejemplo del cliente |
+  | Mitigación | CCTV, Control de accesos, Alarmas | Ejemplo del cliente |
+  | Control de accesos | Reloj checador, CCTV, Alarmas | Provisional |
+  | Reloj checador | Control de accesos, Bitácora ID, CCTV | Provisional |
+  | CCTV | Control de accesos, Cableado, Alarmas | Provisional |
+  | Cableado | Data Center, CCTV, Control de accesos | Provisional |
+  | Bitácora ID | Alarmas, Mitigación, CCTV | Provisional |
+  | Quiénes somos | Data Center, Reloj checador, Bitácora ID | Provisional |
+  | Contacto / Data Center | Quiénes somos, Reloj checador, Bitácora ID | Provisional |
+
+- **Teléfonos por página** (`idindustrial_contacto()` en `includes/datos.php`): cambian el menú, el
+  pie, los botones flotantes y los de WhatsApp. Los nombres son de uso interno y no se publican.
+
+  | Página | Atiende | Número |
+  |---|---|---|
+  | Reloj checador | Andrés | 442 219 8567 |
+  | Alarmas, Mitigación, CCTV, Bitácora ID, Contacto | Dan y Andrés | 442 598 6318 y 442 219 8567 |
+  | Cableado, Control de accesos | Elías | **Falta.** Mientras, los dos de siempre |
+  | Quiénes somos | «Alguien más o Dan» | 442 598 6318, provisional |
+  | Inicio, avisos legales y aire acondicionado | Generales | Los dos de siempre |
+
+- **14 banners nuevos** (`assets/img/banner-*`) y la portada de Bitácora ID, hechos con fotos que ya
+  estaban en el repo, en grises, con el logo, el nombre del servicio y trazos en amarillo. Para
+  cambiarles un texto: `docs/web-nueva/imagenes/`, pasos 1 a 3.
+- Falta: el orden de los enlaces, el número de Elías, quién atiende Quiénes somos y confirmar que el
+  442 219 8567 tiene WhatsApp (es el botón de Reloj checador).
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.
