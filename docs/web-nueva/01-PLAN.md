@@ -299,8 +299,7 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 - **14 banners nuevos** (`assets/img/banner-*`) y la portada de Bitácora ID, hechos con fotos que ya
   estaban en el repo, en grises, con el logo, el nombre del servicio y trazos en amarillo. Para
   cambiarles un texto: `docs/web-nueva/imagenes/`, pasos 1 a 3.
-- Falta: el orden de Cableado y de Contacto, y confirmar que 442 219 8567, 442 123 2732 y
-  442 449 9749 tienen WhatsApp (son el botón de WhatsApp de sus páginas).
+- Falta: el orden de Cableado y de Contacto.
 
 **Publicado el 28-dic-2026** (paquete `PAQUETE_WEB_NUEVA_2026-12-28`, commit `f5c99ce`). Revisado en
 vivo: 13 páginas, enlaces, imágenes, teléfonos, GTM y la 301 de `/contacto/`. Falta: solicitud de
@@ -315,7 +314,9 @@ prueba del formulario, y en Search Console volver a enviar el sitemap y pedir la
 - Pie: sin «climatización», y los números abren WhatsApp. El botón flotante de teléfono y el
   teléfono de Contacto siguen llamando.
 - Bitácora ID: sección «Descarga la app ID Industrial» con 3 láminas y las dos tiendas.
-- Falta confirmar que los cuatro números tienen WhatsApp: ahora el pie depende de eso.
+- Los cuatro números tienen WhatsApp (confirmado por Luis el 28-dic-2026).
+- Paquete `PAQUETE_WEB_NUEVA_2026-12-28_B`, commit `7718494`: falta que Luis lo suba a cPanel y que
+  el cliente revise.
 
 ## 3. Lo que no depende del cliente y lo que sí
 
