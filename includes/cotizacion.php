@@ -1,5 +1,5 @@
 <?php
-// Formulario de cotización de /contacto/ (00-QUE-PIDEN, Contacto; 01-PLAN, paso 4) y las plantillas
+// Formulario de cotización de Contacto (00-QUE-PIDEN, Contacto; 01-PLAN, paso 4) y las plantillas
 // de correo que usan Contacto e Inicio. Guarda la solicitud en el CRM con las funciones de
 // crm/lib/database.php, que no se tocan. Uso: la página llama idindustrial_cotizacion_procesar()
 // antes de head.php y pinta el formulario con lo que regresa.

@@ -345,8 +345,13 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Nuestra experiencia no se limita a las cámaras. Participamos en proyectos que involucran cableado estructurado, servidores, infraestructura de comunicaciones, sistemas de seguridad y equipamiento de sites, de acuerdo con el alcance contratado.</p>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
+          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
           'titulo' => 'Cableado estructurado en Querétaro',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado y fibra óptica',
+          'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
         <h3>Ingeniería y documentación del proyecto</h3>
         <p>Podemos contemplar la actualización de planos y la entrega de memorias técnicas conforme al alcance contratado. Esto contribuye a mantener información útil para la administración, mantenimiento y futuras ampliaciones de la infraestructura.</p>
@@ -734,10 +739,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>ID Industrial puede participar en proyectos de instalación y adecuación de infraestructura tecnológica conforme al alcance contratado.</p>
         <?php idindustrial_banner([
           'pagina' => 'data-center',
-          'imagen' => 'assets/img/sistema-mitigacion-incendios-gases-subestacion-electrica.webp',
-          'ancho' => 1920,
-          'alto' => 500,
-          'alt' => 'Mitigación de incendios por gases para data centers y subestaciones eléctricas: transformadores de una subestación',
+          'imagen' => 'assets/img/data-center-racks-servidores-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico con tableta en un pasillo de racks de un centro de datos',
           'titulo' => 'Design & Build de data centers en Querétaro',
           'enlace' => 'Conoce cómo diseñamos y construimos sites y centros de datos',
           'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',

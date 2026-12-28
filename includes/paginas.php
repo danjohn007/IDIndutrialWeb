@@ -16,8 +16,8 @@ function idindustrial_paginas(): array
     'cableado' => ['nombre' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
     'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
     'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/'],
-    'contacto' => ['nombre' => 'Contacto', 'ruta' => 'contacto/'],
-    // Sin menú ni pie: se llega por los banners.
+    'contacto' => ['nombre' => 'Contacto', 'ruta' => 'design-build-data-center-queretaro/'],
+    // La misma página que Contacto (el PDF las trae juntas): los banners usan este nombre.
     'data-center' => ['nombre' => 'Design & Build Data Centers', 'ruta' => 'design-build-data-center-queretaro/'],
   ];
 }
@@ -50,10 +50,10 @@ function idindustrial_ruta(string $clave): ?string
   return $pagina['mientras'] ?? null;
 }
 
-// Enlace del botón «Cotizar» con el servicio ya elegido: el formulario de /contacto/. $servicio
+// Enlace del botón «Cotizar» con el servicio ya elegido: el formulario de Contacto. $servicio
 // es una clave de idindustrial_cotizacion_servicios() en includes/cotizacion.php (cctv,
 // accesos, cableado…). Inicio redirige aquí sus enlaces viejos /?servicio=….
 function idindustrial_enlace_cotizar(string $base, string $servicio): string
 {
-  return $base . 'contacto/?servicio=' . rawurlencode($servicio) . '#solicitud';
+  return $base . idindustrial_ruta('contacto') . '?servicio=' . rawurlencode($servicio) . '#solicitud';
 }

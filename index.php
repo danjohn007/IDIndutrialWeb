@@ -3,7 +3,7 @@
 // sus H1 y H2 no vienen en el Word y van los de 00-QUE-PIDEN §3.2. De la página de inicio de hoy solo
 // se conserva la sección de clientes, con los trabajos realizados que mandó el cliente. Cada cambio
 // al texto lleva un comentario CORRECCIÓN y está en docs/web-nueva/correcciones/inicio.md.
-// El formulario ya no vive aquí: los botones llevan a /contacto/ (includes/cotizacion.php).
+// El formulario ya no vive aquí: los botones llevan a Contacto (includes/cotizacion.php).
 // Organization y WebSite van solo en esta página; las demás los citan por @id (00-QUE-PIDEN §4.1).
 $basePath = '';
 $assetUrlBase = 'https://idindustrial.com.mx/';
@@ -204,9 +204,14 @@ include __DIR__ . '/includes/navbar.php';
         ], $basePath); ?>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
+          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
           'titulo' => 'Cableado estructurado',
           'texto' => 'Voz y datos, fibra óptica, racks, sites y servidores.',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado',
+          'sizes' => $bannerSizes,
         ], $basePath); ?>
         </div>
       </section>
@@ -220,10 +225,10 @@ include __DIR__ . '/includes/navbar.php';
         <p>Diseñamos, instalamos y ponemos en marcha data centers, sites, sistemas de refrigeración en procesos productivos y HVAC en oficinas de naves industriales.</p>
         <?php idindustrial_banner([
           'pagina' => 'data-center',
-          'imagen' => 'assets/img/sistema-mitigacion-incendios-gases-subestacion-electrica.webp',
-          'ancho' => 1920,
-          'alto' => 500,
-          'alt' => 'Mitigación de incendios por gases para data centers y subestaciones eléctricas: transformadores de una subestación',
+          'imagen' => 'assets/img/data-center-racks-servidores-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico con tableta en un pasillo de racks de un centro de datos',
           'titulo' => 'Design & Build de data centers en Querétaro',
           'enlace' => 'Conoce cómo diseñamos y construimos sites y centros de datos',
           'sizes' => $bannerSizes,
@@ -319,8 +324,13 @@ include __DIR__ . '/includes/navbar.php';
         ], $basePath); ?>
         <?php idindustrial_banner([
           'pagina' => 'reloj-checador',
+          'imagen' => 'assets/img/reloj-checador-acceso-personal-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Colaboradores en fila registran su entrada en un reloj checador',
           'titulo' => 'Control de acceso y reloj checador',
           'enlace' => 'Conoce el reloj checador y el registro electrónico de la jornada',
+          'sizes' => $bannerSizes,
         ], $basePath); ?>
         </div>
       </section>
@@ -334,8 +344,13 @@ include __DIR__ . '/includes/navbar.php';
         <p>Si necesitas contratistas confiables en obra civil industrial, contamos con DRO (Directores responsables de obra), CSE (Corresponsables de seguridad estructural), CIME (Corresponsables de instalaciones mecánicas y eléctricas), CSHI (Corresponsable en seguridad hidráulica e instalaciones) o una solvente cuadrilla que puede apoyarte en la obra civil que requieras tanto en oficinas corporativas como en edificios, hospitales, naves industriales, centros y plazas comerciales, hoteles, etc.</p>
         <?php idindustrial_banner([
           'pagina' => 'quienes-somos',
+          'imagen' => 'assets/img/quienes-somos-ingenieria-planos-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Dos ingenieros en una revisión técnica, con un rack de red al fondo',
           'titulo' => 'Quiénes somos y DRO',
           'enlace' => 'Conoce nuestros servicios de DRO y obra civil industrial',
+          'sizes' => $bannerSizes,
         ], $basePath); ?>
         </div>
       </section>

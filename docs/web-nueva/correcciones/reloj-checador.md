@@ -23,10 +23,8 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 
 ## Preguntas abiertas
 
-- **Imágenes.** Faltan los 3 slides. Sus nombres en el PDF: `instalacion-control-acceso-empresarial.webp`,
-  `reloj-checador-registro-electronico-asistencia.webp` y
-  `ley-registro-obligatorio-asistencia-via-electronica.webp` (sin acento en «vía», que sí trae el
-  PDF). Mientras, la página empieza sin portada.
+- **Imágenes (resuelto el 28-dic-2026).** Llegaron los 3 slides; van con los nombres del PDF. Los
+  títulos venían en mayúsculas y van en minúsculas.
 - **ID human en iOS y Android (resuelta el 15-dic-2026).** Todavía no está en App Store ni en
   Google Play: está en desarrollo. Luis decidió dejar «(disponible para iOS y Android)» para que
   la página quede lista. Revisar que ya esté publicada antes de subir el sitio.

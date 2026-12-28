@@ -3,8 +3,6 @@
 // §0). Molde: industriales/cableado-estructurado-queretaro/. Texto: «SEO & GEO Quienes somos ID
 // industrial DRO Querétaro Nov 2026.pdf», sin reescribirlo. Cada cambio al texto lleva un
 // comentario CORRECCIÓN y está en docs/web-nueva/correcciones/quienes-somos-dro.md.
-// Sin portada: el PDF da el texto de 3 slides pero no las imágenes (00-QUE-PIDEN §5, «pedir a
-// Rodrigo»). Cuando lleguen, se copia la portada de CCTV y se quita servicio-intro--sin-portada.
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/dro-director-responsable-obra-queretaro/';
@@ -12,11 +10,20 @@ $canonicalUrl = 'https://idindustrial.com.mx/dro-director-responsable-obra-quere
 // CORRECCIÓN (Requisitos): el title del PDF no trae la marca; va la alternativa de 00-QUE-PIDEN §3.2.
 $title = 'DRO y obra civil industrial en Querétaro | ID Industrial';
 $description = 'DRO Director responsable de obra en Querétaro, cálculo estructural, mecánica de suelos, topografía y obra civil industrial.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/portada.php';
+
+// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// industrial.docx».
+$slides = [
+  ['imagen' => 'assets/img/dro-queretaro-id-industrial.webp', 'titulo' => 'Ingenieros hablando con ingenieros', 'alt' => 'Dos ingenieros con casco platican frente a una tableta en una nave industrial'],
+  ['imagen' => 'assets/img/ingenieria-civil-construccion-industrial.webp', 'titulo' => 'Infraestructura que se entrega con planos', 'alt' => 'Dos ingenieros revisan planos sobre una mesa, con un rack de red al fondo'],
+  ['imagen' => 'assets/img/servicio-tecnico-posterior-entrega-industrial.webp', 'titulo' => 'Los colegas respondemos después de la entrega', 'alt' => 'Técnico con laptop le señala a un cliente el cableado de un rack de servidores'],
+];
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -90,11 +97,9 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <div class="portada portada--foto">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-industrial.jpg" alt="Tres ingenieros con casco y chaleco revisan un documento en una nave industrial" width="1920" height="800" fetchpriority="high" decoding="async">
-  </div>
+  <?php idindustrial_portada($slides, 'Imágenes de ingeniería y obra de ID Industrial', $basePath); ?>
 
-  <section class="servicio-intro servicio-intro--sin-portada">
+  <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
       <h1>DRO y director responsable de obra en Querétaro</h1>
@@ -395,9 +400,14 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Infraestructura de conectividad para oficinas, plantas industriales, centros comerciales, universidades y espacios corporativos.</p>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
+          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
           'titulo' => 'Cableado estructurado',
           'texto' => 'Voz y datos, fibra óptica, racks, sites y servidores.',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado',
+          'sizes' => $bannerSizes,
         ], $basePath); ?>
         <h3>Sistemas de mitigación de incendios Qro.</h3>
         <p>Soluciones de protección contra incendios que deben seleccionarse de acuerdo con el riesgo, el inmueble y las especificaciones del proyecto.</p>

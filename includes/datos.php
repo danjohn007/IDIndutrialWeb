@@ -15,12 +15,8 @@ function idindustrial_datos(): array
     ],
     'whatsapp' => '524425986318',
 
-    // Pendiente: el PDF de Contacto dice ventas@ (duda 1 de 00-QUE-PIDEN §8.2). Mientras, cada
-    // lugar conserva el que ya usa: 'correo' en Inicio, el pie y el aviso de privacidad, y
-    // 'correo_paginas' en las páginas de servicio y en términos. Cuando el cliente decida, se
-    // queda uno solo.
-    'correo' => 'tecnologia@idindustrial.com.mx',
-    'correo_paginas' => 'contacto@idindustrial.com.mx',
+    // El del PDF de Contacto; lo confirmó Luis el 28-dic-2026.
+    'correo' => 'ventas@idindustrial.com.mx',
 
     'direccion' => [
       'calle' => 'Av. Paseo de la Constitución 100, int. 3, Villas del Parque',

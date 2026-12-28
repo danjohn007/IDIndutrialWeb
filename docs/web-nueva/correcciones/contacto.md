@@ -1,6 +1,10 @@
 # Contacto: cambios al texto del PDF, para aprobar
 
-Página: `https://idindustrial.com.mx/contacto/` (en el menú, «Contacto»).
+**Desde el 28-dic-2026 ya no es una página aparte:** va dentro de
+`https://idindustrial.com.mx/design-build-data-center-queretaro/`, como en el PDF, y `/contacto/`
+redirige ahí (301). Ya no aplican el renglón 1 ni el 14 (title, H1 y banners propios).
+
+Página: el bloque de contacto de esa URL (en el menú, «Contacto»).
 Fuente: el bloque «Hablemos de tu Proyecto» y «¿Ya eres cliente?» de «SEO & GEO Contacto ID
 industrial Design & Build Data Center Querétaro Nov 2026.pdf». El resto de ese PDF es la página de
 Data Center (00-QUE-PIDEN §0). Requisitos no revisó este PDF; se aplicaron sus mismos criterios.
@@ -14,7 +18,7 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 | 2 | «Hablemos de tu Proyecto» | H2 «Hablemos de tu proyecto» | Mayúscula de más. | |
 | 3 | «…la instalación servidores…» | «…la instalación de servidores…» | Errata. | |
 | 4 | «Teléfono: 4422198567 WhatsApp: 4 425986318» | Teléfono: los dos números; WhatsApp: +52 442 598 6318 | Salen de `includes/datos.php`, con el formato del sitio. El 442 598 6318 es teléfono y WhatsApp (00-QUE-PIDEN §0). | |
-| 5 | «Correo: ventas@idindustrial.com.mx» | tecnologia@idindustrial.com.mx | **Pendiente:** el correo no está confirmado (01-PLAN §3); mientras, va el que ya usa el sitio. | |
+| 5 | «Correo: ventas@idindustrial.com.mx» | El mismo, en todo el sitio | Lo confirmó Luis el 28-dic-2026. | Sí |
 | 6 | «Dirección: 76140, Villas del Parque, 76000 Santiago de Querétaro, Qro.» | «Av. Paseo de la Constitución 100, int. 3, Villas del Parque, 76140 Santiago de Querétaro, Qro.» | La del PDF trae dos códigos postales y no trae calle; va la de `includes/datos.php`, que es la de 00-QUE-PIDEN. | |
 | 7 | «Ubicación: https://maps.app.goo.gl/…» | Enlace «Ver la ubicación en Google Maps», bajo un H2 «Dónde estamos» | El enlace abre la ficha de ID Industrial en Maps (revisado). El H2 lo propone 00-QUE-PIDEN. | |
 | 8 | «Contáctanos: Completa el formulario y un ingeniero te contactará…» y la tabla de campos | H2 «Solicita una visita técnica», la frase sin «Contáctanos:» y el formulario | «Contáctanos:» era la etiqueta de la línea. | |
@@ -27,8 +31,7 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 
 ## Preguntas abiertas
 
-- **Correo.** ¿Cuál se publica: ventas@ (PDF), tecnologia@ (Inicio y el pie) o contacto@ (las
-  páginas de servicio de hoy)? Al decidir, se queda uno solo en `includes/datos.php`.
+- ~~**Correo.**~~ Resuelto: ventas@ en todo el sitio (`includes/datos.php`).
 - **Campos obligatorios.** El PDF no dice cuáles; todos lo son, como en el formulario de hoy.
   ¿Empresa debe ser obligatoria?
 - **Adjuntos y fecha.** El formulario de hoy pide fecha deseada y al menos un archivo; el del PDF

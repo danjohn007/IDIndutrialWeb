@@ -3,8 +3,6 @@
 // sistemas-contra-incendios-queretaro/. Texto: «SEO & GEO Cableado estructurado Querétaro Nov
 // 2026.pdf», sin reescribirlo. Cada cambio al texto lleva un comentario CORRECCIÓN y está en
 // docs/web-nueva/correcciones/cableado.md.
-// Sin portada: faltan sus 3 slides (00-QUE-PIDEN §5, «pedir a Rodrigo»). Cuando lleguen, se copia
-// la portada de CCTV y se quita servicio-intro--sin-portada.
 $basePath = '../../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/industriales/cableado-estructurado-queretaro/';
@@ -13,11 +11,20 @@ $canonicalUrl = 'https://idindustrial.com.mx/industriales/cableado-estructurado-
 // description le faltaba la «y» antes del último elemento.
 $title = 'Cableado estructurado en Querétaro | ID Industrial';
 $description = 'Instalación de cableado estructurado, fibra óptica, racks, sites, servidores y CCTV para naves industriales, hospitales y corporativos en Querétaro.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../../includes/datos.php';
 require_once __DIR__ . '/../../includes/paginas.php';
 require_once __DIR__ . '/../../includes/banner.php';
+require_once __DIR__ . '/../../includes/portada.php';
+
+// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// industrial.docx». CORRECCIÓN: los títulos en mayúsculas van en minúsculas.
+$slides = [
+  ['imagen' => 'assets/img/instalacion-cableado-voz-datos-empresas.webp', 'titulo' => 'Infraestructura de voz y datos', 'alt' => 'Técnico con guantes conecta cables de red en un panel de parcheo'],
+  ['imagen' => 'assets/img/instalacion-fibra-optica-edificios-industriales.webp', 'titulo' => 'Venta e instalación de racks, servidores, sites, minisplits', 'alt' => 'Técnico instala equipo en un rack dentro de un site con minisplit'],
+  ['imagen' => 'assets/img/instalacion-site-data-center-empresarial.webp', 'titulo' => 'Data centers y cuartos de servidores', 'alt' => 'Técnico con tableta recorre un pasillo de racks en un centro de datos'],
+];
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -96,11 +103,9 @@ include __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <div class="portada portada--foto">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/home-hero-cableado.jpg" alt="Cableado estructurado: conector RJ45 de red entre hilos de fibra óptica" width="1920" height="500" fetchpriority="high" decoding="async">
-  </div>
+  <?php idindustrial_portada($slides, 'Imágenes de cableado estructurado y sites', $basePath); ?>
 
-  <section class="servicio-intro servicio-intro--sin-portada">
+  <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
       <?php /* CORRECCIÓN (Requisitos): el H1 venía en mayúsculas. */ ?>
@@ -230,9 +235,14 @@ include __DIR__ . '/../../includes/navbar.php';
         <?php /* Sale solo cuando exista la página de Data Center (paginas.php no le da 'mientras'). */ ?>
         <?php idindustrial_banner([
           'pagina' => 'data-center',
+          'imagen' => 'assets/img/data-center-racks-servidores-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico con tableta en un pasillo de racks de un centro de datos',
           'titulo' => 'Design & Build de data centers',
           'texto' => 'Sites, cuartos de servidores, energía y climatización.',
           'enlace' => 'Conoce cómo diseñamos y construimos data centers',
+          'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
         </div>
       </section>

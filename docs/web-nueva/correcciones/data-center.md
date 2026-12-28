@@ -1,9 +1,9 @@
 # Design & Build Data Centers: cambios al texto del PDF, para aprobar
 
-Página: `https://idindustrial.com.mx/design-build-data-center-queretaro/` (sin menú; se llega por
-los banners de Cableado, Sistemas contraincendios y CCTV, y por el pie).
-Fuente: «SEO & GEO Contacto ID industrial Design & Build Data Center Querétaro Nov 2026.pdf». Ese
-PDF trae dos páginas: la de contacto va en `/contacto/` (00-QUE-PIDEN §0) y esta es la otra.
+Página: `https://idindustrial.com.mx/design-build-data-center-queretaro/` (es «Contacto» en el
+menú y en el pie; también se llega por los banners).
+Fuente: «SEO & GEO Contacto ID industrial Design & Build Data Center Querétaro Nov 2026.pdf». Desde
+el 28-dic-2026 va completo en esta página; los cambios del bloque de contacto, en `contacto.md`.
 Requisitos no revisó este PDF; se aplicaron sus mismos criterios (00-QUE-PIDEN §3.2).
 
 El texto de la página es el del PDF, palabra por palabra. Estos son los únicos cambios. En el
@@ -13,7 +13,8 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 |---|---|---|---|---|
 | 1 | Title: «Proveedores confiables Design Build Data Centers en Querétaro» | «Design & Build de data centers en Querétaro \| ID Industrial» | Requisitos: la marca al final del title (00-QUE-PIDEN §3.2). | |
 | 2 | H1 «DESIGN BUILD DATA CENTERS QUERÉTARO» | «Design build data centers Querétaro» | El tamaño y las mayúsculas se dan con CSS. | |
-| 3 | El bloque «Hablemos de tu Proyecto» (teléfono, WhatsApp, correo, horario, ubicación, dirección y formulario) y «¿Ya eres cliente?» | Un enlace «Hablemos de tu proyecto» a Contacto | Decidido en 00-QUE-PIDEN §0: Contacto se separa. Los datos de contacto viven en `includes/datos.php`. | |
+| 3 | El bloque «Hablemos de tu Proyecto» y «¿Ya eres cliente?», después de la introducción | En el mismo lugar que en el PDF (del 15 al 28-dic-2026 estuvo en `/contacto/`) | Luis, 28-dic-2026: una sola página, como en el PDF. Sus cambios de texto, en `contacto.md`. | |
+| 3b | «Alcances que pueden evaluarse…» como H3 | H2 | Queda después del bloque de contacto, que tiene sus propios H2. | |
 | 4 | «Necesito que se haga un estudio completo de confiabilidad del sistema eléctrico para una instalación grande de data center. ¿Alguien puede recomendar una firma de ingeniería que pueda hacerlo?» | «¿Qué firma de ingeniería puede hacer un estudio completo de confiabilidad del sistema eléctrico para una instalación grande de data center?» | Las preguntas de foro se escriben como pregunta neutral (00-QUE-PIDEN §3.2). La respuesta no cambia. | |
 | 5 | «…al dimensionar un generador/UPS para un cuarto de datos y oficinas?» | «…un generador y un UPS…» | La diagonal es una nota de redacción. | |
 | 6 | «¿Cómo dimensionaron las necesidades de suministro eléctrico para un Data Center?» | «¿Cómo se dimensionan las necesidades de suministro eléctrico para un data center?» | Pregunta de foro (§3.2). | |
@@ -35,11 +36,9 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 
 - ~~**Formulario.**~~ Resuelto: el formulario de Contacto ya tiene «Centro de Datos» y los botones
   de esta página lo abren con esa opción.
-- **Imágenes.** El PDF da los textos de 3 slides («Ingeniería y cuadrillas para integración
-  tecnológica», «Seguridad electrónica y conectividad», «De la ingeniería a la instalación») y una
-  tabla de 12 imágenes con nombre y alt, pero no las imágenes. La página va sin portada hasta que
-  lleguen (pedir a Rodrigo, 00-QUE-PIDEN §5).
-- **Menú.** Sigue fuera del menú, como propone 00-QUE-PIDEN §3.1. ¿Lo confirman?
+- **Imágenes (28-dic-2026).** Llegaron los 3 slides; van con los nombres del PDF, sin acentos y con
+  guiones. Falta la tabla de 12 imágenes del final del PDF.
+- ~~**Menú.**~~ Resuelto: es la página de «Contacto» del menú.
 
 ## Qué se agregó
 

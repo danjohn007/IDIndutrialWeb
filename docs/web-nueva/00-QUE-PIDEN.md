@@ -27,7 +27,8 @@ Respuestas de Luis a las dudas de §8, más lo que se vio en el sitio actual
 |---|---|
 | AMP | **No se hace.** El «lo omitimos» del cliente era AMP. |
 | ID human | La página «Control de acceso y reloj checador» se queda con el texto del PDF. Su botón «ID human» / «solicita un demo» lleva a `https://idhuman.online/sistema`. Hoy da 404 porque el sistema está en un servidor temporal y lo están pasando ahí: es la dirección definitiva. Antes de publicar, se revisa que ya abra. |
-| Contacto y Data Center | **Se separan:** `/contacto/` (datos, formulario y acceso de clientes) y `/design-build-data-center-queretaro/` (la landing). El menú «Contacto» va a `/contacto/`. |
+| Contacto y Data Center | **Una sola página** (cambio del 28-dic-2026, como en el PDF): `/design-build-data-center-queretaro/`, con los datos, el formulario y el acceso de clientes. Es «Contacto» en el menú; `/contacto/` redirige ahí. Donde este documento hable de dos páginas, manda este renglón. |
+| Correo | **ventas@idindustrial.com.mx** en todo el sitio (28-dic-2026). |
 | Quiénes somos | Se queda la página de DRO como «Quiénes somos» en el menú, con su URL de DRO (§3.1). |
 | Acceso clientes | **Ya existe y se conserva:** es el botón del encabezado y lleva a `/crm/portal`, el portal de Bitácora ID («Bitacora ID \| Acceso cliente»), en el mismo dominio. La carpeta `/crm/` **no se toca** al subir el sitio nuevo y sigue bloqueada en `robots.txt`. |
 | Bitácora ID (texto) | Nadie lo ha escrito. Mientras, se arma con la sección «Bitácora ID» de la página de inicio actual (§3.2), que ya tiene texto, más los pedazos de los PDF. |

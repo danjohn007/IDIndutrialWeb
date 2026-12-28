@@ -3,8 +3,6 @@
 // instalacion-camaras-seguridad-queretaro/. Texto: «SEO & GEO ID human.pdf», sin reescribirlo.
 // Cada cambio al texto lleva un comentario CORRECCIÓN y está en
 // docs/web-nueva/correcciones/reloj-checador.md.
-// Sin portada: faltan sus 3 slides (00-QUE-PIDEN §5, «pedir a Rodrigo»). Cuando lleguen, se copia
-// la portada de CCTV y se quita servicio-intro--sin-portada.
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/control-acceso-reloj-checador/';
@@ -14,11 +12,20 @@ $title = 'Control de acceso y reloj checador | ID Industrial';
 // CORRECCIÓN: el PDF dice «cumple nueva ley 2027»; la misma página explica que un equipo por sí
 // solo no garantiza el cumplimiento.
 $description = 'Instalación, revisión y reparación de controles de acceso y relojes checadores. Integra el registro electrónico de jornada laboral que pide la nueva ley 2027.';
-$actualizado = ['2026-12-15', '15 de diciembre de 2026'];
+$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/portada.php';
+
+// Portada: los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
+// industrial.docx». CORRECCIÓN: los títulos en mayúsculas van en minúsculas.
+$slides = [
+  ['imagen' => 'assets/img/instalacion-control-acceso-empresarial.webp', 'titulo' => 'Instalación y servicio a controles de acceso', 'alt' => 'Técnico con guantes y lentes de seguridad instala un lector de huella en un muro'],
+  ['imagen' => 'assets/img/reloj-checador-registro-electronico-asistencia.webp', 'titulo' => 'Prepara tu infraestructura para el registro electrónico', 'alt' => 'Colaboradores en fila registran su entrada en un reloj checador biométrico'],
+  ['imagen' => 'assets/img/ley-registro-obligatorio-asistencia-via-electronica.webp', 'titulo' => 'Plataforma web, app, chatbot y gestión de nómina', 'alt' => 'Mujer en una oficina consulta un tablero de personal en su celular y en su laptop'],
+];
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -76,11 +83,9 @@ include __DIR__ . '/../includes/navbar.php';
 ?>
 
 <main id="inicio" class="servicio">
-  <div class="portada portada--foto">
-    <img src="<?php echo htmlspecialchars($basePath); ?>assets/img/optimized/service-control-acceso.jpg" alt="Control de accesos: colaborador registra su huella en un lector biométrico" width="1920" height="800" fetchpriority="high" decoding="async">
-  </div>
+  <?php idindustrial_portada($slides, 'Imágenes de control de acceso y reloj checador', $basePath); ?>
 
-  <section class="servicio-intro servicio-intro--sin-portada">
+  <section class="servicio-intro">
     <div class="container servicio-intro__contenido">
       <?php idindustrial_migas($migas, $basePath); ?>
       <h1>Control de acceso y reloj checador</h1>

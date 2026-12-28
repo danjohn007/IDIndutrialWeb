@@ -252,6 +252,19 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 - **PHP 7.4:** el servidor corre 7.4 (bloque de cPanel). Revisado con el tokenizador: ninguna
   página pública usa sintaxis ni funciones de PHP 8 (`router.php` sí, pero solo es para local).
 
+**Avance (28-dic-2026): imágenes faltantes, Contacto y correo.**
+
+- **12 slides** (`Slides II Web ID industrial.docx`): portada con carrusel en Contacto/Data Center,
+  Quiénes somos, Reloj checador y Cableado, con `includes/portada.php` (título en HTML sobre cada
+  imagen). El cliente no dijo qué foto va con qué título: se acomodaron por lo que se ve.
+- **Banners:** ya ninguno va sin imagen; se usan recortes de esas mismas fotos.
+- **Contacto y Data Center** son una sola página, como en el PDF; `/contacto/` redirige (301).
+- **Correo:** ventas@ en todo el sitio.
+- Los controles del carrusel ya no quedan debajo de los botones flotantes, en todas las portadas.
+- **Falta:** a dónde enlaza cada slide de portada («linkbuilding»; lo dirá el cliente), portada de
+  Bitácora ID, el paquete para cPanel (incluye borrar `contacto/` del servidor), la 301 en vivo, y
+  en Search Console volver a enviar el sitemap y pedir la indexación de Términos.
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.
@@ -260,11 +273,10 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 
 | Falta | Mientras tanto |
 |---|---|
-| Correo | Se usa el de hoy |
 | Texto de Bitácora ID | Se arma con la sección del inicio actual |
 | Aire acondicionado | La página se queda como está |
 | Respaldo de afirmaciones | Se publican suavizadas |
-| Imágenes faltantes | Se usan las que hay o ninguna |
+| Imagen de Bitácora ID | Se usa una del sitio anterior |
 | Accesos de hosting, DNS y Google | — |
 
 ## 4. Archivos que se van a tocar

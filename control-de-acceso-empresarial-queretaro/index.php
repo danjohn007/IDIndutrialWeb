@@ -276,8 +276,13 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $cta('Agenda un levantamiento técnico para tu corporativo en construcción'); ?>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
+          'imagen' => 'assets/img/cableado-estructurado-rack-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Técnico conecta cables de red en un panel de parcheo',
           'titulo' => 'Cableado estructurado en Querétaro',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado y fibra óptica',
+          'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
         </div>
       </section>
@@ -437,8 +442,13 @@ include __DIR__ . '/../includes/navbar.php';
         </ul>
         <?php idindustrial_banner([
           'pagina' => 'reloj-checador',
+          'imagen' => 'assets/img/reloj-checador-acceso-personal-queretaro.webp',
+          'ancho' => 1552,
+          'alto' => 404,
+          'alt' => 'Colaboradores en fila registran su entrada en un reloj checador',
           'titulo' => 'Control de acceso y reloj checador',
           'enlace' => 'Conoce el reloj checador y el registro electrónico de la jornada',
+          'sizes' => '(max-width: 1100px) calc(100vw - 40px), 760px',
         ], $basePath); ?>
         <h3>¿El control de acceso se puede integrar con el HRIS y la nómina de la matriz?</h3>
         <p>Sí, cuando el sistema de acceso y la plataforma corporativa disponen de mecanismos compatibles de integración, como API, conectores o intercambio estructurado de datos.</p>

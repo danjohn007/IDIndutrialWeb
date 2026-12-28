@@ -26,11 +26,9 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 
 ## Preguntas abiertas
 
-- **Imágenes.** No hay slides ni banner de Cableado: hay que pedírselos a Rodrigo (00-QUE-PIDEN §5).
-  Los nombres ya vienen en el PDF: `instalacion-cableado-voz-datos-empresas.webp`,
-  `instalacion-fibra-optica-edificios-industriales.webp` y
-  `instalacion-site-data-center-empresarial.webp`. El slide 2 dice «racks, servidores, sites,
-  minisplits», pero su nombre es de fibra óptica. Mientras, la página empieza sin portada.
+- **Imágenes (resuelto el 28-dic-2026).** Llegaron los 3 slides; van con los nombres del PDF. Los
+  títulos venían en mayúsculas y van en minúsculas. El slide 2 dice «racks, servidores, sites,
+  minisplits», pero su nombre de archivo es de fibra óptica: ¿se queda?
 - **Clientes.** ¿Hay permiso para publicar Pollux by Accenture, Sitmobel & Conva, Daechang, AB
   Mexco y PSSL? El enlace de Pollux lleva a su sitio de Brasil.
 - **Proveedores.** ¿ID Industrial es distribuidor autorizado de Panduit o LinkedPRO? Si sí, se

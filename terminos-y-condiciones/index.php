@@ -69,7 +69,7 @@ include __DIR__ . '/../includes/navbar.php';
       <aside class="detail-panel legal-aside reveal reveal--delay">
         <h3>Atención comercial</h3>
         <ul>
-          <li>Correo: <?php echo htmlspecialchars($datos['correo_paginas']); ?></li>
+          <li>Correo: <?php echo htmlspecialchars($datos['correo']); ?></li>
           <li>Teléfono: <?php echo htmlspecialchars($datos['telefonos'][0]['texto']); ?></li>
           <li>WhatsApp: <?php echo htmlspecialchars($datos['telefonos'][0]['texto']); ?></li>
         </ul>

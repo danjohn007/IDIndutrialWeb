@@ -44,9 +44,9 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
   centros comerciales…», «La construcción nave industrial…», «La construcción centro comercial…» y
   «Corresponsable seguridad estructural QRO» están escritas como búsquedas, sin «de» ni «para». Se
   dejaron como vienen; Google entiende la versión con preposición igual de bien y se lee mejor.
-- **Imágenes.** El PDF da el texto de 3 slides («Ingenieros hablando con ingenieros»,
-  «Infraestructura que se entrega con planos», «Los colegas respondemos después de la entrega») y
-  10 nombres de imagen con su ALT, pero no las imágenes. Mientras, la página empieza sin portada.
+- **Imágenes (28-dic-2026).** Llegaron los 3 slides. El cliente no dijo qué foto va con qué título:
+  se acomodaron por lo que se ve. Confirmar sobre todo «Ingenieros hablando con ingenieros» y «Los
+  colegas respondemos después de la entrega», que se parecen.
 
 ## Qué se agregó (no cambia el texto)
 
