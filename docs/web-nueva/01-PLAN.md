@@ -302,6 +302,11 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 - Falta: el orden de Cableado y de Contacto, y confirmar que 442 219 8567, 442 123 2732 y
   442 449 9749 tienen WhatsApp (son el botón de WhatsApp de sus páginas).
 
+**Publicado el 28-dic-2026** (paquete `PAQUETE_WEB_NUEVA_2026-12-28`, commit `f5c99ce`). Revisado en
+vivo: 13 páginas, enlaces, imágenes, teléfonos, GTM y la 301 de `/contacto/`. Falta: solicitud de
+prueba del formulario, y en Search Console volver a enviar el sitemap y pedir la indexación de
+`/design-build-data-center-queretaro/` y `/terminos-y-condiciones/`.
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.
