@@ -20,6 +20,7 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 | 10 | «PREGUNTAS FRECUENTES» y 6 preguntas como H2 | «Preguntas frecuentes» como H2 y las 6 preguntas como H3 | Jerarquía (00-QUE-PIDEN §3.2). Sin datos estructurados de FAQ (Requisitos). | |
 | 11 | «Revisa tu infraestructura antes de invertir en un sistema nuevo» sin etiqueta | H2 del cierre | Igual que en Control de accesos. | |
 | 12 | Las líneas «CTA: …» | Botones con el mismo texto, que abren el formulario de cotización | Son instrucciones de diseño, no texto. | |
+| 13 | «¿Es obligatorio aunque tenga 1 o 2 trabajadores?» y su respuesta, en «¿Qué significa esta obligación para tu infraestructura actual?» | Se quitó | Lo pidió el cliente el 28-dic-2026. | Sí |
 
 ## Preguntas abiertas
 

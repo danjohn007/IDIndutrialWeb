@@ -7,7 +7,6 @@
 //   (Sistemas contraincendios), ya publicadas en esas páginas;
 // - la lista «Con Bitácora ID recibe» del Word de inicio, suavizada (Requisitos, punto 7).
 // Cada cambio lleva un comentario CORRECCIÓN y está en docs/web-nueva/correcciones/bitacora-id.md.
-// Sin portada: no hay imágenes del portal ni de la app (00-QUE-PIDEN §3.2, «falta del cliente»).
 $basePath = '../';
 $assetUrlBase = 'https://idindustrial.com.mx/';
 $canonicalUrl = 'https://idindustrial.com.mx/bitacora-id/';
@@ -31,6 +30,13 @@ $migas = [
 $enlaceSoporte = idindustrial_enlace_cotizar($basePath, 'bitacora');
 $enlacePortal = $basePath . 'crm/portal';
 $bannerSizes = '(max-width: 1100px) calc(100vw - 40px), 760px';
+$datosApp = idindustrial_datos()['app'];
+// Láminas de la ficha de la tienda. No se usan las que enseñan equipos sin conexión ni nombres de personas.
+$pantallas = [
+  ['app-id-industrial-sensores-tiempo-real', 'Pantalla Datos por equipo de la app ID Industrial: temperatura, humedad, gas y flama de un sensor en tiempo real'],
+  ['app-id-industrial-equipos-integraciones', 'Pantalla Dispositivos de la app ID Industrial: sensores ESP32, Shelly, Hikvision y ZKTeco en un solo lugar'],
+  ['app-id-industrial-rondas-vigilancia', 'Pantalla Recorrido de la app ID Industrial: ronda de vigilancia en curso con su mapa'],
+];
 
 $jsonLd = [
   [
@@ -89,6 +95,27 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Cada proyecto puede continuar con soporte técnico mediante Bitácora ID. Al cierre o entrega de un proyecto, podemos habilitar un acceso de soporte para que tu equipo reporte necesidades técnicas, consulte avances y conserve el historial operativo en un solo lugar.</p>
         <?php /* Del PDF de Detección (Alarmas incendio). */ ?>
         <p>Bitácora ID es nuestra aplicación para iOS y Android, desarrollada para proporcionar trazabilidad y seguimiento de información relacionada con los sistemas instalados.</p>
+        </div>
+      </section>
+
+      <?php /* CORRECCIÓN (cliente, 28-dic-2026): pantallas de la app y enlaces a las tiendas. El párrafo y las
+              láminas son los de la ficha de ID Industrial en App Store y Google Play. */ ?>
+      <section aria-labelledby="descarga-app">
+        <div class="banda__titulo">
+        <h2 id="descarga-app">Descarga la app ID Industrial</h2>
+        </div>
+        <div class="banda__cuerpo">
+        <p>ID Industrial es la aplicación para monitorear en tiempo real la seguridad de tu planta, bodega u oficina: sensores de humo, gas, flama, temperatura y humedad, cámaras, centrales de incendio y control de acceso, todo desde un solo lugar.</p>
+        <div class="app-tiendas">
+          <?php foreach ($datosApp as $tienda => $url): ?>
+            <a class="button button--primary" href="<?php echo htmlspecialchars($url); ?>" target="_blank" rel="noopener noreferrer">Descargar en <?php echo htmlspecialchars($tienda); ?></a>
+          <?php endforeach; ?>
+        </div>
+        </div>
+        <div class="app-pantallas" role="region" aria-label="Pantallas de la app ID Industrial" tabindex="0">
+          <?php foreach ($pantallas as [$archivo, $alt]): $lamina = $basePath . 'assets/img/' . $archivo; ?>
+            <img src="<?php echo htmlspecialchars($lamina); ?>.webp" srcset="<?php echo htmlspecialchars("$lamina-480.webp 480w, $lamina.webp 900w"); ?>" sizes="(max-width: 700px) 72vw, (max-width: 1250px) 30vw, 384px" alt="<?php echo htmlspecialchars($alt); ?>" width="900" height="1600" loading="lazy" decoding="async">
+          <?php endforeach; ?>
         </div>
       </section>
 

@@ -44,6 +44,12 @@ function idindustrial_datos(): array
       'instagram' => 'https://www.instagram.com/idindustrialmx',
     ],
 
+    // Fichas públicas de la app ID Industrial (revisadas el 28-dic-2026).
+    'app' => [
+      'App Store' => 'https://apps.apple.com/mx/app/id-industrial/id6795983115',
+      'Google Play' => 'https://play.google.com/store/apps/details?id=digital.idactivos.idindustrial',
+    ],
+
     // Contenedor de Google Tag Manager (GTM-XXXXXXX). Vacío = apagado: se prende cuando el
     // cliente dé las cuentas (01-PLAN, paso 4). En el sitio de prueba va uno de pruebas.
     'gtm' => 'GTM-TPCSHB7Z',

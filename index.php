@@ -19,7 +19,7 @@ if (crm_uses_legacy_php_url('index.php')) {
   exit;
 }
 
-// Los enlaces de hoy a «/?servicio=…#cotizacion» (la página de HVAC, marcadores, correos viejos)
+// Los enlaces de hoy a «/?servicio=…#cotizacion» (marcadores, correos viejos)
 // abrían aquí el formulario: ahora van al de Contacto con el mismo servicio.
 if (isset($_GET['servicio']) && is_string($_GET['servicio'])) {
   header('Location: ' . idindustrial_enlace_cotizar('/', $_GET['servicio']), true, 302);

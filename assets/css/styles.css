@@ -6774,6 +6774,7 @@ main.servicio > .portada--titulos::after {
 }
 
 /* Con imagen, el título no se queda fijo: al bajar se asomaba detrás de ella. */
+.servicio-bandas > section:has(> .app-pantallas) > .banda__titulo,
 .servicio-bandas > section:has(> .banda__foto) > .banda__titulo {
   position: static;
 }
@@ -7024,5 +7025,45 @@ main.servicio > .portada--titulos::after {
 
   .enlace-franja__marco:hover img {
     transform: none;
+  }
+}
+
+/* App ID Industrial en Bitácora ID: botones de las tiendas y láminas (en celular se deslizan). */
+.app-tiendas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.app-pantallas {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.app-pantallas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+@media (max-width: 700px) {
+  .app-pantallas {
+    grid-template-columns: repeat(3, 72vw);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 12px;
+  }
+
+  .app-pantallas img {
+    scroll-snap-align: start;
+  }
+
+  .app-tiendas .button {
+    width: 100%;
   }
 }

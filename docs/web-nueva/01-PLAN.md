@@ -294,7 +294,7 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
   | Alarmas, Mitigación, CCTV, Bitácora ID, Contacto | Dan y Andrés | 442 598 6318 y 442 219 8567 |
   | Cableado, Control de accesos | Elías | 442 123 2732 |
   | Quiénes somos | DRO | 442 449 9749 |
-  | Inicio, avisos legales y aire acondicionado | Generales | Los dos de siempre |
+  | Inicio y avisos legales | Generales | Los dos de siempre |
 
 - **14 banners nuevos** (`assets/img/banner-*`) y la portada de Bitácora ID, hechos con fotos que ya
   estaban en el repo, en grises, con el logo, el nombre del servicio y trazos en amarillo. Para
@@ -306,6 +306,16 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 vivo: 13 páginas, enlaces, imágenes, teléfonos, GTM y la 301 de `/contacto/`. Falta: solicitud de
 prueba del formulario, y en Search Console volver a enviar el sitemap y pedir la indexación de
 `/design-build-data-center-queretaro/` y `/terminos-y-condiciones/`.
+
+**Correcciones del cliente, 28-dic-2026 (segunda tanda):**
+
+- Reloj checador: se quitó la pregunta «¿Es obligatorio aunque tenga 1 o 2 trabajadores?».
+- Aire acondicionado: se quitó la página, con 301 a `/design-build-data-center-queretaro/`, y sale
+  del sitemap. En Inicio siguen «climatización» y las obras de HVAC: no pidieron quitarlas.
+- Pie: sin «climatización», y los números abren WhatsApp. El botón flotante de teléfono y el
+  teléfono de Contacto siguen llamando.
+- Bitácora ID: sección «Descarga la app ID Industrial» con 3 láminas y las dos tiendas.
+- Falta confirmar que los cuatro números tienen WhatsApp: ahora el pie depende de eso.
 
 ## 3. Lo que no depende del cliente y lo que sí
 

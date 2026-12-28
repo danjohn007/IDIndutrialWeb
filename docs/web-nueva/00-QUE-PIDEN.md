@@ -50,7 +50,7 @@ Respuestas de Luis a las dudas de §8, más lo que se vio en el sitio actual
 | 3 | Texto de Bitácora ID, o el visto bueno al que armemos | Cliente | Cerrar esa página |
 | 4 | Que `idhuman.online/sistema` ya abra (lo están pasando de un servidor temporal) | Quien lleve ID human | Solo el lanzamiento del botón |
 | 5 | Correo: el PDF dice `ventas@`, el sitio de hoy usa `tecnologia@` (inicio y pie) y `contacto@` (páginas de servicio y JSON-LD). ¿Cuál va en cada lugar? | Cliente | Pie, Contacto y JSON-LD |
-| 6 | Qué pasa con «Aire acondicionado industrial» (`/instalacion-aire-acondicionado-industrial-queretaro/`): no está en el menú nuevo | Cliente | La tabla de 301 (§3.5) |
+| 6 | Qué pasa con «Aire acondicionado industrial» (`/instalacion-aire-acondicionado-industrial-queretaro/`): no está en el menú nuevo. **Resuelto el 28-dic-2026: se quitó, con 301 a Data Center** | Cliente | La tabla de 301 (§3.5) |
 | 7 | Imágenes que faltan y versiones sin texto (§5) | Rodrigo | Diseño final |
 | 8 | Confirmación por escrito para publicar clientes, con nombres y ubicaciones que faltan (§8.2, punto 4) | Cliente | Sección de clientes |
 | 9 | Normas del Word de inicio, bots de IA y remarketing (§8.2) | Cliente | Detalles; no frenan el arranque |
@@ -550,7 +550,7 @@ confirma si hay otras con visitas.
 | `/deteccion-y-mitigacion-de-incendios-industriales-queretaro/` | 301 → `/sistemas-contra-incendios-queretaro/` (la página general) |
 | `/instalacion-camaras-seguridad-industrial-queretaro/` | 301 → `/instalacion-camaras-seguridad-queretaro/` |
 | `/control-de-acceso-de-personal-queretaro/` | 301 → `/control-de-acceso-empresarial-queretaro/` |
-| `/instalacion-aire-acondicionado-industrial-queretaro/` | **Pendiente** (§0.2, punto 6). Propuesta: 301 → `/design-build-data-center-queretaro/`, que habla de climatización. Si el cliente sigue vendiendo aire acondicionado, se conserva la página como está. |
+| `/instalacion-aire-acondicionado-industrial-queretaro/` | 301 → `/design-build-data-center-queretaro/`, que habla de climatización. El cliente pidió quitarla (28-dic-2026). |
 | `/aviso-de-privacidad/` y `/terminos-y-condiciones/` | Se quedan igual |
 | `/crm/` (portal de Bitácora ID) | **No se toca.** No es parte del sitio nuevo; sigue con `Disallow: /crm/` en `robots.txt` |
 

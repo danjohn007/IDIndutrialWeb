@@ -57,7 +57,8 @@ ErrorDocument 404 /404.php
   RewriteRule ^bitacora-id$ /bitacora-id/ [R=301,L,NE]
   # Páginas sueltas del sitio anterior que siguen en la raíz del servidor.
   RewriteRule ^cableado-estructurado-queretaro(?:\.php|/)?$ /industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
-  RewriteRule ^instalacion-aire-acondicionado-industrial-queretaro\.php$ /instalacion-aire-acondicionado-industrial-queretaro/ [R=301,L,NE]
+  # Aire acondicionado se quitó (cliente, 28-dic-2026); Data Center habla de enfriamiento.
+  RewriteRule ^instalacion-aire-acondicionado-industrial-queretaro(?:\.php|/|/index\.php)?$ /design-build-data-center-queretaro/ [R=301,L,NE]
 
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
   RewriteCond %{REQUEST_URI} !/crm/ [NC]

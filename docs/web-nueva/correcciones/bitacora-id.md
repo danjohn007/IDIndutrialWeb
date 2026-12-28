@@ -37,14 +37,18 @@ lleva un comentario `CORRECCIÓN`.
 ## Preguntas abiertas
 
 - **Visto bueno del texto.** Es la pregunta 2 de 00-QUE-PIDEN §8.2.
-- **App.** La página dice «aplicación para iOS y Android», como los PDF de Detección y Mitigación
-  y las páginas ya hechas. ¿Está publicada en App Store y Google Play? Si lo está, se enlaza.
-- **Imágenes.** No hay del portal ni de la app; la página va sin portada.
+- **App (resuelta el 28-dic-2026).** El cliente pidió las pantallas y los enlaces a las tiendas. La
+  app se llama **ID Industrial** y ya es pública en App Store y Google Play; los enlaces están en
+  `includes/datos.php`, `app`.
 - **Para otros sistemas.** La página solo habla de incendios porque es lo único que traen los PDF.
   El Word de inicio menciona también la red, CCTV y control de accesos. ¿Hay texto para eso?
 
 ## Qué se agregó
 
+- **«Descarga la app ID Industrial»** (28-dic-2026, para aprobar): el párrafo es el primero de la
+  ficha de App Store y las 3 láminas son las de Google Play. No se usaron las capturas del
+  cliente ni las otras 3 láminas: enseñan «Gateway sin conexión», «188 críticas» o nombres de
+  personas. Si cambian las de la tienda, se cambian aquí.
 - **Banners:** Alarmas incendio y Sistemas contraincendios.
 - **Menú y banners:** ya llevan aquí. Antes iban a la sección de Inicio.
 - **Estilo:** `.servicio-etapas--rejilla` (etapas cortas en 2 columnas).
