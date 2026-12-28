@@ -412,10 +412,10 @@ include __DIR__ . '/../includes/navbar.php';
         <p>Infraestructura de conectividad para oficinas, plantas industriales, centros comerciales, universidades y espacios corporativos.</p>
         <?php idindustrial_banner([
           'pagina' => 'cableado',
-          'imagen' => 'assets/img/banner-cableado-estructurado-queretaro.webp',
+          'imagen' => 'assets/img/banner-cableado-panel-de-parcheo-queretaro.webp',
           'ancho' => 1920,
           'alto' => 640,
-          'alt' => 'Cableado estructurado: fila de racks con los cables amarillos peinados',
+          'alt' => 'Cableado estructurado: cables de red conectados a un panel de parcheo',
           'titulo' => 'Cableado estructurado',
           'texto' => 'Voz y datos, fibra óptica, racks, sites y servidores.',
           'enlace' => 'Conoce nuestro servicio de cableado estructurado',

@@ -12,18 +12,17 @@ require_once __DIR__ . '/paginas.php';
 function idindustrial_enlaces_orden(): array
 {
   return [
-    // Los dos ejemplos que dio el cliente.
-    'alarmas' => ['contraincendios', 'cctv', 'cableado'],
-    'contraincendios' => ['cctv', 'control-accesos', 'alarmas'],
+    // Orden que mandó el cliente el 28-dic-2026.
+    'alarmas' => ['contraincendios', 'cctv', 'control-accesos'],
+    'contraincendios' => ['bitacora', 'cctv', 'alarmas'],
+    'cctv' => ['cableado', 'control-accesos', 'bitacora'],
+    'control-accesos' => ['reloj-checador', 'cctv', 'cableado'],
+    'bitacora' => ['contraincendios', 'alarmas', 'cctv'],
+    'quienes-somos' => ['alarmas', 'cableado', 'contraincendios'],
+    'reloj-checador' => ['cctv', 'cableado', 'quienes-somos'],
 
-    // PROVISIONAL: falta que el cliente mande el orden de estas (01-PLAN, avance del 28-dic-2026).
-    'control-accesos' => ['reloj-checador', 'cctv', 'alarmas'],
-    'reloj-checador' => ['control-accesos', 'bitacora', 'cctv'],
-    'cctv' => ['control-accesos', 'cableado', 'alarmas'],
+    // PROVISIONAL: estas dos no vinieron en su lista.
     'cableado' => ['data-center', 'cctv', 'control-accesos'],
-    'bitacora' => ['alarmas', 'contraincendios', 'cctv'],
-    // Estas dos ya enlazan a cinco servicios en su texto: aquí van los que no están en esa lista.
-    'quienes-somos' => ['data-center', 'reloj-checador', 'bitacora'],
     'contacto' => ['quienes-somos', 'reloj-checador', 'bitacora'],
   ];
 }

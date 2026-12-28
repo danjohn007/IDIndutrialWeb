@@ -51,13 +51,13 @@ function idindustrial_datos(): array
 }
 
 // Quién atiende cada número. Las claves son de uso interno: nunca se imprimen en el sitio.
-// Un asesor en null es un número que falta: su página usa los generales mientras llega.
 function idindustrial_asesores(): array
 {
   return [
     'dan' => ['texto' => '+52 442 598 6318', 'tel' => '+524425986318'],
     'andres' => ['texto' => '+52 442 219 8567', 'tel' => '+524422198567'],
-    'elias' => null, // PENDIENTE: el cliente no ha dado su número.
+    'elias' => ['texto' => '+52 442 123 2732', 'tel' => '+524421232732'],
+    'dro' => ['texto' => '+52 442 449 9749', 'tel' => '+524424499749'],
   ];
 }
 
@@ -66,7 +66,7 @@ function idindustrial_asesores(): array
 function idindustrial_contacto(?string $pagina = null): array
 {
   $asignados = [
-    'quienes-somos' => ['dan'], // PROVISIONAL: «alguien más o Dan».
+    'quienes-somos' => ['dro'],
     'cableado' => ['elias'],
     'control-accesos' => ['elias'],
     'reloj-checador' => ['andres'],
@@ -78,12 +78,7 @@ function idindustrial_contacto(?string $pagina = null): array
   ];
 
   $asesores = idindustrial_asesores();
-  $telefonos = [];
-  foreach ($asignados[$pagina] ?? [] as $clave) {
-    if ($asesores[$clave] !== null) {
-      $telefonos[] = $asesores[$clave];
-    }
-  }
+  $telefonos = array_map(static fn(string $clave): array => $asesores[$clave], $asignados[$pagina] ?? []);
   if (!$telefonos) {
     $datos = idindustrial_datos();
     return ['telefonos' => $datos['telefonos'], 'whatsapp' => $datos['whatsapp']];

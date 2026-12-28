@@ -275,15 +275,15 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 
   | Página | Lleva a | Estado |
   |---|---|---|
-  | Alarmas | Mitigación, CCTV, Cableado | Ejemplo del cliente |
-  | Mitigación | CCTV, Control de accesos, Alarmas | Ejemplo del cliente |
-  | Control de accesos | Reloj checador, CCTV, Alarmas | Provisional |
-  | Reloj checador | Control de accesos, Bitácora ID, CCTV | Provisional |
-  | CCTV | Control de accesos, Cableado, Alarmas | Provisional |
-  | Cableado | Data Center, CCTV, Control de accesos | Provisional |
-  | Bitácora ID | Alarmas, Mitigación, CCTV | Provisional |
-  | Quiénes somos | Data Center, Reloj checador, Bitácora ID | Provisional |
-  | Contacto / Data Center | Quiénes somos, Reloj checador, Bitácora ID | Provisional |
+  | Alarmas | Mitigación, CCTV, Control de accesos | Del cliente |
+  | Mitigación | Bitácora ID, CCTV, Alarmas | Del cliente |
+  | CCTV | Cableado, Control de accesos, Bitácora ID | Del cliente |
+  | Control de accesos | Reloj checador, CCTV, Cableado | Del cliente |
+  | Bitácora ID | Mitigación, Alarmas, CCTV | Del cliente |
+  | Quiénes somos | Alarmas, Cableado, Mitigación | Del cliente |
+  | Reloj checador | CCTV, Cableado, Quiénes somos (DRO) | Del cliente |
+  | Cableado | Data Center, CCTV, Control de accesos | Provisional: no vino en la lista |
+  | Contacto / Data Center | Quiénes somos, Reloj checador, Bitácora ID | Provisional: no vino en la lista |
 
 - **Teléfonos por página** (`idindustrial_contacto()` en `includes/datos.php`): cambian el menú, el
   pie, los botones flotantes y los de WhatsApp. Los nombres son de uso interno y no se publican.
@@ -292,15 +292,15 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
   |---|---|---|
   | Reloj checador | Andrés | 442 219 8567 |
   | Alarmas, Mitigación, CCTV, Bitácora ID, Contacto | Dan y Andrés | 442 598 6318 y 442 219 8567 |
-  | Cableado, Control de accesos | Elías | **Falta.** Mientras, los dos de siempre |
-  | Quiénes somos | «Alguien más o Dan» | 442 598 6318, provisional |
+  | Cableado, Control de accesos | Elías | 442 123 2732 |
+  | Quiénes somos | DRO | 442 449 9749 |
   | Inicio, avisos legales y aire acondicionado | Generales | Los dos de siempre |
 
 - **14 banners nuevos** (`assets/img/banner-*`) y la portada de Bitácora ID, hechos con fotos que ya
   estaban en el repo, en grises, con el logo, el nombre del servicio y trazos en amarillo. Para
   cambiarles un texto: `docs/web-nueva/imagenes/`, pasos 1 a 3.
-- Falta: el orden de los enlaces, el número de Elías, quién atiende Quiénes somos y confirmar que el
-  442 219 8567 tiene WhatsApp (es el botón de Reloj checador).
+- Falta: el orden de Cableado y de Contacto, y confirmar que 442 219 8567, 442 123 2732 y
+  442 449 9749 tienen WhatsApp (son el botón de WhatsApp de sus páginas).
 
 ## 3. Lo que no depende del cliente y lo que sí
 
