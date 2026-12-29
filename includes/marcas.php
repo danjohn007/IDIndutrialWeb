@@ -15,9 +15,9 @@ function idindustrial_marcas_lista(): array
     'charofil' => ['nombre' => 'CHAROFIL', 'sitio' => 'https://charofil.mx/'],
     // El documento decía «STIQ»; el cliente confirmó que es STI, la de sellos cortafuego (29-dic-2026).
     'sti' => ['nombre' => 'STI', 'sitio' => 'https://www.stifirestop.com/es-mx/'],
-    // Sin logo: su enlace es el de una empresa de exposiciones. El cliente les compra servidores y equipo
-    // de cómputo; puede ser CT Internacional (ctonline.mx). Falta que lo confirme.
-    'et-international' => ['nombre' => 'ET International', 'sitio' => 'https://www.etglobal.com/'],
+    // El documento decía «ET International», con enlace a una empresa de exposiciones; el cliente confirmó
+    // que es CT Internacional, mayorista de cómputo (29-dic-2026). Su logo es el de su app.
+    'ct-internacional' => ['nombre' => 'CT Internacional', 'sitio' => 'https://ctonline.mx/'],
     // panduit.com.mx, el del documento, ya no abre (29-dic-2026): va el que ya usa Cableado.
     'panduit' => ['nombre' => 'Panduit', 'sitio' => 'https://www.panduit.com/latam/es/products.html'],
     // erreka.mx, el del documento, es un dominio estacionado (29-dic-2026): va el sitio oficial de México.
