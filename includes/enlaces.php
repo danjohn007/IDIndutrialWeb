@@ -24,7 +24,7 @@ function idindustrial_enlaces_orden(): array
     // misma página.
     'bitacora' => ['data-center', 'ojo-de-dios', 'alarmas', 'contraincendios'],
 
-    // PROVISIONAL: estas dos no vinieron en su lista.
+    // Estas dos no vinieron en su lista; las aprobó el 29-dic-2026.
     'cableado' => ['data-center', 'cctv', 'control-accesos'],
     'contacto' => ['quienes-somos', 'reloj-checador', 'bitacora'],
   ];

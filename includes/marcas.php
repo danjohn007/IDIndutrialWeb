@@ -25,7 +25,9 @@ function idindustrial_marcas_lista(): array
     'milwaukee' => ['nombre' => 'Milwaukee', 'sitio' => 'https://www.milwaukeetool.mx/'],
     'linkedpro' => ['nombre' => 'LinkedPro', 'sitio' => 'https://www.syscom.mx/products?query=linkedpro'],
     'zkteco' => ['nombre' => 'ZKTeco', 'sitio' => 'https://zktecolatinoamerica.com/'],
-    'accesspro' => ['nombre' => 'AccessPro', 'sitio' => 'https://accesspro.com.mx/'],
+    // AccessPRO es marca de Syscom. accesspro.com.mx, el del documento, es un instalador de la Ciudad de
+    // México con otro logo (29-dic-2026).
+    'accesspro' => ['nombre' => 'AccessPro', 'sitio' => 'https://www.syscom.mx/brand_categories/accesspro'],
     'dormakaba' => ['nombre' => 'Dormakaba', 'sitio' => 'https://www.dormakaba.com/mx-es'],
     'hid' => ['nombre' => 'HID Global', 'sitio' => 'https://www.hidglobal.com/es'],
     'honeywell' => ['nombre' => 'Fire-Lite de Honeywell', 'sitio' => 'https://buildings.honeywell.com/us/en/brands/our-brands/firelite'],

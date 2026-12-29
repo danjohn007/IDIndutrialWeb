@@ -20,6 +20,7 @@ sale del documento de Requisitos. En el código, cada cambio lleva un comentario
 | 10 | La lista de clientes no tiene encabezado | H2: «Empresas donde hemos instalado control de accesos» | Sin encabezado, la lista no entra al índice ni se entiende fuera de contexto. | |
 | 11 | «Sit Mobel & Conva» | «Sitmobel & Conva» | Requisitos: en CCTV se escribe así. Hay que usar un solo nombre. | |
 | 12 | Las líneas «CTA: …» | Botones con el mismo texto, que abren el formulario con Control de accesos ya elegido | Las líneas son instrucciones de diseño, no texto. | |
+| 13 | AccessPro: `accesspro.com.mx` | `syscom.mx/brand_categories/accesspro`, con su logo | AccessPRO es marca de Syscom. El sitio del PDF es de un instalador de la Ciudad de México, con otro logo. | |
 
 ## Preguntas abiertas
 
@@ -42,6 +43,6 @@ sale del documento de Requisitos. En el código, cada cambio lleva un comentario
 
 ## 29-dic-2026
 
-- **Logos.** Las fichas de Hikvision, ZKTeco, Dormakaba y HID Global llevan su logo, con el mismo enlace. Lo pidió el cliente. AccessPro va sin logo:
-  no se encontró uno confiable.
+- **Logos.** Las fichas de Hikvision, ZKTeco, Dormakaba y HID Global llevan su logo, con el mismo enlace. Lo pidió el cliente. El de AccessPro es el de la marca
+  de Syscom, que mandó Luis.
 - **5 imágenes más**, junto al texto. No cambia ninguna palabra.
