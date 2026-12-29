@@ -6,9 +6,9 @@ en `web-nueva`. Las reglas son las de [01-PLAN.md](01-PLAN.md) §1.
 
 | # | Lo que pidió | Parte | Estado |
 |---|---|---|---|
-| 1 | Bitácora ID: cambiar todo el contenido por el del PDF nuevo | 1 | Hecho; falta que el cliente apruebe las correcciones |
+| 1 | Bitácora ID: cambiar todo el contenido por el del PDF nuevo | 1 | Hecho; correcciones aprobadas por Luis |
 | 2 | Bitácora ID: más pantallas de la app, con las capturas nuevas en lugar de las que estaban | 1 | Hecho: 8 pantallas |
-| 3 | Página nueva en inglés, con su PDF | 1 | Hecho; falta que el cliente apruebe las correcciones |
+| 3 | Página nueva en inglés, con su PDF | 1 | Hecho, sin HVAC; correcciones aprobadas por Luis |
 | 4 | Logos en los listados de marcas, no solo el enlace | 1 | Hecho: 15 logos; 3 marcas van con su nombre |
 | 5 | 5 imágenes más en cada sección, junto al texto y sin cortarlo | 2 | Hecho: 45 imágenes |
 
@@ -86,5 +86,4 @@ junto al texto que ilustra. Se recorta la barra de estado del celular.
 
 - Los permisos para publicar logos de clientes.
 - Qué marcas son ET International y STIQ (ver `correcciones/cctv.md`), y sus logos y el de AccessPro.
-- Las correcciones y preguntas de `correcciones/bitacora-id.md` y `correcciones/ingles.md`.
 - El orden de los banners de Cableado y de Contacto.

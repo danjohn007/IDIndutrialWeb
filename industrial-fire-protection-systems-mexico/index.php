@@ -224,7 +224,8 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>Local Industrial Installation Experience for International Companies</h3>
         <p>Querétaro is an important location for manufacturing, logistics and corporate investment in Mexico. Companies establishing operations in the region need local suppliers who understand the coordination involved in industrial construction and facility infrastructure.</p>
         <p>ID Industrial operates from Querétaro and evaluates projects in the region according to their location, technical requirements and execution schedule.</p>
-        <p>Our project experience includes work in industrial facilities and corporate environments. Across our broader portfolio, services have included fire alarm systems, CCTV, structured cabling, server infrastructure, HVAC and other technical installations.</p>
+        <?php /* CORRECCIÓN: sin HVAC (Luis, 29-dic-2026): ya no se ofrece aire acondicionado como servicio aparte. */ ?>
+        <p>Our project experience includes work in industrial facilities and corporate environments. Across our broader portfolio, services have included fire alarm systems, CCTV, structured cabling, server infrastructure and other technical installations.</p>
         <p>Selected fire protection project experience:</p>
         <ul>
           <li><span><strong>Samsung EA:</strong> Fire alarm system and gas-based fire mitigation system.</span></li>
@@ -310,7 +311,6 @@ include __DIR__ . '/../includes/navbar.php';
           <section>
             <h4>Facility Infrastructure</h4>
             <ul>
-              <li>HVAC installation.</li>
               <li>Industrial environmental equipment.</li>
               <li>Related technical installation services.</li>
             </ul>
@@ -331,7 +331,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h4>Experience Across Industrial Environments</h4>
         <p>Our portfolio includes projects in manufacturing facilities, industrial buildings, corporate offices and specialized environments.</p>
         <h4>Multi-Disciplinary Installation Experience</h4>
-        <p>Our broader service experience covers fire alarm systems, CCTV, structured cabling, server infrastructure, HVAC and other technical installations.</p>
+        <p>Our broader service experience covers fire alarm systems, CCTV, structured cabling, server infrastructure and other technical installations.</p>
         <h4>Experienced Installation Teams</h4>
         <p>We work with installation crews experienced in technical projects and on-site coordination.</p>
         <h4>Technical Documentation</h4>
