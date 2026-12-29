@@ -320,8 +320,10 @@ prueba del formulario, y en Search Console volver a enviar el sitemap y pedir la
 
 **Pedido del 29-dic-2026:** contenido nuevo de Bitácora ID, página en inglés, más pantallas de la
 app, logos de marcas y 5 imágenes más por página. Todo está en [02-PLAN-29-DIC.md](02-PLAN-29-DIC.md):
-qué se hizo, cómo y qué falta que conteste el cliente. Hecho en local; falta que Luis suba el
-paquete `PAQUETE_WEB_NUEVA_2026-12-29` a cPanel, y probar ahí las 301 de `/bitacora-id/`.
+qué se hizo, cómo y qué falta que conteste el cliente. **Publicado el 29-dic-2026**
+(paquete `PAQUETE_WEB_NUEVA_2026-12-29`, commit `8bc5196`) y revisado en vivo: 13 páginas idénticas
+al repo, enlaces, imágenes y las 301. Falta enviar el sitemap y pedir la indexación de las dos URL
+nuevas en Search Console.
 
 ## 3. Lo que no depende del cliente y lo que sí
 
