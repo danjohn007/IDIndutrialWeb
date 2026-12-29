@@ -325,6 +325,9 @@ qué se hizo, cómo y qué falta que conteste el cliente. **Publicado el 29-dic-
 al repo, enlaces, imágenes y las 301. Falta enviar el sitemap y pedir la indexación de las dos URL
 nuevas en Search Console.
 
+El mismo día se publicó y revisó el paquete `PAQUETE_WEB_NUEVA_2026-12-29_B` (commit `9d5fff8`): en
+CCTV, «STIQ» es STI y «ET International» es CT Internacional, con logo y enlace.
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.
