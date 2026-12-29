@@ -283,8 +283,8 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
   | Bitácora ID | Mitigación, Alarmas, CCTV | Del cliente |
   | Quiénes somos | Alarmas, Cableado, Mitigación | Del cliente |
   | Reloj checador | CCTV, Cableado, Quiénes somos (DRO) | Del cliente |
-  | Cableado | Data Center, CCTV, Control de accesos | Provisional: no vino en la lista |
-  | Contacto / Data Center | Quiénes somos, Reloj checador, Bitácora ID | Provisional: no vino en la lista |
+  | Cableado | Data Center, CCTV, Control de accesos | Confirmado el 29-dic-2026 |
+  | Contacto / Data Center | Quiénes somos, Reloj checador, Bitácora ID | Confirmado el 29-dic-2026 |
 
 - **Teléfonos por página** (`idindustrial_contacto()` en `includes/datos.php`): cambian el menú, el
   pie, los botones flotantes y los de WhatsApp. Los nombres son de uso interno y no se publican.
@@ -300,7 +300,6 @@ la rama publicada. El texto de las páginas no cambia: solo envoltorios y CSS.
 - **14 banners nuevos** (`assets/img/banner-*`) y la portada de Bitácora ID, hechos con fotos que ya
   estaban en el repo, en grises, con el logo, el nombre del servicio y trazos en amarillo. Para
   cambiarles un texto: `docs/web-nueva/imagenes/`, pasos 1 a 3.
-- Falta: el orden de Cableado y de Contacto.
 
 **Publicado el 28-dic-2026** (paquete `PAQUETE_WEB_NUEVA_2026-12-28`, commit `f5c99ce`). Revisado en
 vivo: 13 páginas, enlaces, imágenes, teléfonos, GTM y la 301 de `/contacto/`. Falta: solicitud de
@@ -331,6 +330,10 @@ CCTV, «STIQ» es STI y «ET International» es CT Internacional, con logo y enl
 **«Nada de HVAC» (cliente, 29-dic-2026):** sale de Inicio (frase, título y las dos obras que solo eran
 HVAC) y de Términos (paquete `_C`, publicado y revisado). De Data Center sale la línea «Integración con
 HVAC…» (Luis la quitó a mano en cPanel; revisado); se queda el enfriamiento del propio centro de datos.
+
+**Analítica (29-dic-2026):** el cliente dijo que faltaba Google Analytics; ya estaba. Comprobado en vivo:
+las 13 páginas mandan una `page_view` a `G-T3Z9T30JQR`, y WhatsApp, teléfono y correo su evento. Las
+páginas nuevas no necesitan nada más. Falta darle acceso al cliente en GA4.
 
 ## 3. Lo que no depende del cliente y lo que sí
 

@@ -86,4 +86,3 @@ junto al texto que ilustra. Se recorta la barra de estado del celular.
 
 - Los permisos para publicar logos de clientes.
 - El logo de AccessPro.
-- El orden de los banners de Cableado y de Contacto.
