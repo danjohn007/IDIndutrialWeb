@@ -68,7 +68,7 @@ $clientes = [
 
 $proveedores = [
   'Distribución y tecnología:' => ['adises', 'syscom', 'hikvision', 'ubiquiti'],
-  'Canalización, cableado e infraestructura:' => ['charofil', 'stiq', 'et-international', 'panduit', 'erreka', 'milwaukee', 'linkedpro'],
+  'Canalización, cableado e infraestructura:' => ['charofil', 'sti', 'et-international', 'panduit', 'erreka', 'milwaukee', 'linkedpro'],
 ];
 
 $enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'cctv');

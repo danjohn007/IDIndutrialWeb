@@ -13,9 +13,10 @@ function idindustrial_marcas_lista(): array
     'hikvision' => ['nombre' => 'Hikvision', 'sitio' => 'https://www.hikvision.com/mx/'],
     'ubiquiti' => ['nombre' => 'Ubiquiti', 'sitio' => 'https://mx.store.ui.com/mx/es'],
     'charofil' => ['nombre' => 'CHAROFIL', 'sitio' => 'https://charofil.mx/'],
-    // Sin enlace en el documento del cliente, y no se encontró su sitio.
-    'stiq' => ['nombre' => 'STIQ', 'sitio' => null],
-    // Sin logo: su enlace es el de una empresa de exposiciones. Falta que el cliente lo confirme.
+    // El documento decía «STIQ»; el cliente confirmó que es STI, la de sellos cortafuego (29-dic-2026).
+    'sti' => ['nombre' => 'STI', 'sitio' => 'https://www.stifirestop.com/es-mx/'],
+    // Sin logo: su enlace es el de una empresa de exposiciones. El cliente les compra servidores y equipo
+    // de cómputo; puede ser CT Internacional (ctonline.mx). Falta que lo confirme.
     'et-international' => ['nombre' => 'ET International', 'sitio' => 'https://www.etglobal.com/'],
     // panduit.com.mx, el del documento, ya no abre (29-dic-2026): va el que ya usa Cableado.
     'panduit' => ['nombre' => 'Panduit', 'sitio' => 'https://www.panduit.com/latam/es/products.html'],

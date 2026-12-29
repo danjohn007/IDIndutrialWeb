@@ -19,16 +19,14 @@ un comentario `CORRECCIÓN`.
 | 8 | Proveedores: solo el nombre con su enlace | Cada uno con su logo y el mismo enlace | Pedido del cliente, 29-dic-2026. | |
 | 9 | Panduit: `panduit.com.mx` | `panduit.com/latam/es/products.html` | El del PDF ya no abre. Es el mismo que usa Cableado. | |
 | 10 | ERREKA: `erreka.mx` | `access.erreka.com/mx/`, con su logo | El dominio del PDF está estacionado: abre publicidad. El nuevo es el sitio oficial en México, con planta en El Marqués; Luis lo encontró. | |
+| 11 | «STIQ», sin enlace | «STI», con su logo y `stifirestop.com/es-mx/` | Errata: el cliente confirmó que es STI (Specified Technologies), la de sellos cortafuego. | Cliente, 29-dic-2026 |
 
 ## Preguntas abiertas
 
 - **ET International.** El PDF la enlaza a `etglobal.com`, que es una empresa de exposiciones: se dejó
   como venía, sin logo. `etinternational.ae` tampoco es: vende refacciones para turbinas de gas, en
-  Dubái. ¿Qué producto le compran y cómo viene el nombre en la factura?
-- **STIQ.** El PDF solo trae el nombre. La única STIQ que se encontró (`stiq.com`) es una asociación
-  de fabricantes de Quebec, no una marca. Posible errata de **STI** (Specified Technologies Inc.,
-  `stifirestop.com`), que hace pasos de cable con sello cortafuego: sin confirmar.
-
+  Dubái. El cliente dice que les compra servidores y equipo de cómputo: puede ser **CT Internacional**
+  (`ctonline.mx`), mayorista mexicano con sucursal en Querétaro. ¿Es esa?
 - **Novotech Aeropuerto I y Novotech Aeropuerto.** El PDF trae los dos como parques distintos. El
   enlace del segundo abre «NOVOTECH SI NOW Aeropuerto». ¿Son dos parques, o es el mismo? Si es el
   mismo, se queda una sola fila.
