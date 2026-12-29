@@ -31,6 +31,7 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 | 17 | Las demás líneas «CTA: …» | Botón (evaluación del alcance y evaluación preliminar) o enlace (requerimientos eléctricos, cableado, commissioning) con el mismo texto, sin el punto final | Igual. El de cableado abre el formulario con «Cableado estructurado». | |
 | 18 | La lista final de «Servicios especializados» | Cada servicio con un banner a su página; «Servidores y sites en Qro» con un enlace a la sección de racks y sites de Cableado | 00-QUE-PIDEN §3.2 (banners). | |
 | 19 | Ejemplo de JSON-LD con `"url": "https://idindustrial.com.mx/construccion-data-center/"` | La URL de la página; el proveedor se cita por `@id` | 00-QUE-PIDEN §3.2 y §4. | |
+| 20 | «Integración con HVAC y sistemas de control cuando corresponda.» | Se quita | El cliente pidió «nada de HVAC». El enfriamiento del propio centro de datos se queda. | Cliente, 29-dic-2026 |
 
 ## Preguntas abiertas
 

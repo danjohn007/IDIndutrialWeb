@@ -329,8 +329,8 @@ El mismo día se publicó y revisó el paquete `PAQUETE_WEB_NUEVA_2026-12-29_B` 
 CCTV, «STIQ» es STI y «ET International» es CT Internacional, con logo y enlace.
 
 **«Nada de HVAC» (cliente, 29-dic-2026):** sale de Inicio (frase, título y las dos obras que solo eran
-HVAC) y de Términos. En Data Center se queda el enfriamiento del propio centro de datos, y una línea
-que dice «Integración con HVAC y sistemas de control», por confirmar. Paquete `_C`, por subir.
+HVAC) y de Términos (paquete `_C`, publicado y revisado). De Data Center sale la línea «Integración con
+HVAC…» (paquete `_D`, por subir); se queda el enfriamiento del propio centro de datos.
 
 ## 3. Lo que no depende del cliente y lo que sí
 

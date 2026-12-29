@@ -313,13 +313,13 @@ include __DIR__ . '/../includes/navbar.php';
         <h3>¿Cuáles son las opciones seguras de supresión de incendios en Data Centers?</h3>
         <p>Las opciones de supresión para data centers pueden incluir agentes limpios diseñados para proteger equipos electrónicos, sistemas de preacción con rociadores y otras soluciones aprobadas conforme al análisis de riesgo y la normativa aplicable. La selección depende del volumen del recinto, ocupación, hermeticidad, riesgos eléctricos, presencia de personal y estrategia de protección del edificio. También debe integrarse con detección temprana, alarmas, secuencias de liberación, señalización y procedimientos de seguridad. El diseño debe ser realizado y validado por especialistas en protección contra incendios.</p>
         <h3>Integración de detección, alarma y mitigación de incendios</h3>
+        <?php /* CORRECCIÓN: se quita «Integración con HVAC y sistemas de control cuando corresponda» (cliente, 29-dic-2026: nada de HVAC). */ ?>
         <p>El alcance técnico puede considerar:</p>
         <ul>
           <li>Detección de humo convencional o de alta sensibilidad, según el diseño.</li>
           <li>Paneles de alarma contra incendios.</li>
           <li>Dispositivos de notificación.</li>
           <li>Sistemas de supresión apropiados para el riesgo.</li>
-          <li>Integración con HVAC y sistemas de control cuando corresponda.</li>
           <li>Señalización y dispositivos de descarga.</li>
           <li>Lógicas de liberación y abortado, si aplican.</li>
           <li>Pruebas funcionales y documentación.</li>
