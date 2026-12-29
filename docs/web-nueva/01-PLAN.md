@@ -331,6 +331,9 @@ CCTV, «STIQ» es STI y «ET International» es CT Internacional, con logo y enl
 HVAC) y de Términos (paquete `_C`, publicado y revisado). De Data Center sale la línea «Integración con
 HVAC…» (Luis la quitó a mano en cPanel; revisado); se queda el enfriamiento del propio centro de datos.
 
+**AccessPro (29-dic-2026):** logo y enlace de la marca en Syscom. Paquete `_E`, publicado y revisado en
+vivo. Con esto no queda nada por subir.
+
 **Analítica (29-dic-2026):** el cliente dijo que faltaba Google Analytics; ya estaba. Comprobado en vivo:
 las 13 páginas mandan una `page_view` a `G-T3Z9T30JQR`, y WhatsApp, teléfono y correo su evento. Las
 páginas nuevas no necesitan nada más. Falta darle acceso al cliente en GA4.
