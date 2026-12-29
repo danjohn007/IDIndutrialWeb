@@ -1115,6 +1115,9 @@ Estado al 14-dic-2026. Las cerradas se quedan para que se vea qué se decidió.
 
 ## 9. Tarea aparte: Google Analytics en `domunhotel.com`
 
+> Hecho el 29-dic-2026, con GA4 directo (sin Tag Manager). Visto en Tiempo real: visitas, clic en
+> Reservar y clic en WhatsApp. El código no vive en este repo.
+
 Pasos generales. Los accesos de cPanel no se escriben en el repo ni en este documento.
 
 1. **Antes de tocar nada:** respaldo del sitio desde cPanel (Respaldo o Administrador de archivos →
