@@ -330,7 +330,7 @@ CCTV, «STIQ» es STI y «ET International» es CT Internacional, con logo y enl
 
 **«Nada de HVAC» (cliente, 29-dic-2026):** sale de Inicio (frase, título y las dos obras que solo eran
 HVAC) y de Términos (paquete `_C`, publicado y revisado). De Data Center sale la línea «Integración con
-HVAC…» (paquete `_D`, por subir); se queda el enfriamiento del propio centro de datos.
+HVAC…» (Luis la quitó a mano en cPanel; revisado); se queda el enfriamiento del propio centro de datos.
 
 ## 3. Lo que no depende del cliente y lo que sí
 
