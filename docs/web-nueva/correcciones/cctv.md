@@ -18,13 +18,16 @@ un comentario `CORRECCIÓN`.
 | 7 | Nombres de imagen con mayúsculas y acentos (`camaras-seguridad-con-IA.webp`, `Instalación-de-cámaras-seguridad-Parque-Industrial-Querétaro.webp`) | `camaras-seguridad-con-ia.webp`, `instalacion-camaras-seguridad-parque-industrial-queretaro.webp` | Requisitos: en una URL, minúsculas y sin acentos. | |
 | 8 | Proveedores: solo el nombre con su enlace | Cada uno con su logo y el mismo enlace | Pedido del cliente, 29-dic-2026. | |
 | 9 | Panduit: `panduit.com.mx` | `panduit.com/latam/es/products.html` | El del PDF ya no abre. Es el mismo que usa Cableado. | |
-| 10 | ERREKA: `erreka.mx` | Sin enlace | El dominio está estacionado: abre publicidad, no a la marca. | |
+| 10 | ERREKA: `erreka.mx` | `access.erreka.com/mx/`, con su logo | El dominio del PDF está estacionado: abre publicidad. El nuevo es el sitio oficial en México, con planta en El Marqués; Luis lo encontró. | |
 
 ## Preguntas abiertas
 
-- **ET International, ERREKA y STIQ.** ET International apunta a `etglobal.com`, que es una empresa de
-  exposiciones: se dejó como venía, sin logo. ¿Cuál es el sitio correcto de cada una? Con él se pone
-  también su logo.
+- **ET International.** El PDF la enlaza a `etglobal.com`, que es una empresa de exposiciones: se dejó
+  como venía, sin logo. `etinternational.ae` tampoco es: vende refacciones para turbinas de gas, en
+  Dubái. ¿Qué producto le compran y cómo viene el nombre en la factura?
+- **STIQ.** El PDF solo trae el nombre. La única STIQ que se encontró (`stiq.com`) es una asociación
+  de fabricantes de Quebec, no una marca. Posible errata de **STI** (Specified Technologies Inc.,
+  `stifirestop.com`), que hace pasos de cable con sello cortafuego: sin confirmar.
 
 - **Novotech Aeropuerto I y Novotech Aeropuerto.** El PDF trae los dos como parques distintos. El
   enlace del segundo abre «NOVOTECH SI NOW Aeropuerto». ¿Son dos parques, o es el mismo? Si es el

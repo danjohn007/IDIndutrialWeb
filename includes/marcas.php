@@ -19,8 +19,8 @@ function idindustrial_marcas_lista(): array
     'et-international' => ['nombre' => 'ET International', 'sitio' => 'https://www.etglobal.com/'],
     // panduit.com.mx, el del documento, ya no abre (29-dic-2026): va el que ya usa Cableado.
     'panduit' => ['nombre' => 'Panduit', 'sitio' => 'https://www.panduit.com/latam/es/products.html'],
-    // erreka.mx, el del documento, es un dominio estacionado (29-dic-2026): va sin enlace.
-    'erreka' => ['nombre' => 'ERREKA', 'sitio' => null],
+    // erreka.mx, el del documento, es un dominio estacionado (29-dic-2026): va el sitio oficial de México.
+    'erreka' => ['nombre' => 'ERREKA', 'sitio' => 'https://access.erreka.com/mx/'],
     'milwaukee' => ['nombre' => 'Milwaukee', 'sitio' => 'https://www.milwaukeetool.mx/'],
     'linkedpro' => ['nombre' => 'LinkedPro', 'sitio' => 'https://www.syscom.mx/products?query=linkedpro'],
     'zkteco' => ['nombre' => 'ZKTeco', 'sitio' => 'https://zktecolatinoamerica.com/'],

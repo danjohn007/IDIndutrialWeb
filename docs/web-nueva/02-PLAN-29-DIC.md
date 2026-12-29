@@ -9,7 +9,7 @@ en `web-nueva`. Las reglas son las de [01-PLAN.md](01-PLAN.md) §1.
 | 1 | Bitácora ID: cambiar todo el contenido por el del PDF nuevo | 1 | Hecho; falta que el cliente apruebe las correcciones |
 | 2 | Bitácora ID: más pantallas de la app, con las capturas nuevas en lugar de las que estaban | 1 | Hecho: 8 pantallas |
 | 3 | Página nueva en inglés, con su PDF | 1 | Hecho; falta que el cliente apruebe las correcciones |
-| 4 | Logos en los listados de marcas, no solo el enlace | 1 | Hecho: 14 logos; 4 marcas van con su nombre |
+| 4 | Logos en los listados de marcas, no solo el enlace | 1 | Hecho: 15 logos; 3 marcas van con su nombre |
 | 5 | 5 imágenes más en cada sección, junto al texto y sin cortarlo | 2 | Hecho: 45 imágenes |
 
 Fuentes: «SEO & GEO Bitácora ID programa interno de protección civil.pdf», «SEO & GEO Industrial
@@ -63,7 +63,7 @@ junto al texto que ilustra. Se recorta la barra de estado del celular.
   (componentes), sobre una ficha blanca y con el mismo enlace.
 - Los archivos salen del sitio oficial de cada marca; los de Hikvision, HID y Ubiquiti, del de
   Syscom, su distribuidor. Viven en `assets/img/marcas/`. La lista está en `includes/marcas.php`.
-- Sin logo confiable, con su nombre: STIQ, ET International, ERREKA y AccessPro. Para ponerle logo a
+- Sin logo confiable, con su nombre: STIQ, ET International y AccessPro. Para ponerle logo a
   una, basta guardar `assets/img/marcas/<clave>.webp` (480 × 200).
 - Los **clientes** no llevan logo: falta su permiso por escrito (00-QUE-PIDEN §8.2, punto 4).
 
@@ -85,7 +85,6 @@ junto al texto que ilustra. Se recorta la barra de estado del celular.
 ## Lo que falta que conteste el cliente
 
 - Los permisos para publicar logos de clientes.
-- Los enlaces de ET International, ERREKA y STIQ (ver `correcciones/cctv.md`), y los logos de esas
-  tres y de AccessPro.
+- Qué marcas son ET International y STIQ (ver `correcciones/cctv.md`), y sus logos y el de AccessPro.
 - Las correcciones y preguntas de `correcciones/bitacora-id.md` y `correcciones/ingles.md`.
 - El orden de los banners de Cableado y de Contacto.
