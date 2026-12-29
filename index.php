@@ -61,6 +61,7 @@ $slides = [
 // orden, en lugar de la zona y la ubicación en Maps. Solo se pone en mayúscula la primera letra de
 // cada trabajo. Después pidió quitar Feyel; agregar «Control de accesos» a Pollux, PSSL, Sit Mobel,
 // Daechang, Hansol y AB Mexco, y a Hansol también «Sistema de ambientación y sonido».
+// El 29-dic-2026 pidió «nada de HVAC»: salen DRenc Monterrey y Deadong HEMEX, que solo tenían eso.
 $clientes = [
   ['AIQ', ['Desarrollo de aplicación móvil', 'CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo']],
   ['Michelin', ['Desarrollo de software']],
@@ -70,11 +71,9 @@ $clientes = [
   ['Samsung EA', ['Sistema de alarmas contraincendios', 'Sistema de mitigación de incendios a base de gases']],
   ['Daechang', ['CCTV', 'Cableado estructurado', 'Servidores', 'Póliza de mantenimiento equipo de cómputo', 'Sistema de alarmas contraincendios', 'Diseño, equipamiento e instalación de site', 'Control de accesos']],
   ['Cideteq', ['Diagnóstico fibra óptica']],
-  ['DRenc Monterrey', ['Instalación de HVAC']],
   ['Hansol Technics', ['Sistema de alarma contraincendios', 'CCTV industrial', 'Equipo de ambientación industrial', 'Sistema de ambientación y sonido', 'Control de accesos']],
   ['Woshing', ['CCTV industrial']],
   ['AB Mexco', ['CCTV industrial', 'Equipo de ambientación industrial', 'Cableado estructurado', 'Diseño, equipamiento e instalación de site', 'Control de accesos']],
-  ['Deadong HEMEX', ['Instalación de HVAC industrial']],
   ['Harman Querétaro', ['CCTV']],
   ['SCHERDEL WIESAUPLAST', ['Mantenimiento correctivo a sistema de alarma contraincendio']],
 ];
@@ -220,12 +219,12 @@ include __DIR__ . '/includes/navbar.php';
 
       <section aria-labelledby="data-centers">
         <div class="banda__titulo">
-        <h2 id="data-centers">Data centers, sites y climatización</h2>
+        <h2 id="data-centers">Data centers y sites</h2>
         <?php idindustrial_ilustracion('racks-cable-amarillo-data-center', 'Fila de racks con cable amarillo y logo de ID Industrial', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
-        <?php /* CORRECCIÓN: decía «Data Centers, Sites, Sistemas de refrigeración…, HVAC…», con mayúsculas de más y sin «y» antes del último elemento. */ ?>
-        <p>Diseñamos, instalamos y ponemos en marcha data centers, sites, sistemas de refrigeración en procesos productivos y HVAC en oficinas de naves industriales.</p>
+        <?php /* CORRECCIÓN: decía «Data Centers, Sites, Sistemas de refrigeración…, HVAC…», con mayúsculas de más y sin «y» antes del último elemento. El cliente pidió quitar HVAC el 29-dic-2026. */ ?>
+        <p>Diseñamos, instalamos y ponemos en marcha data centers, sites y sistemas de refrigeración en procesos productivos.</p>
         <?php idindustrial_banner([
           'pagina' => 'data-center',
           'imagen' => 'assets/img/data-center-racks-servidores-queretaro.webp',

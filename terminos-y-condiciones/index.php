@@ -32,7 +32,7 @@ include __DIR__ . '/../includes/navbar.php';
       <?php idindustrial_migas($migas, $basePath); ?>
       <p class="eyebrow">ID Industrial</p>
       <h1><span>Términos y</span><span>condiciones</span></h1>
-      <p>Última actualización: 28 de julio de 2026.</p>
+      <p>Última actualización: 29 de diciembre de 2026.</p>
     </div>
   </section>
 
@@ -40,7 +40,7 @@ include __DIR__ . '/../includes/navbar.php';
     <div class="container legal-layout">
       <article class="legal-copy reveal">
         <h2>Uso del sitio</h2>
-        <p>Al navegar en este sitio aceptas utilizar la información de forma lícita y respetuosa. El contenido se ofrece para presentar servicios de ingeniería, infraestructura industrial, seguridad, HVAC, cableado, CCTV y soluciones relacionadas.</p>
+        <p>Al navegar en este sitio aceptas utilizar la información de forma lícita y respetuosa. El contenido se ofrece para presentar servicios de ingeniería, infraestructura industrial, seguridad, cableado, CCTV y soluciones relacionadas.</p>
 
         <h3>Información comercial</h3>
         <p>Las descripciones, imágenes, alcances y referencias técnicas son informativas. Cada proyecto requiere levantamiento, validación técnica y propuesta específica antes de confirmar precios, tiempos, marcas, disponibilidad o condiciones de servicio.</p>

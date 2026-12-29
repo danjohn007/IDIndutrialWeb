@@ -19,7 +19,7 @@ cada una se deshace con solo cambiar la línea si el cliente no la aprueba.
 | 4 | «IDF’s, servidores, repetidores, nodos de red, antenas wiFi de punto a punto» | «IDF, servidores, repetidores, nodos de red y antenas WiFi de punto a punto» | Apóstrofo, «WiFi» y la «y» antes del último elemento. | |
 | 5 | «con lo que garantizarás una infalible comunicación» | «con lo que tendrás una comunicación confiable» | «Garantizar» e «infalible» son promesas sin respaldo (Requisitos, punto 7). | |
 | 6 | «nuestra app móvil: Bitácora ID puedes recibir» | «nuestra app móvil Bitácora ID puedes recibir» | Los dos puntos cortaban la frase. | |
-| 7 | «Data Centers, Sites, Sistemas de refrigeración…, HVAC en oficinas» | «data centers, sites, sistemas de refrigeración… y HVAC en oficinas» | Mayúsculas de más y la «y» antes del último elemento. | |
+| 7 | «Data Centers, Sites, Sistemas de refrigeración…, HVAC en oficinas» | «data centers, sites y sistemas de refrigeración en procesos productivos», sin HVAC ni «climatización» en el título | Mayúsculas de más y la «y». El cliente pidió «nada de HVAC» el 29-dic-2026; salen también DRenc Monterrey y Deadong HEMEX, que solo tenían ese trabajo. | Cliente, 29-dic-2026 |
 | 8 | «…con manufactura 4.0 ¡Sin una mayor inversión!» | «…con manufactura 4.0.» | Promesa sin respaldo (Requisitos, punto 7). | |
 | 9 | «una app para iOS & Android que envía alertas… y brigadas de evaluación» | «…para iOS y Android… y brigadas de evaluación.» | «&» y el punto final. | |
 | 10 | «Asimismo nuestra tecnología… IIoT (Industrial Internet of Things) además de… actuadores, válvulas.» | «Asimismo, nuestra tecnología… IIoT (Industrial Internet of Things), además de… actuadores y válvulas.» | Comas y la «y» antes del último elemento. | |

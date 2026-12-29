@@ -328,6 +328,10 @@ nuevas en Search Console.
 El mismo día se publicó y revisó el paquete `PAQUETE_WEB_NUEVA_2026-12-29_B` (commit `9d5fff8`): en
 CCTV, «STIQ» es STI y «ET International» es CT Internacional, con logo y enlace.
 
+**«Nada de HVAC» (cliente, 29-dic-2026):** sale de Inicio (frase, título y las dos obras que solo eran
+HVAC) y de Términos. En Data Center se queda el enfriamiento del propio centro de datos, y una línea
+que dice «Integración con HVAC y sistemas de control», por confirmar. Paquete `_C`, por subir.
+
 ## 3. Lo que no depende del cliente y lo que sí
 
 **Se puede hacer ya:** pasos 1 y 2, y del paso 3 todo menos los huecos marcados.
