@@ -12,13 +12,15 @@ $paginaActual = 'cableado'; // clave de paginas.php: con ella salen sus teléfon
 // description le faltaba la «y» antes del último elemento.
 $title = 'Cableado estructurado en Querétaro | ID Industrial';
 $description = 'Instalación de cableado estructurado, fibra óptica, racks, sites, servidores y CCTV para naves industriales, hospitales y corporativos en Querétaro.';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../../includes/datos.php';
 require_once __DIR__ . '/../../includes/paginas.php';
 require_once __DIR__ . '/../../includes/banner.php';
+require_once __DIR__ . '/../../includes/ilustracion.php';
 require_once __DIR__ . '/../../includes/enlaces.php';
 require_once __DIR__ . '/../../includes/portada.php';
+require_once __DIR__ . '/../../includes/marcas.php';
 
 // Imágenes propias (la primera es la portada): los 3 slides del cliente (28-dic-2026), con los títulos de «Slides II Web ID
 // industrial.docx». CORRECCIÓN: los títulos en mayúsculas van en minúsculas.
@@ -150,6 +152,7 @@ include __DIR__ . '/../../includes/navbar.php';
       <section aria-labelledby="voz-datos">
         <div class="banda__titulo">
         <h2 id="voz-datos">Instalación de cableado estructurado de voz y datos para empresas</h2>
+        <?php idindustrial_ilustracion('panel-parcheo-cables-red', 'Panel de parcheo con cables de red blancos y amarillos', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Desarrollamos instalaciones de cableado estructurado para conectar estaciones de trabajo, equipos de comunicación, impresoras, cámaras IP, puntos de acceso inalámbricos, servidores y dispositivos de red.</p>
@@ -206,6 +209,7 @@ include __DIR__ . '/../../includes/navbar.php';
           <li>Fusión y pruebas, según alcance contratado.</li>
         </ul>
         <h3>Selección de fibra óptica para enlaces empresariales</h3>
+        <?php idindustrial_ilustracion('fibra-optica-conectores-industrial', 'Conectores de fibra óptica en un equipo de red', 'lado', $basePath); ?>
         <p>La selección entre fibra monomodo y multimodo depende de distancia, velocidad, transceptores, presupuesto óptico, arquitectura de red y condiciones de instalación.</p>
         <p>Para enlaces entre edificios y recorridos exteriores se suele evaluar fibra monomodo con construcción apropiada para instalación exterior y canalización subterránea. Para enlaces internos de menor distancia puede evaluarse fibra multimodo, según los equipos y velocidades requeridas.</p>
         <?php $ctaEnlace('Solicita un levantamiento para tus enlaces de fibra óptica', $enlaceFibra); ?>
@@ -257,6 +261,7 @@ include __DIR__ . '/../../includes/navbar.php';
       <section aria-labelledby="naves-industriales">
         <div class="banda__titulo">
         <h2 id="naves-industriales">Cableado estructurado para naves industriales y plantas de manufactura</h2>
+        <?php idindustrial_ilustracion('fibra-optica-planta-automatizada', 'Fibra óptica en primer plano y un brazo robótico al fondo de una planta', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>La infraestructura de comunicaciones de una planta industrial debe responder a las condiciones físicas y operativas del inmueble.</p>
@@ -407,6 +412,7 @@ include __DIR__ . '/../../includes/navbar.php';
         <p>Para una instalación de cableado estructurado, la selección de materiales debe responder al diseño, las condiciones del inmueble, la categoría requerida, la capacidad de crecimiento y los estándares establecidos para el proyecto.</p>
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): decía «En la información de proveeduría compartida por ID Industrial destacan SYSCOM (https://www.syscom.mx), CHAROFIL y Panduit…»: es redacción interna. */ ?>
         <p>Trabajamos con <?php echo $externo($syscom, 'SYSCOM'); ?>, <?php echo $externo($charofil, 'CHAROFIL'); ?> y <?php echo $externo($panduit, 'Panduit'); ?>, además de <?php echo $externo($linkedpro, 'LinkedPRO'); ?> y otros proveedores de infraestructura.</p>
+        <?php idindustrial_marcas(['syscom', 'charofil', 'panduit', 'linkedpro'], $basePath); ?>
         </div>
       </section>
 
@@ -415,6 +421,7 @@ include __DIR__ . '/../../includes/navbar.php';
       <section aria-labelledby="oficinas-corporativas">
         <div class="banda__titulo">
         <h2 id="oficinas-corporativas">Cableado estructurado para edificios y oficinas corporativas</h2>
+        <?php idindustrial_ilustracion('tecnico-organiza-cables-rack', 'Técnico ordena los cables de un rack', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Instalamos infraestructura de voz y datos para edificios corporativos, oficinas administrativas y espacios empresariales.</p>
@@ -480,6 +487,7 @@ include __DIR__ . '/../../includes/navbar.php';
         </ul>
         <h3>¿Cómo diseñar una red de un edificio nuevo con redundancia de fibra óptica?</h3>
         <p>El diseño debe definir una arquitectura de backbone con enlaces redundantes, rutas físicas diferenciadas cuando sea posible, equipos de distribución compatibles y mecanismos de recuperación ante fallas.</p>
+        <?php idindustrial_ilustracion('rack-cableado-amarillo-site', 'Racks de un site con el cableado amarillo peinado', 'lado-izquierda', $basePath); ?>
         <p>La redundancia lógica no garantiza continuidad si los enlaces comparten la misma canalización o punto físico de falla. Por ello, el diseño debe considerar recorridos, registros, cuartos de comunicaciones, capacidad de los enlaces y tiempos de recuperación requeridos.</p>
         <h3>¿Todos los puntos de red deben llegar al cuarto de servidores o conviene instalar un switch por zona con fibra?</h3>
         <p>Depende de las dimensiones del inmueble, distancias, cantidad de puntos y arquitectura de red. En edificios industriales y corporativos puede utilizarse una arquitectura jerárquica con cuartos de telecomunicaciones por zona o nivel, conectados mediante fibra óptica al cuarto principal.</p>

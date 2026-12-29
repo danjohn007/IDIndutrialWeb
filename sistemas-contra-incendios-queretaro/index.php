@@ -13,11 +13,12 @@ $paginaActual = 'contraincendios'; // clave de paginas.php: con ella salen sus t
 // CORRECCIÓN (Requisitos): title con la marca y description con punto final.
 $title = 'Sistemas contra incendios en Querétaro | ID Industrial';
 $description = 'Ingeniería e instalación de sistemas contra incendios para naves industriales, hospitales, data centers y corporativos en Querétaro.';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/ilustracion.php';
 require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 
@@ -229,6 +230,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h2 id="hidrantes">Instalación de hidrantes contra incendio y redes hidráulicas</h2>
         </div>
         <div class="banda__cuerpo">
+        <?php idindustrial_ilustracion('gabinete-hidrante-manguera-industrial', 'Gabinete de hidrante con la manguera enrollada', 'lado', $basePath); ?>
         <p>Los sistemas de hidrantes permiten disponer de puntos de conexión para la respuesta ante incendios, de acuerdo con el diseño y las condiciones de operación del inmueble.</p>
         <p>La ingeniería debe contemplar la ubicación de los puntos de conexión, características de mangueras y gabinetes cuando correspondan, diámetros de tubería, presión, caudal y abastecimiento.</p>
         <p>Desarrollamos propuestas para proyectos industriales y corporativos que requieren infraestructura hidráulica de protección contra incendios.</p>
@@ -241,6 +243,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="bombas">
         <div class="banda__titulo">
         <h2 id="bombas">Bombas contra incendio y cuartos de equipos</h2>
+        <?php idindustrial_ilustracion('tuberia-cuarto-bombas-industrial', 'Tuberías y válvulas de una instalación industrial', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>La bomba contra incendio debe seleccionarse de acuerdo con la demanda hidráulica del sistema y las condiciones del abastecimiento de agua.</p>
@@ -284,6 +287,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="oficinas">
         <div class="banda__titulo">
         <h2 id="oficinas">Protección contra incendios para oficinas corporativas en Querétaro</h2>
+        <?php idindustrial_ilustracion('extintor-oficinas-queretaro', 'Extintor de ID Industrial junto a su señal en el muro', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Los edificios corporativos requieren soluciones coordinadas con su distribución arquitectónica, ocupación, instalaciones eléctricas, áreas comunes y cuartos técnicos.</p>
@@ -321,6 +325,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="almacenes">
         <div class="banda__titulo">
         <h2 id="almacenes">Sistemas de protección para almacenes y centros de distribución</h2>
+        <?php idindustrial_ilustracion('brigada-incendio-almacen-industrial', 'Dos bomberos con equipo de respiración entre los racks de un almacén en llamas', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>En los almacenes, la altura de almacenamiento, los materiales, los empaques y la configuración de racks influyen en el diseño del sistema.</p>
@@ -429,6 +434,7 @@ include __DIR__ . '/../includes/navbar.php';
         <p>En una instalación pueden requerirse revisiones de bombas, controladores, válvulas, tuberías, rociadores, hidrantes, dispositivos de alarma y sistemas de mitigación.</p>
         <p>La NFPA 25 es una referencia para inspección, prueba y mantenimiento de sistemas hidráulicos de protección contra incendios, cuando sea el criterio aplicable al proyecto.</p>
         <h3>¿Cada cuánto deben probarse las bombas y los rociadores?</h3>
+        <?php idindustrial_ilustracion('cuadrilla-tecnica-tablero-industrial', 'Cuadrilla de técnicos con casco durante un trabajo de mantenimiento', 'lado-izquierda', $basePath); ?>
         <p>No existe una periodicidad única para todos los componentes. Las frecuencias y procedimientos dependen del tipo de equipo, las disposiciones aplicables, las recomendaciones del fabricante y los criterios de mantenimiento adoptados para el inmueble.</p>
         <p>Las bombas, válvulas, rociadores, hidrantes y dispositivos de alarma requieren procedimientos diferenciados. La programación debe documentarse en el plan de mantenimiento correspondiente.</p>
         <h3>¿Quién entrega la bitácora para auditorías de protección contra incendios?</h3>

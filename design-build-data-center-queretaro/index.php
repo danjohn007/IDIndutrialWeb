@@ -13,11 +13,12 @@ $paginaActual = 'contacto'; // clave de paginas.php: con ella salen sus teléfon
 // CORRECCIÓN (Requisitos): el title del PDF no trae la marca; va la alternativa de 00-QUE-PIDEN §3.2.
 $title = 'Design & Build de data centers en Querétaro | ID Industrial';
 $description = 'Ingeniería, cuadrillas e integración de infraestructura para Data Centers Design Build & Commissioning en Querétaro';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/ilustracion.php';
 require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 require_once __DIR__ . '/../includes/cotizacion.php';
@@ -114,6 +115,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="ingenieria-integracion">
         <div class="banda__titulo">
         <h2 id="ingenieria-integracion">Ingeniería e integración de infraestructura para centros de datos</h2>
+        <?php idindustrial_ilustracion('pasillo-racks-cableado-azul', 'Pasillo entre racks con el cableado peinado', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Un proyecto data center requiere coordinar múltiples especialidades que deben funcionar como una sola infraestructura. La obra civil, la distribución eléctrica, los sistemas de enfriamiento, el cableado, la detección y supresión de incendios y la infraestructura TI deben definirse considerando capacidad, disponibilidad, operación, seguridad y crecimiento.</p>
@@ -197,6 +199,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h2 id="electrica">Infraestructura eléctrica para centros de datos</h2>
         </div>
         <div class="banda__cuerpo">
+        <?php idindustrial_ilustracion('tecnico-tablero-distribucion-electrica', 'Técnico con casco y lámpara conecta un tablero de distribución eléctrica', 'lado', $basePath); ?>
         <p>La continuidad eléctrica es uno de los aspectos más críticos de un centro de datos. La infraestructura debe dimensionarse considerando la demanda de TI, las cargas mecánicas, los sistemas auxiliares, el crecimiento y la estrategia de redundancia.</p>
         <p>El diseño eléctrico debe contemplar la acometida, subestación cuando aplique, transformadores, tableros, protecciones, UPS, bancos de baterías, generadores, transferencia, distribución hacia racks, puesta a tierra y monitoreo.</p>
         <h3 lang="en">Data center substation: <span lang="es">subestación y alimentación eléctrica</span></h3>
@@ -277,6 +280,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="enfriamiento">
         <div class="banda__titulo">
         <h2 id="enfriamiento"><span lang="en">Data center cooling systems</span>: diseño e integración de enfriamiento</h2>
+        <?php idindustrial_ilustracion('equipos-enfriamiento-industrial', 'Equipos de enfriamiento y ductos en una planta', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Los sistemas de enfriamiento son fundamentales para mantener las condiciones de operación de los equipos TI. Su selección depende de la densidad térmica, la capacidad instalada, la distribución de racks, las condiciones ambientales y la arquitectura de redundancia.</p>
@@ -327,6 +331,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="cuarto-servidores">
         <div class="banda__titulo">
         <h2 id="cuarto-servidores"><span lang="en">Server room construction</span>: construcción de cuartos de servidores</h2>
+        <?php idindustrial_ilustracion('cuarto-de-servidores-racks', 'Cuarto de servidores con racks blancos', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>La construcción de un cuarto de servidores requiere más que acondicionar un espacio e instalar racks. Deben considerarse estructura, cargas, accesos, seguridad, energía, enfriamiento, cableado, detección y protección contra incendios.</p>
@@ -364,6 +369,7 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
         <div class="banda__cuerpo">
         <p>La clasificación Tier III se relaciona con criterios específicos de infraestructura y mantenibilidad concurrente. No debe utilizarse como una etiqueta comercial para cualquier centro de datos que cuente con redundancia o UPS.</p>
+        <?php idindustrial_ilustracion('pasillo-centro-de-datos', 'Personas caminan por el pasillo de un centro de datos', 'lado-izquierda', $basePath); ?>
         <p>Si el proyecto busca un centro de datos Tier III, los requerimientos deben establecerse desde el diseño y validarse contra los criterios de la entidad correspondiente. La arquitectura eléctrica, mecánica, distribución, mantenimiento y operación deben responder a dichos requisitos.</p>
         <p>ID Industrial puede revisar los requerimientos de infraestructura y el alcance de integración del proyecto. Cualquier declaración de certificación Tier III debe sustentarse en la evaluación y certificación correspondiente, no únicamente en la instalación de equipos redundantes.</p>
         </div>

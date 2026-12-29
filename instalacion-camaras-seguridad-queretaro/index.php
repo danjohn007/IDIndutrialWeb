@@ -10,13 +10,15 @@ $paginaActual = 'cctv'; // clave de paginas.php: con ella salen sus teléfonos y
 
 $title = 'Instalación de cámaras de seguridad en Querétaro | CCTV Industrial';
 $description = 'Instalación de cámaras de seguridad y sistemas CCTV para naves industriales, corporativos y parques industriales en Querétaro.';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/ilustracion.php';
 require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
+require_once __DIR__ . '/../includes/marcas.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -65,21 +67,8 @@ $clientes = [
 ];
 
 $proveedores = [
-  'Distribución y tecnología:' => [
-    ['ADISES', 'https://adises.com.mx/'],
-    ['SYSCOM', 'https://www.syscom.mx/'],
-    ['Hikvision', 'https://www.hikvision.com/mx/'],
-    ['Ubiquiti', 'https://mx.store.ui.com/mx/es'],
-  ],
-  'Canalización, cableado e infraestructura:' => [
-    ['CHAROFIL', 'https://charofil.mx'],
-    ['STIQ', null],
-    ['ET International', 'https://www.etglobal.com/'],
-    ['Panduit', 'https://panduit.com.mx/'],
-    ['ERREKA', 'https://erreka.mx/'],
-    ['Milwaukee', 'https://www.milwaukeetool.mx/'],
-    ['LinkedPro', 'https://www.syscom.mx/products?query=linkedpro'],
-  ],
+  'Distribución y tecnología:' => ['adises', 'syscom', 'hikvision', 'ubiquiti'],
+  'Canalización, cableado e infraestructura:' => ['charofil', 'stiq', 'et-international', 'panduit', 'erreka', 'milwaukee', 'linkedpro'],
 ];
 
 $enlaceCotizar = idindustrial_enlace_cotizar($basePath, 'cctv');
@@ -189,6 +178,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="vms">
         <div class="banda__titulo">
         <h2 id="vms">¿Qué es un VMS y cuál me conviene: HikCentral, Milestone o NX Witness?</h2>
+        <?php idindustrial_ilustracion('operador-monitoreo-cctv-planta', 'Operador de ID Industrial frente a las pantallas de un centro de monitoreo', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Un VMS (Video Management System) es una plataforma que permite administrar cámaras, grabadores, usuarios, permisos, grabaciones, eventos y visualización de video desde una interfaz centralizada.</p>
@@ -220,6 +210,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="evaluar">
         <div class="banda__titulo">
         <h2 id="evaluar">¿Qué debe evaluar una empresa antes de contratar un sistema CCTV industrial?</h2>
+        <?php idindustrial_ilustracion('camara-domo-ptz-queretaro', 'Cámara domo PTZ instalada en interior', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Debe evaluar la cobertura de áreas críticas, las condiciones de iluminación, la infraestructura de red, el almacenamiento de video, la escalabilidad, la conectividad, la ciberseguridad y las posibilidades de integración con otros sistemas. También debe considerar la experiencia del integrador y su capacidad para documentar e instalar infraestructura en entornos industriales.</p>
@@ -266,6 +257,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="nave-8000">
         <div class="banda__titulo">
         <h2 id="nave-8000">¿Cuántas cámaras se necesitan para una nave industrial de 8,000 m² en El Marqués, Querétaro y cuánto cuesta el proyecto?</h2>
+        <?php idindustrial_ilustracion('camaras-domo-nave-industrial', 'Cámaras domo de ID Industrial en la estructura de una nave', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>La cantidad de cámaras con IA para una nave industrial de 8,000 m² depende de su distribución, perímetro, altura, iluminación, procesos productivos, andenes, almacenes, accesos y nivel de detalle requerido. No existe una cantidad estándar de cámaras por metro cuadrado que garantice una cobertura adecuada.</p>
@@ -467,6 +459,7 @@ include __DIR__ . '/../includes/navbar.php';
         <h2 id="cruce-de-linea">¿Las cámaras con IA detectan cruce de línea y merodeo?</h2>
         </div>
         <div class="banda__cuerpo">
+        <?php idindustrial_ilustracion('camara-bala-parque-industrial', 'Cámara tipo bala en el perímetro de una planta industrial', 'lado', $basePath); ?>
         <p>Sí, determinados modelos y plataformas incorporan analíticas de cruce de línea y merodeo, también conocido como <span lang="en">loitering detection</span>.</p>
         <p><strong>Cruce de línea:</strong> identifica el paso de personas o vehículos a través de una línea virtual definida en la imagen, según las capacidades del equipo.</p>
         <p><strong>Merodeo:</strong> permite generar eventos cuando una persona permanece dentro de una zona durante un periodo configurado, si el equipo soporta esta función.</p>
@@ -621,11 +614,7 @@ include __DIR__ . '/../includes/navbar.php';
           <?php foreach ($proveedores as $grupo => $marcas): ?>
             <div>
               <p><strong><?php echo htmlspecialchars($grupo); ?></strong></p>
-              <ul>
-                <?php foreach ($marcas as [$marca, $sitio]): ?>
-                  <li><?php if ($sitio): ?><a href="<?php echo htmlspecialchars($sitio); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($marca); ?></a><?php else: ?><?php echo htmlspecialchars($marca); ?><?php endif; ?></li>
-                <?php endforeach; ?>
-              </ul>
+              <?php idindustrial_marcas($marcas, $basePath); ?>
             </div>
           <?php endforeach; ?>
         </div>
@@ -779,6 +768,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="manufactura">
         <div class="banda__titulo">
         <h2 id="manufactura">Sistema de videovigilancia empresa manufactura</h2>
+        <?php idindustrial_ilustracion('camara-seguridad-linea-produccion', 'Cámara de seguridad sobre una línea de producción', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Un sistema de videovigilancia profesional puede contribuir a mejorar la supervisión y protección de instalaciones empresariales.</p>

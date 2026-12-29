@@ -420,6 +420,9 @@ imágenes en §5.
 
 #### Bitácora ID — `/bitacora-id/` (sin documento)
 
+> El 29-dic-2026 el cliente mandó su documento. La página es
+> `/programa-interno-proteccion-civil-queretaro/`; ver [02-PLAN-29-DIC.md](02-PLAN-29-DIC.md).
+
 Nadie ha escrito su texto (§0). Se arma con lo que ya existe y se le manda al cliente para su visto
 bueno.
 

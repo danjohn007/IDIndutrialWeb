@@ -54,7 +54,10 @@ ErrorDocument 404 /404.php
   RewriteRule ^design-build-data-center-queretaro$ /design-build-data-center-queretaro/ [R=301,L,NE]
   # Contacto y Data Center son una sola página; ?servicio= se conserva.
   RewriteRule ^contacto(?:\.php|/|/index\.php)?$ /design-build-data-center-queretaro/ [R=301,L,NE]
-  RewriteRule ^bitacora-id$ /bitacora-id/ [R=301,L,NE]
+  # Bitácora ID cambió de URL (cliente, 29-dic-2026).
+  RewriteRule ^bitacora-id(?:\.php|/|/index\.php)?$ /programa-interno-proteccion-civil-queretaro/ [R=301,L,NE]
+  RewriteRule ^programa-interno-proteccion-civil-queretaro(?:\.html|\.php)?$ /programa-interno-proteccion-civil-queretaro/ [R=301,L,NE]
+  RewriteRule ^industrial-fire-protection-systems-mexico(?:\.html)?$ /industrial-fire-protection-systems-mexico/ [R=301,L,NE]
   # Páginas sueltas del sitio anterior que siguen en la raíz del servidor.
   RewriteRule ^cableado-estructurado-queretaro(?:\.php|/)?$ /industriales/cableado-estructurado-queretaro/ [R=301,L,NE]
   # Aire acondicionado se quitó (cliente, 28-dic-2026); Data Center habla de enfriamiento.

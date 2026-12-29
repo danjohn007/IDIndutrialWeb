@@ -47,3 +47,8 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
 - Banners a Sistemas contraincendios (imagen 23 de §5), a Control de accesos (imagen 18, a su
   sección de alarmas) y a Bitácora ID (imagen 21).
 - Datos estructurados: `WebPage`, `Service` (Querétaro y el Bajío) y `BreadcrumbList`.
+
+## 29-dic-2026
+
+- **Logos.** Los proveedores (Syscom, ADISES) y las marcas (Fire-Lite de Honeywell, HikFire, Hochiki y Bosch) llevan su logo, con el mismo enlace. Lo pidió el cliente.
+- **5 imágenes más**, junto al texto. No cambia ninguna palabra.

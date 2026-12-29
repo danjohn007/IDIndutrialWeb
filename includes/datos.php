@@ -80,6 +80,7 @@ function idindustrial_contacto(?string $pagina = null): array
     'contraincendios' => ['dan', 'andres'],
     'cctv' => ['dan', 'andres'],
     'bitacora' => ['dan', 'andres'],
+    'ingles' => ['dan', 'andres'],
     'contacto' => ['dan', 'andres'],
   ];
 

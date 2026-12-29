@@ -10,13 +10,15 @@ $paginaActual = 'control-accesos'; // clave de paginas.php: con ella salen sus t
 // CORRECCIÓN: el title del PDF con la marca tendría 70 caracteres; va el corto de Requisitos.
 $title = 'Control de acceso biométrico en Querétaro | ID Industrial';
 $description = 'Instalación de control de acceso biométrico, facial, RFID y torniquetes para naves industriales y corporativos en Querétaro.';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/ilustracion.php';
 require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
+require_once __DIR__ . '/../includes/marcas.php';
 
 $migas = [
   ['nombre' => 'Inicio', 'ruta' => ''],
@@ -31,11 +33,11 @@ $slides = [
 ];
 
 $marcas = [
-  ['Hikvision', 'https://www.hikvision.com/mx/', ['Reconocimiento facial.', 'Lectores y terminales de acceso.', 'Soluciones de administración de accesos.', 'Integración con videovigilancia, según compatibilidad.']],
-  ['ZKTeco', 'https://zktecolatinoamerica.com/', ['Biometría facial.', 'Lectura de huella.', 'Soluciones biométricas para control de personal.']],
-  ['AccessPro', 'https://accesspro.com.mx/', ['Alternativas de control de acceso y asistencia.', 'Evaluación de integración con plataformas administrativas según modelo y compatibilidad.']],
-  ['Dormakaba', 'https://www.dormakaba.com/mx-es', ['Soluciones de puertas y cerraduras.', 'Componentes de seguridad física y control de acceso.']],
-  ['HID Global', 'https://www.hidglobal.com/es', ['Credenciales y tarjetas de identificación.', 'Tecnologías de credenciales de alta seguridad.', 'Alternativas de identificación móvil según plataforma.']],
+  ['hikvision', ['Reconocimiento facial.', 'Lectores y terminales de acceso.', 'Soluciones de administración de accesos.', 'Integración con videovigilancia, según compatibilidad.']],
+  ['zkteco', ['Biometría facial.', 'Lectura de huella.', 'Soluciones biométricas para control de personal.']],
+  ['accesspro', ['Alternativas de control de acceso y asistencia.', 'Evaluación de integración con plataformas administrativas según modelo y compatibilidad.']],
+  ['dormakaba', ['Soluciones de puertas y cerraduras.', 'Componentes de seguridad física y control de acceso.']],
+  ['hid', ['Credenciales y tarjetas de identificación.', 'Tecnologías de credenciales de alta seguridad.', 'Alternativas de identificación móvil según plataforma.']],
 ];
 
 // CORRECCIÓN (Requisitos): «Sit Mobel & Conva» se escribe «Sitmobel & Conva», como en CCTV.
@@ -160,8 +162,9 @@ include __DIR__ . '/../includes/navbar.php';
         <?php /* CORRECCIÓN (Requisitos): «En el documento de referencia se contemplan las siguientes marcas…» es texto interno. */ ?>
         <p>Trabajamos con estas marcas y familias tecnológicas:</p>
         <ul class="servicio-fichas">
-          <?php foreach ($marcas as [$marca, $sitio, $lineas]): ?>
+          <?php foreach ($marcas as [$clave, $lineas]): ['nombre' => $marca, 'sitio' => $sitio] = idindustrial_marcas_lista()[$clave]; ?>
             <li>
+              <?php echo idindustrial_marca_logo($clave, $basePath); ?>
               <p class="servicio-fichas__nombre"><?php echo htmlspecialchars($marca); ?></p>
               <ul>
                 <?php foreach ($lineas as $linea): ?>
@@ -194,6 +197,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="naves-industriales">
         <div class="banda__titulo">
         <h2 id="naves-industriales">Control de acceso para naves industriales y plantas de manufactura</h2>
+        <?php idindustrial_ilustracion('torniquetes-acceso-planta-industrial', 'Torniquetes con lector en la entrada de una planta', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Las plantas industriales necesitan administrar el acceso de colaboradores, contratistas, visitantes, proveedores y personal externo.</p>
@@ -232,6 +236,7 @@ include __DIR__ . '/../includes/navbar.php';
           <li>Facilitar auditorías internas.</li>
           <li>Integrar registros con procesos administrativos.</li>
         </ul>
+        <?php idindustrial_ilustracion('pluma-acceso-vehicular-industrial', 'Lector y pluma en un acceso vehicular', 'lado-izquierda', $basePath); ?>
         <p>La infraestructura de acceso puede formar parte de las medidas de seguridad que una empresa implementa para responder a requerimientos de clientes y cadenas de suministro. No sustituye certificaciones ni garantiza una aprobación de auditoría.</p>
         <h3>¿Cómo evitar que un colaborador registre la entrada por otro?</h3>
         <p>Se puede reducir el riesgo mediante reconocimiento facial, biometría con detección de vida, credenciales personales y políticas de validación. Para evitar que una persona permita el ingreso de otra detrás de ella, se requieren controles físicos y lógicos adicionales, como torniquetes, anti-passback o sistemas de esclusa.</p>
@@ -265,6 +270,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="oficinas-corporativas">
         <div class="banda__titulo">
         <h2 id="oficinas-corporativas">Control de acceso para oficinas corporativas</h2>
+        <?php idindustrial_ilustracion('lector-huella-puerta-oficina', 'Persona pone el dedo en el lector de huella de una puerta de oficina', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Diseñamos soluciones para recepciones, accesos de colaboradores, salas de juntas, áreas administrativas, estacionamientos, archivos y espacios restringidos.</p>
@@ -329,6 +335,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="cctv">
         <div class="banda__titulo">
         <h2 id="cctv">Control de acceso integrado con CCTV para empresas</h2>
+        <?php idindustrial_ilustracion('camara-y-teclado-control-acceso', 'Cámara de seguridad sobre un lector con teclado; una mano acerca una tarjeta', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>La integración entre control de acceso y videovigilancia permite relacionar eventos de entrada y salida con evidencia visual.</p>
@@ -560,6 +567,7 @@ include __DIR__ . '/../includes/navbar.php';
           </div>
         </dl>
         <h3>¿Qué sucede si el colaborador utiliza casco, tiene poca luz o presenta daños en los dedos?</h3>
+        <?php idindustrial_ilustracion('lector-tarjeta-rfid-planta', 'Mano con una tarjeta RFID frente a un lector, con una planta industrial al fondo', 'lado', $basePath); ?>
         <p>La selección del dispositivo debe considerar las condiciones reales de trabajo.</p>
         <p>En áreas industriales, los cascos, lentes, cubrebocas, iluminación, polvo, humedad y condiciones de los dedos pueden afectar la lectura biométrica.</p>
         <p>Es recomendable evaluar una alternativa de autenticación, como tarjeta RFID o credencial móvil, para usuarios que no puedan validarse mediante biometría.</p>

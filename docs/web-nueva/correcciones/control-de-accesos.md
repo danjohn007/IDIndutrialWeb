@@ -39,3 +39,9 @@ sale del documento de Requisitos. En el código, cada cambio lleva un comentario
   Querétaro y el Bajío, que es lo que dice la página (el ejemplo de Requisitos trae El Marqués, pero
   la página no lo nombra).
 - La URL de hoy, `/control-de-acceso-de-personal-queretaro/`, redirige a la nueva (301).
+
+## 29-dic-2026
+
+- **Logos.** Las fichas de Hikvision, ZKTeco, Dormakaba y HID Global llevan su logo, con el mismo enlace. Lo pidió el cliente. AccessPro va sin logo:
+  no se encontró uno confiable.
+- **5 imágenes más**, junto al texto. No cambia ninguna palabra.

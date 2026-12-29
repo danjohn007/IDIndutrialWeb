@@ -19,6 +19,7 @@ BASES = {
     'alarmas-a': (OPT + 'deteccion-incendios-sensor-humo.jpg', None, False),
     'alarmas-b': (IMG + 'fire-alarm-industrial.webp', (0, 0, 640, 809), False),
     'reloj-a': (IMG + 'seguridad-industrial-inteligente-queretaro.webp', None, False),
+    'ojo-a': (IMG + 'control-de-acceso-biometrico.webp', (850, 0, 1610, 700), True),
     'bitacora-a': (NEW + 'SLIDES2/INDUSTRIAL/ID INDUSTRIAL WEB_3.jpg', (500, 0, 1920, 800), False),
     'quienes-a': (OPT + 'home-industrial.jpg', (480, 0, 1920, 800), False),
 }

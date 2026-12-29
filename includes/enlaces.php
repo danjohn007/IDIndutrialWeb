@@ -17,9 +17,12 @@ function idindustrial_enlaces_orden(): array
     'contraincendios' => ['bitacora', 'cctv', 'alarmas'],
     'cctv' => ['cableado', 'control-accesos', 'bitacora'],
     'control-accesos' => ['reloj-checador', 'cctv', 'cableado'],
-    'bitacora' => ['contraincendios', 'alarmas', 'cctv'],
     'quienes-somos' => ['alarmas', 'cableado', 'contraincendios'],
     'reloj-checador' => ['cctv', 'cableado', 'quienes-somos'],
+
+    // Los tres primeros, en el orden del PDF del 29-dic-2026. Ojo de Dios es una sección de la
+    // misma página.
+    'bitacora' => ['data-center', 'ojo-de-dios', 'alarmas', 'contraincendios'],
 
     // PROVISIONAL: estas dos no vinieron en su lista.
     'cableado' => ['data-center', 'cctv', 'control-accesos'],
@@ -62,6 +65,9 @@ function idindustrial_enlaces_destinos(): array
     'bitacora' => ['enlace' => 'Conoce Bitácora ID', 'imagenes' => [
       ['archivo' => 'banner-bitacora-id-app', 'lado' => 'izq', 'alt' => 'Bitácora ID: ilustración de la app con el estado de las solicitudes, junto a un supervisor con casco'],
     ]],
+    'ojo-de-dios' => ['enlace' => 'Conoce el Ojo de Dios', 'href' => '#ojo-de-dios', 'imagenes' => [
+      ['archivo' => 'banner-ojo-de-dios-integracion-cctv', 'lado' => 'izq', 'alt' => 'Ojo de Dios: pantalla con las cámaras y los eventos de acceso de una planta'],
+    ]],
     'data-center' => ['enlace' => 'Ver data centers y sites', 'imagenes' => [
       ['archivo' => 'banner-data-centers-sites-queretaro', 'lado' => 'izq', 'alt' => 'Data centers y sites: pasillo entre dos filas de racks'],
     ]],
@@ -97,7 +103,7 @@ function idindustrial_enlace(string $pagina, int $lugar, string $base): void
             <source media="(max-width: 900px)" srcset="<?php echo htmlspecialchars($ruta); ?>-movil.webp" width="900" height="720">
             <img src="<?php echo htmlspecialchars($ruta); ?>.webp" srcset="<?php echo htmlspecialchars("$ruta-1024.webp 1024w, $ruta-1440.webp 1440w, $ruta.webp 1920w"); ?>" sizes="100vw" alt="<?php echo htmlspecialchars($imagen['alt']); ?>" width="1920" height="640" loading="lazy" decoding="async">
           </picture>
-          <a class="enlace-franja__boton" href="<?php echo htmlspecialchars($base . idindustrial_ruta($clave)); ?>"><span><?php echo htmlspecialchars($destino['enlace']); ?></span></a>
+          <a class="enlace-franja__boton" href="<?php echo htmlspecialchars($destino['href'] ?? $base . idindustrial_ruta($clave)); ?>"><span><?php echo htmlspecialchars($destino['enlace']); ?></span></a>
         </div>
       </aside>
   <?php

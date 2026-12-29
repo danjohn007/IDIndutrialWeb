@@ -1,5 +1,6 @@
+<?php $idioma = $idioma ?? 'es-MX'; // 'en' en la página en inglés ?>
 <!doctype html>
-<html lang="es-MX">
+<html lang="<?php echo $idioma; ?>">
 <head>
   <?php
     require_once __DIR__ . '/datos.php';
@@ -36,7 +37,7 @@
 <?php endif; ?>
   <meta name="theme-color" content="#0a0b0d">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale" content="<?php echo $idioma === 'en' ? 'en_US' : 'es_MX'; ?>">
   <meta property="og:title" content="<?php echo htmlspecialchars($title ?? 'ID Industrial'); ?>">
   <meta property="og:description" content="<?php echo htmlspecialchars($description ?? 'Soluciones industriales en Querétaro.'); ?>">
 <?php if ($indexable): ?>
@@ -86,4 +87,4 @@
 <?php if ($gtmId !== ''): ?>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo $gtmId; ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <?php endif; ?>
-<a class="skip-link" href="#inicio">Saltar al contenido</a>
+<a class="skip-link" href="#inicio"><?php echo $idioma === 'en' ? 'Skip to content' : 'Saltar al contenido'; ?></a>

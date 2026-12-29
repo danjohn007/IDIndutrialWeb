@@ -16,6 +16,7 @@ NOMBRES = {
     'alarmas-a': 'banner-detector-de-humo-queretaro',
     'alarmas-b': 'banner-panel-alarma-contra-incendios-queretaro',
     'reloj-a': 'banner-reloj-checador-queretaro',
+    'ojo-a': 'banner-ojo-de-dios-integracion-cctv',
     'bitacora-a': 'banner-bitacora-id-app',
     'quienes-a': 'banner-ingenieria-obra-civil-queretaro',
     'portada-bitacora': 'bitacora-id-soporte-mantenimiento-industrial',

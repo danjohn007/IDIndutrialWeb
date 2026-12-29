@@ -12,6 +12,7 @@ $canonicalUrl = 'https://idindustrial.com.mx/';
 require_once __DIR__ . '/includes/datos.php';
 require_once __DIR__ . '/includes/paginas.php';
 require_once __DIR__ . '/includes/banner.php';
+require_once __DIR__ . '/includes/ilustracion.php';
 require_once __DIR__ . '/crm/lib/database.php';
 
 if (crm_uses_legacy_php_url('index.php')) {
@@ -188,6 +189,7 @@ include __DIR__ . '/includes/navbar.php';
       <section aria-labelledby="cctv-cableado">
         <div class="banda__titulo">
         <h2 id="cctv-cableado">CCTV, cableado estructurado y fibra óptica para empresas</h2>
+        <?php idindustrial_ilustracion('centro-monitoreo-inteligente', 'Operador con diadema en un centro de monitoreo con analítica de video', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <?php /* CORRECCIÓN: «En ID industrial además» → «En ID Industrial, además»; «CCTV’s», «IDF’s» → sin apóstrofo; «wiFi» → «WiFi»; «y» antes del último elemento; «garantizarás una infalible comunicación» → «tendrás una comunicación confiable» (Requisitos, punto 7); sin los dos puntos de «app móvil: Bitácora ID». */ ?>
@@ -219,6 +221,7 @@ include __DIR__ . '/includes/navbar.php';
       <section aria-labelledby="data-centers">
         <div class="banda__titulo">
         <h2 id="data-centers">Data centers, sites y climatización</h2>
+        <?php idindustrial_ilustracion('racks-cable-amarillo-data-center', 'Fila de racks con cable amarillo y logo de ID Industrial', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <?php /* CORRECCIÓN: decía «Data Centers, Sites, Sistemas de refrigeración…, HVAC…», con mayúsculas de más y sin «y» antes del último elemento. */ ?>
@@ -244,6 +247,7 @@ include __DIR__ . '/includes/navbar.php';
         <?php /* CORRECCIÓN (Requisitos, punto 7): se quita «¡Sin una mayor inversión!», promesa sin respaldo. */ ?>
         <p>Te instalamos sistemas de detección y mitigación de incendios con tecnología de plantas con manufactura 4.0.</p>
         <?php /* CORRECCIÓN: «iOS &amp; Android» → «iOS y Android»; faltaba el punto final. */ ?>
+        <?php idindustrial_ilustracion('detector-rociador-contra-incendio', 'Detector de humo, sirena y rociador en una tubería roja', 'lado', $basePath); ?>
         <p>Lo anterior gracias a nuestra exclusiva Bitácora ID, una app para iOS y Android que envía alertas en tiempo real de zonas, sensores a las brigadas de seguridad e higiene, de emergencia interna, de respuesta de emergencias y brigadas de evaluación.</p>
         <?php /* CORRECCIÓN: coma tras «Asimismo» y «y» antes del último elemento. */ ?>
         <p>Asimismo, nuestra tecnología de detección de incendios 4.0 monitorea el funcionamiento de cada uno de los elementos del sistema de alarma contraincendios, gracias al principio de IIoT (<span lang="en">Industrial Internet of Things</span>), además de llevar un registro detallado de los servicios de mantenimiento preventivo y correctivo de los sensores, dispositivos, módulos, estaciones manuales, estrobos, bombas, actuadores y válvulas.</p>
@@ -304,6 +308,7 @@ include __DIR__ . '/includes/navbar.php';
       <section aria-labelledby="accesos-jornada">
         <div class="banda__titulo">
         <h2 id="accesos-jornada">Control de accesos y registro electrónico de la jornada laboral</h2>
+        <?php idindustrial_ilustracion('control-acceso-lector-biometrico', 'Persona registra su huella en un lector de control de acceso', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <?php /* CORRECCIÓN: «Harwareless» → «hardwareless». */ ?>
@@ -338,6 +343,7 @@ include __DIR__ . '/includes/navbar.php';
       <section aria-labelledby="obra-civil">
         <div class="banda__titulo">
         <h2 id="obra-civil">Obra civil industrial con DRO y corresponsables</h2>
+        <?php idindustrial_ilustracion('cuadrilla-instalacion-industrial', 'Técnicos con casco instalan cableado en una planta', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <?php /* CORRECCIÓN: «DRO’s», «CSE’s», «CIME’s» → sin apóstrofo; se quita «certificados» (afirmación sin respaldo, CLAUDE.md y 01-PLAN §3). */ ?>

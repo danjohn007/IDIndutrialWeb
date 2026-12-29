@@ -13,11 +13,12 @@ $title = 'Control de acceso y reloj checador | ID Industrial';
 // CORRECCIÓN: el PDF dice «cumple nueva ley 2027»; la misma página explica que un equipo por sí
 // solo no garantiza el cumplimiento.
 $description = 'Instalación, revisión y reparación de controles de acceso y relojes checadores. Integra el registro electrónico de jornada laboral que pide la nueva ley 2027.';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/ilustracion.php';
 require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 
@@ -163,6 +164,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="relojes-checadores">
         <div class="banda__titulo">
         <h2 id="relojes-checadores">Instalación y revisión de relojes checadores</h2>
+        <?php idindustrial_ilustracion('reloj-checador-huella-digital', 'Dedo sobre el lector de un reloj checador', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Un reloj checador permite registrar eventos de entrada y salida mediante el método de identificación compatible con el equipo.</p>
@@ -309,10 +311,11 @@ include __DIR__ . '/../includes/navbar.php';
         <h2 id="fuera-de-oficina">¿Cómo registrar electrónicamente a los colaboradores que no trabajan en una oficina central?</h2>
         </div>
         <div class="banda__cuerpo">
-        <p>No todas las empresas concentran a su personal en un mismo inmueble. Algunas tienen varias sucursales y otras distribuyen a sus colaboradores en diferentes ubicaciones.</p>
+        <p>No todas las empresas concentran a su personal en un mismo inmueble. Algunas tienen varias sucursales y otras distribuyen a sus colaboradores en diferentes ubicaciones.</p>
         <p>La solución debe considerar cómo se identifica a cada persona, dónde registra su jornada y cómo se consulta la información desde una plataforma central.</p>
         <?php /* CORRECCIÓN: la frase del PDF está rota («…_ID human_, poder -a un costo accesible- cumplir…, solicita un demo aquí»); solo se arregla la sintaxis. */ ?>
         <p class="servicio-destacado">ID Industrial ofrece una solución con su app <strong>ID human</strong> (disponible para iOS y Android) para poder, a un costo accesible, cumplir con el registro electrónico de jornada laboral de cuadrillas, personal de logística, personal in-house, repartidores, demostradoras, vendedores y representantes comerciales. <a href="<?php echo htmlspecialchars($idHuman); ?>">Solicita un demo de ID human aquí</a>.</p>
+        <?php idindustrial_ilustracion('registro-transporte-personal-planta', 'Registro de huella en el acceso de una planta, junto al transporte de personal', 'lado', $basePath); ?>
         <p><strong>¿Cómo registro a quien no está en la oficina?</strong> Para registrar la jornada de una persona que trabaja fuera de la oficina, puede evaluarse un mecanismo mediante aplicación móvil. La implementación debe definir cómo se identifica al colaborador, cómo se registran los horarios, qué controles validan el evento y cómo se conserva la información. La modalidad debe configurarse de acuerdo con las condiciones reales de trabajo y los requisitos legales aplicables.</p>
         </div>
       </section>
@@ -354,6 +357,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="revisar-sistema">
         <div class="banda__titulo">
         <h2 id="revisar-sistema">¿Qué revisar en tu sistema actual?</h2>
+        <?php idindustrial_ilustracion('lectura-huella-registro-asistencia', 'Lectura de una huella digital', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Antes de sustituir tu reloj checador, revisa:</p>
@@ -375,6 +379,7 @@ include __DIR__ . '/../includes/navbar.php';
         <div class="banda__titulo">
         <p class="eyebrow">Integración de control de accesos, asistencia y RH</p>
         <h2 id="integrar">¿Por qué conviene integrar el control de acceso y el registro de asistencia en una sola plataforma?</h2>
+        <?php idindustrial_ilustracion('checador-asistencia-recursos-humanos', 'Ilustración: el reloj checador conectado con recursos humanos, nómina y control de acceso', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>El control de accesos y el registro de asistencia están relacionados, pero no son exactamente lo mismo.</p>
@@ -419,6 +424,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="nomina">
         <div class="banda__titulo">
         <h2 id="nomina">Sistema de nómina y software nómina</h2>
+        <?php idindustrial_ilustracion('calculo-nomina-reloj-checador', 'Ilustración: de la asistencia al cálculo de la nómina en una computadora', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>El control de asistencia genera información que puede apoyar los procesos de nómina, especialmente cuando la empresa necesita organizar horarios, incidencias y movimientos del personal.</p>

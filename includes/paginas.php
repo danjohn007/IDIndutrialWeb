@@ -15,11 +15,31 @@ function idindustrial_paginas(): array
     'cctv' => ['nombre' => 'CCTV industrial', 'ruta' => 'instalacion-camaras-seguridad-queretaro/'],
     'cableado' => ['nombre' => 'Cableado estructurado', 'ruta' => 'industriales/cableado-estructurado-queretaro/'],
     'contraincendios' => ['nombre' => 'Sistemas contraincendios', 'ruta' => 'sistemas-contra-incendios-queretaro/'],
-    'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'bitacora-id/'],
+    'bitacora' => ['nombre' => 'Bitácora ID', 'ruta' => 'programa-interno-proteccion-civil-queretaro/'],
     'contacto' => ['nombre' => 'Contacto', 'ruta' => 'design-build-data-center-queretaro/'],
+    // La página en inglés (cliente, 29-dic-2026).
+    'ingles' => ['nombre' => 'English', 'ruta' => 'industrial-fire-protection-systems-mexico/'],
     // La misma página que Contacto (el PDF las trae juntas): los banners usan este nombre.
     'data-center' => ['nombre' => 'Design & Build Data Centers', 'ruta' => 'design-build-data-center-queretaro/'],
   ];
+}
+
+// Nombre de una página en el menú y en el pie. $idioma es el de la página que se está viendo.
+function idindustrial_nombre(string $clave, string $idioma = 'es-MX'): string
+{
+  $ingles = [
+    'inicio' => 'Home',
+    'quienes-somos' => 'About us',
+    'alarmas' => 'Fire alarms',
+    'control-accesos' => 'Access control',
+    'reloj-checador' => 'Time clocks',
+    'cctv' => 'Industrial CCTV',
+    'cableado' => 'Structured cabling',
+    'contraincendios' => 'Fire suppression',
+    'contacto' => 'Contact',
+  ];
+
+  return ($idioma === 'en' ? $ingles[$clave] ?? null : null) ?? idindustrial_paginas()[$clave]['nombre'];
 }
 
 // El menú de 00-QUE-PIDEN §3.1: cada página con sus subpáginas. Lo usan la barra de arriba y el
@@ -36,6 +56,7 @@ function idindustrial_menu(): array
     'contraincendios' => [],
     'bitacora' => [],
     'contacto' => [],
+    'ingles' => [],
   ];
 }
 

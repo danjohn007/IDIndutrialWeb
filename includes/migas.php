@@ -33,7 +33,7 @@ function idindustrial_migas(array $migas, string $base): void
 {
   $ultima = count($migas) - 1;
   ?>
-  <nav class="migas" aria-label="Migas de pan">
+  <nav class="migas" aria-label="<?php echo ($GLOBALS['idioma'] ?? '') === 'en' ? 'Breadcrumb' : 'Migas de pan'; ?>">
     <ol>
       <?php foreach (array_values($migas) as $i => $miga): ?>
         <?php if ($i === $ultima): ?>

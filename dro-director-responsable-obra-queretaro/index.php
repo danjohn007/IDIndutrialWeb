@@ -11,11 +11,12 @@ $paginaActual = 'quienes-somos'; // clave de paginas.php: con ella salen sus tel
 // CORRECCIÓN (Requisitos): el title del PDF no trae la marca; va la alternativa de 00-QUE-PIDEN §3.2.
 $title = 'DRO y obra civil industrial en Querétaro | ID Industrial';
 $description = 'DRO Director responsable de obra en Querétaro, cálculo estructural, mecánica de suelos, topografía y obra civil industrial.';
-$actualizado = ['2026-12-28', '28 de diciembre de 2026'];
+$actualizado = ['2026-12-29', '29 de diciembre de 2026'];
 
 require_once __DIR__ . '/../includes/datos.php';
 require_once __DIR__ . '/../includes/paginas.php';
 require_once __DIR__ . '/../includes/banner.php';
+require_once __DIR__ . '/../includes/ilustracion.php';
 require_once __DIR__ . '/../includes/enlaces.php';
 require_once __DIR__ . '/../includes/portada.php';
 
@@ -117,6 +118,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="dro">
         <div class="banda__titulo">
         <h2 id="dro">DRO Querétaro</h2>
+        <?php idindustrial_ilustracion('casco-planos-obra-industrial', 'Casco de obra sobre una tableta, con edificios en construcción al fondo', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Un director responsable de obra (DRO) es un profesional cuya intervención se relaciona con las responsabilidades técnicas y administrativas que establecen las disposiciones aplicables para una obra.</p>
@@ -131,6 +133,7 @@ include __DIR__ . '/../includes/navbar.php';
         </div>
         <div class="banda__cuerpo">
         <p><strong>Proyectos terminados y comprobables.</strong></p>
+        <?php idindustrial_ilustracion('cuadrilla-id-industrial-tablero', 'Cuadrilla de ID Industrial trabaja en un tablero eléctrico', 'lado', $basePath); ?>
         <p>En ID Industrial diseñamos, ejecutamos y documentamos infraestructura industrial en Querétaro y el Bajío: cableado estructurado, fibra óptica, CCTV, control de accesos, detección de incendios, sistemas SCADA e IIoT industrial. Un solo proveedor, un solo responsable.</p>
         <?php /* CORRECCIÓN (CLAUDE.md y Requisitos): decía «20+ años de experiencia |6 especialidades | Cobertura Querétaro y Bajío»; «20+ años» no tiene respaldo. */ ?>
         <p><strong>Por qué somos un proveedor confiable:</strong> 6 especialidades · Cobertura Querétaro y Bajío</p>
@@ -205,6 +208,7 @@ include __DIR__ . '/../includes/navbar.php';
         <?php $cta($ctaTexto); ?>
         <?php /* CORRECCIÓN (00-QUE-PIDEN §3.2): las preguntas sueltas en negritas van como H3 de su H2. Aquí, además, «m2» → «m²». */ ?>
         <h3>¿Cuál es el precio por m² del cálculo estructural para una nave industrial?</h3>
+        <?php idindustrial_ilustracion('ingenieros-revisan-planos-nave', 'Dos ingenieros con casco revisan un plano dentro de una planta', 'lado-izquierda', $basePath); ?>
         <p>El precio por metro cuadrado del cálculo estructural de una nave industrial depende de la superficie, altura, claros, sistema constructivo, materiales, cargas especiales, complejidad geométrica y entregables. También influye si se requiere únicamente la memoria de cálculo o si el alcance incluye planos estructurales, revisión de cimentación y coordinación con otras disciplinas. No existe una tarifa única aplicable a todas las naves industriales. Para cotizar se necesitan dimensiones, ubicación, información geotécnica y características del proyecto.</p>
         <h3>¿Solicitas recomendaciones de Directores Responsables de Obra (DRO)?</h3>
         <?php /* CORRECCIÓN: al párrafo le faltaba el punto final. */ ?>
@@ -268,6 +272,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="calculo-estructural">
         <div class="banda__titulo">
         <h2 id="calculo-estructural">Cálculo estructural para naves industriales y edificios comerciales</h2>
+        <?php idindustrial_ilustracion('estructura-nave-en-construccion', 'Estructura de acero de una nave en construcción', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>El cálculo estructural permite determinar las dimensiones, características y capacidad de los elementos que conforman una construcción para responder a las cargas y condiciones de diseño.</p>
@@ -475,6 +480,7 @@ include __DIR__ . '/../includes/navbar.php';
       <section aria-labelledby="expansion" class="servicio-cotiza">
         <div class="banda__titulo">
         <h2 id="expansion">Ingeniería, construcción e integración para proyectos de expansión empresarial</h2>
+        <?php idindustrial_ilustracion('nave-industrial-atardecer-queretaro', 'Andenes de una nave industrial al atardecer', 'titulo', $basePath); ?>
         </div>
         <div class="banda__cuerpo">
         <p>Cuando una empresa trasnacional amplía sus operaciones en México, necesita proveedores capaces de comprender los requerimientos técnicos y coordinar diferentes especialidades.</p>

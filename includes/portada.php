@@ -45,7 +45,7 @@ function idindustrial_foto(array $slide, string $base): void
   ?>
         <figure class="banda__foto<?php echo empty($slide['quemado']) ? '' : ' banda__foto--quemado'; ?>">
           <?php idindustrial_imagen_propia($slide, $base, '(max-width: 1248px) calc(100vw - 48px), 1200px', 'loading="lazy"'); ?>
-          <figcaption><?php echo htmlspecialchars($slide['titulo']); ?></figcaption>
+          <?php if (!empty($slide['titulo'])): ?><figcaption><?php echo htmlspecialchars($slide['titulo']); ?></figcaption><?php endif; ?>
         </figure>
   <?php
 }

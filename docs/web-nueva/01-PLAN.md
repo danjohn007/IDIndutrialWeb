@@ -157,7 +157,8 @@ cada página.
   su modal y su manejo del POST pueden irse: sus botones llevarían aquí. Ojo al probar en local: el
   envío se guarda en `crm/data/idindustrial_crm.sqlite` (ignorada por git); los correos no salen
   porque el SMTP está apagado.
-- **Bitácora ID, hecha el 15-dic-2026.** `bitacora-id/`; el menú y los banners de Alarmas y Sistemas
+- **Bitácora ID, hecha el 15-dic-2026** (la del 29-dic-2026 la sustituye, ver el final de esta
+  sección). `bitacora-id/`; el menú y los banners de Alarmas y Sistemas
   contraincendios ya llevan ahí. No hay documento: se armó solo con textos que ya existen (Inicio de
   hoy, PDF de Detección y Mitigación, Word de inicio) y todo va a aprobación; el origen de cada
   sección está en `docs/web-nueva/correcciones/bitacora-id.md`. Sin portada. La sección de Bitácora
@@ -315,8 +316,12 @@ prueba del formulario, y en Search Console volver a enviar el sitemap y pedir la
   teléfono de Contacto siguen llamando.
 - Bitácora ID: sección «Descarga la app ID Industrial» con 3 láminas y las dos tiendas.
 - Los cuatro números tienen WhatsApp (confirmado por Luis el 28-dic-2026).
-- Paquete `PAQUETE_WEB_NUEVA_2026-12-28_B`, commit `7718494`: falta que Luis lo suba a cPanel y que
-  el cliente revise.
+- Paquete `PAQUETE_WEB_NUEVA_2026-12-28_B`, commit `7718494`.
+
+**Pedido del 29-dic-2026:** contenido nuevo de Bitácora ID, página en inglés, más pantallas de la
+app, logos de marcas y 5 imágenes más por página. Todo está en [02-PLAN-29-DIC.md](02-PLAN-29-DIC.md):
+qué se hizo, cómo y qué falta que conteste el cliente. Hecho en local; falta que Luis suba el
+paquete `PAQUETE_WEB_NUEVA_2026-12-29` a cPanel, y probar ahí las 301 de `/bitacora-id/`.
 
 ## 3. Lo que no depende del cliente y lo que sí
 

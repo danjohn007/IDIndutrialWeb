@@ -44,3 +44,8 @@ código, cada cambio lleva un comentario `CORRECCIÓN`.
   haya portada.
 - La página de hoy se reemplazó completa. Se fueron sus textos que no están en el PDF, entre ellos
   «+20 años de experiencia» y las preguntas con FAQPage.
+
+## 29-dic-2026
+
+- **Logos.** Los componentes y sus proveedores llevan su logo, con el mismo enlace. Lo pidió el cliente.
+- **5 imágenes más**, junto al texto. No cambia ninguna palabra.

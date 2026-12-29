@@ -16,8 +16,15 @@ un comentario `CORRECCIÓN`.
 | 5 | Kaizen: `maps.app.goo.gl/62WFeeMN3V3e4xBf8` | Búsqueda de Google Maps «Parque Industrial Kaizen, Colón, Querétaro» | Es el mismo enlace de Aeropark Colón y abre Aeropark. | |
 | 6 | Sitmobel & Conva: `maps.app.goo.gl/d4XAtx71eZ4B79DcA` | Sin enlace | Es el mismo enlace de Pollux y abre Pollux. Si nos mandan el bueno, se agrega. | |
 | 7 | Nombres de imagen con mayúsculas y acentos (`camaras-seguridad-con-IA.webp`, `Instalación-de-cámaras-seguridad-Parque-Industrial-Querétaro.webp`) | `camaras-seguridad-con-ia.webp`, `instalacion-camaras-seguridad-parque-industrial-queretaro.webp` | Requisitos: en una URL, minúsculas y sin acentos. | |
+| 8 | Proveedores: solo el nombre con su enlace | Cada uno con su logo y el mismo enlace | Pedido del cliente, 29-dic-2026. | |
+| 9 | Panduit: `panduit.com.mx` | `panduit.com/latam/es/products.html` | El del PDF ya no abre. Es el mismo que usa Cableado. | |
+| 10 | ERREKA: `erreka.mx` | Sin enlace | El dominio está estacionado: abre publicidad, no a la marca. | |
 
 ## Preguntas abiertas
+
+- **ET International, ERREKA y STIQ.** ET International apunta a `etglobal.com`, que es una empresa de
+  exposiciones: se dejó como venía, sin logo. ¿Cuál es el sitio correcto de cada una? Con él se pone
+  también su logo.
 
 - **Novotech Aeropuerto I y Novotech Aeropuerto.** El PDF trae los dos como parques distintos. El
   enlace del segundo abre «NOVOTECH SI NOW Aeropuerto». ¿Son dos parques, o es el mismo? Si es el

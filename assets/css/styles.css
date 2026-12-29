@@ -6774,7 +6774,6 @@ main.servicio > .portada--titulos::after {
 }
 
 /* Con imagen, el título no se queda fijo: al bajar se asomaba detrás de ella. */
-.servicio-bandas > section:has(> .app-pantallas) > .banda__titulo,
 .servicio-bandas > section:has(> .banda__foto) > .banda__titulo {
   position: static;
 }
@@ -7028,7 +7027,7 @@ main.servicio > .portada--titulos::after {
   }
 }
 
-/* App ID Industrial en Bitácora ID: botones de las tiendas y láminas (en celular se deslizan). */
+/* App ID Industrial en Bitácora ID: botones de las tiendas. */
 .app-tiendas {
   display: flex;
   flex-wrap: wrap;
@@ -7036,34 +7035,284 @@ main.servicio > .portada--titulos::after {
   margin-top: 28px;
 }
 
-.app-pantallas {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+@media (max-width: 700px) {
+  .app-tiendas .button {
+    width: 100%;
+  }
 }
 
-.app-pantallas img {
+/* Imágenes que acompañan al texto (includes/ilustracion.php): foto con una esquina cortada y una
+   escuadra amarilla. Van en la columna del título o a un lado del párrafo, nunca de lado a lado. */
+.ilustra {
+  position: relative;
+  margin: 0;
+}
+
+.ilustra::before {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: -12px;
+  width: 38%;
+  height: 44%;
+  border: solid var(--acento);
+  border-width: 0 0 3px 3px;
+}
+
+.ilustra img {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% 100%, 0 100%);
 }
 
-@media (max-width: 700px) {
-  .app-pantallas {
-    grid-template-columns: repeat(3, 72vw);
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding-bottom: 12px;
+.ilustra--titulo {
+  max-width: 440px;
+  margin: 38px 0 12px 12px;
+}
+
+.servicio-bandas > section:nth-of-type(even) .ilustra--titulo::before,
+.ilustra--lado-izquierda::before {
+  top: -12px;
+  right: -12px;
+  bottom: auto;
+  left: auto;
+  border-width: 3px 3px 0 0;
+}
+
+.servicio-bandas > section:nth-of-type(even) .ilustra--titulo img,
+.ilustra--lado-izquierda img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 46px 100%, 0 calc(100% - 46px));
+}
+
+.ilustra--lado {
+  float: right;
+  width: 44%;
+  margin: 8px 0 26px 32px;
+}
+
+.ilustra--lado-izquierda {
+  float: left;
+  width: 44%;
+  margin: 18px 32px 26px 0;
+}
+
+/* Los subtítulos, las tarjetas, los banners y los botones no se meten junto a la foto. */
+.banda__cuerpo > h3,
+.banda__cuerpo > h4,
+.banda__cuerpo > .servicio-destacado,
+.banda__cuerpo > .banner-enlace,
+.banda__cuerpo > .servicio-tipos,
+.banda__cuerpo > .servicio-fichas,
+.banda__cuerpo > .servicio-etapas,
+.banda__cuerpo > .servicio-cta,
+.banda__cuerpo > .marcas {
+  clear: both;
+}
+
+.banda__cuerpo::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Entre los botones de las tiendas y el párrafo que sigue. */
+.app-tiendas {
+  margin-bottom: 28px;
+}
+
+/* Pantallas de la app, en un marco de teléfono. */
+.telefonos {
+  display: flex;
+  justify-content: center;
+}
+
+.telefonos--titulo {
+  max-width: 400px;
+  margin-top: 38px;
+}
+
+.telefonos--cuerpo {
+  margin: 34px 0;
+}
+
+.telefono {
+  width: 250px;
+  margin: 0;
+  overflow: hidden;
+  border: 7px solid #2b3238;
+  border-radius: 34px;
+  background: #0f1317;
+  box-shadow: 0 0 0 1px rgba(249, 181, 9, 0.5), 0 24px 48px rgba(0, 0, 0, 0.32);
+}
+
+.telefono img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.telefonos--dos .telefono + .telefono {
+  margin: 54px 0 -20px -34px;
+}
+
+.telefonos--dos.telefonos--cuerpo .telefono + .telefono {
+  margin-left: 26px;
+}
+
+/* Si la foto y el título no caben en la pantalla, el título no se queda fijo. */
+@media (max-height: 860px) {
+  .banda__titulo:has(.ilustra, .telefonos) {
+    position: static;
+  }
+}
+
+/* Diapositiva dentro del texto: su frase y su botón. */
+.servicio-bandas .lamina {
+  margin: 34px 0;
+  padding: 26px 28px;
+  border-left: 4px solid var(--acento);
+  background: var(--b-tarjeta);
+}
+
+.servicio-bandas .lamina__titulo {
+  margin: 0 0 6px;
+  color: var(--b-titulo);
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.servicio-bandas .lamina p:not([class]) {
+  margin: 0 0 18px;
+}
+
+/* Marcas y proveedores: logo sobre ficha blanca y su nombre abajo. */
+.marcas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 18px 0 30px;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.servicio-bandas .marcas > li {
+  margin: 0;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  background: #fff;
+  color: #2a3036;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.marca {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+a.marca:hover {
+  transform: translateY(-3px);
+  border-color: #d5ad37;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+}
+
+a.marca:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.marca__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.marca__nombre {
+  margin-top: auto;
+  padding: 8px 10px 10px;
+  border-top: 1px solid #ececec;
+}
+
+.marca--sin-logo .marca__nombre {
+  margin: auto 0;
+  border: 0;
+  font-size: 16px;
+}
+
+/* Las flechas de estas listas quedaban debajo de las letras. */
+.servicio-bandas .servicio-fichas ul:not([class]) > li {
+  padding: 3px 0 3px 20px;
+}
+
+.servicio-bandas .servicio-fichas ul:not([class]) > li::before {
+  top: 3px;
+  left: 0;
+}
+
+.servicio-fichas .marca__logo {
+  max-width: 190px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .ilustra--titulo,
+  .ilustra--lado,
+  .ilustra--lado-izquierda {
+    float: none;
+    width: auto;
+    max-width: 520px;
+    margin: 28px 12px 34px;
   }
 
-  .app-pantallas img {
-    scroll-snap-align: start;
+  .ilustra--titulo {
+    margin-bottom: 4px;
   }
 
-  .app-tiendas .button {
-    width: 100%;
+  .ilustra img {
+    max-height: 340px;
+    object-fit: cover;
+  }
+
+  .telefonos--titulo {
+    max-width: none;
+  }
+
+  .telefono {
+    width: 230px;
+  }
+
+  .telefonos--dos .telefono,
+  .telefonos--dos.telefonos--cuerpo .telefono + .telefono {
+    width: 47%;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+
+  .telefonos--dos .telefono + .telefono,
+  .telefonos--dos.telefonos--cuerpo .telefono + .telefono {
+    margin: 34px 0 -10px 10px;
+  }
+
+  .marcas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.marca {
+    transition: none;
   }
 }
